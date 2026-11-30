@@ -1,8 +1,56 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-27T19:32:11+00:00",
+  "updatedAt": "2026-11-30T08:40:51+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "VIX-KBC-2026-11-30-176cd35a",
+      "symbol": "KBC",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-11-30",
+      "title": "KBC – Báo cáo phân tích doanh nghiệp Kính gửi quý khách hàng, Công ty cổ phần chứng khoán VIX xin gửi báo cáo: “KBC – Báo cáo phân tích doanh nghiệp“. (Tiếp theo báo cáo “KBC... XEM CHI TIẾT",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo KBC ngày 30/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "VIETCAP-SAB-2026-11-27-b56e94d7",
+      "symbol": "SAB",
+      "broker": "VIETCAP",
+      "brokerName": "Vietcap",
+      "publishedAt": "2026-11-27",
+      "title": "SAB: Khuyến nghị KHẢ QUAN với giá mục tiêu 46,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/sab-khuyen-nghi-kha-quan-voi-gia-muc-tieu-46-500-dong-co-phieu-rpid6399.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 46500,
+      "summary": "VIETCAP có báo cáo SAB ngày 27/11/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 46.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-VSC-2026-11-27-001b1c7b",
+      "symbol": "VSC",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật sự kiện lớn Đề xuất thuế Mục 301 của Mỹ: tác động tới nhóm cảng biển ở mức có thể kiểm soát GMD MVN PHP VSC SGP DVP CDN #Cảng biển #Thuế Mục 301 #Tác động hạn chế #Gemalink giai đoạn 2A #Hiệp định đối ứng Xem bá",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VSC ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VPL-2026-11-27-7e4e0955",
+      "symbol": "VPL",
+      "broker": "TCBS",
+      "brokerName": "TCBS",
+      "publishedAt": "2026-11-27",
+      "title": "VPL: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vpl-bao-cao-cap-nhat-kqkd-q3-2026-rpid6403.html",
+      "dataProvider": "24HMONEY",
+      "summary": "TCBS có báo cáo VPL ngày 27/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
     {
       "id": "TCBS-VPL-2026-11-27-001b1c7b",
       "symbol": "VPL",
@@ -15,12 +63,46 @@
       "summary": "TCBS có báo cáo VPL ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-VPL-2026-11-27-001b1c7b",
+      "symbol": "VPL",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật KQKD VPL – Báo cáo cập nhật KQKD Q3/2026 VPL #VPL #Du lịch & lưu trú #Công suất phòng tăng #Thu nhập bất thường #Định giá cao Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VPL ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-EIB-2026-11-27-65206366",
+      "symbol": "EIB",
+      "broker": "TCBS",
+      "brokerName": "TCBS",
+      "publishedAt": "2026-11-27",
+      "title": "EIB: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/eib-bao-cao-cap-nhat-kqkd-q3-2026-rpid6404.html",
+      "dataProvider": "24HMONEY",
+      "summary": "TCBS có báo cáo EIB ngày 27/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
       "id": "TCBS-EIB-2026-11-27-001b1c7b",
       "symbol": "EIB",
       "broker": "TCBS",
       "brokerName": "Techcom Securities",
       "publishedAt": "2026-11-27",
       "title": "Cập nhật KQKD EIB – Báo cáo cập nhật KQKD Q3/2026 Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo EIB ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-EIB-2026-11-27-001b1c7b",
+      "symbol": "EIB",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật KQKD EIB – Báo cáo cập nhật KQKD Q3/2026 EIB #EIB #Ngân hàng #NIM thu hẹp #Tín dụng giảm mạnh #Nợ nhóm 2 tăng Xem báo cáo Tải file",
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo EIB ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
@@ -37,6 +119,18 @@
       "summary": "TCBS có báo cáo DXG ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-DXG-2026-11-27-001b1c7b",
+      "symbol": "DXG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật KQKD DXG – Báo cáo cập nhật KQKD Q3/2026 DXG #DXG #BĐS dân cư #Lợi nhuận suy giảm #Người mua trả trước #Dự án The Privé Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo DXG ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "TCBS-BVH-2026-11-27-001b1c7b",
       "symbol": "BVH",
       "broker": "TCBS",
@@ -46,6 +140,55 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo BVH ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-BVH-2026-11-27-001b1c7b",
+      "symbol": "BVH",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật KQKD BVH – Báo cáo cập nhật KQKD Q3/2026 BVH #BVH #Bảo hiểm #Lỗ gộp bảo hiểm #Hoàn nhập dự phòng #Lãi đầu tư tăng Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo BVH ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "KIS-PC1-2026-11-27-e5e2640b",
+      "symbol": "PC1",
+      "broker": "KIS",
+      "brokerName": "KIS",
+      "publishedAt": "2026-11-27",
+      "title": "PC1: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/pc1-bao-cao-cap-nhat-kqkd-q3-2026-rpid6400.html",
+      "dataProvider": "24HMONEY",
+      "summary": "KIS có báo cáo PC1 ngày 27/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "KIS-CTG-2026-11-27-7fe4c951",
+      "symbol": "CTG",
+      "broker": "KIS",
+      "brokerName": "KIS",
+      "publishedAt": "2026-11-27",
+      "title": "CTG: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/ctg-bao-cao-cap-nhat-kqkd-q3-2026-rpid6401.html",
+      "dataProvider": "24HMONEY",
+      "summary": "KIS có báo cáo CTG ngày 27/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "BSC-VNM-2026-11-27-b5a11220",
+      "symbol": "VNM",
+      "broker": "BSC",
+      "brokerName": "BSC",
+      "publishedAt": "2026-11-27",
+      "title": "VNM: Khuyến nghị MUA với giá mục tiêu 62,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vnm-khuyen-nghi-mua-voi-gia-muc-tieu-62-000-dong-co-phieu-rpid6396.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 62000,
+      "summary": "BSC có báo cáo VNM ngày 27/11/2026 với khuyến nghị MUA, giá mục tiêu 62.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "TCBS-VNM-2026-11-26-890e498b",
@@ -69,6 +212,28 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VNM ngày 26/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VNM-2026-11-26-001b1c7b",
+      "symbol": "VNM",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-26",
+      "title": "Cập nhật KQKD VNM – Báo cáo cập nhật KQKD Q3/2026 VNM #VNM #Thực phẩm #Nội địa phục hồi #Mở rộng quốc tế #Biên gộp suy giảm Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VNM ngày 26/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-PHR-2026-11-26-001b1c7b",
+      "symbol": "PHR",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-26",
+      "title": "Cập nhật sự kiện lớn Mỹ đề xuất thuế Mục 301 tối đa 35% với hàng hóa Việt Nam: nhóm xuất khẩu nào chịu tác động? TNG MSH TCM VHC PTB GVR PHR DRC #Thuế Mục 301 #Áp lực dệt may #Danh mục miễn trừ #Hiệp định đối ứng #Dư thừ",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo PHR ngày 26/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "VIX-BSR-2026-11-25-f977ca26",
@@ -125,6 +290,17 @@
       "brokerName": "Techcom Securities",
       "publishedAt": "2026-11-25",
       "title": "Cập nhật KQKD VSC – Báo cáo cập nhật KQKD Q3/2026 Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VSC ngày 25/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VSC-2026-11-25-001b1c7b",
+      "symbol": "VSC",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-25",
+      "title": "Cập nhật KQKD VSC – Báo cáo cập nhật KQKD Q3/2026 VSC #VSC #Cảng biển #Lãi vay tăng mạnh #Biên gộp cải thiện #Đòn bẩy gia tăng Xem báo cáo Tải file Xem thêm (function () { var datalist = document.getElementById('tcbs-tic",
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VSC ngày 25/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
@@ -1765,6 +1941,17 @@
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/dcm-bao-cao-cap-nhat-kqkd-q3-2026-rpid6275.html",
       "dataProvider": "24HMONEY",
       "summary": "VIX có báo cáo DCM ngày 04/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VIX-DCM-2026-11-04-176cd35a",
+      "symbol": "DCM",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-11-04",
+      "title": "DCM – Nội địa là điểm tựa trước đà suy giảm xuất khẩu Kính gửi quý khách hàng, Công ty Cổ phần Chứng khoán VIX xin gửi báo cáo cập nhật KQKD quý 3/2026: “DCM – Nội địa là điểm tựa trước... XEM CHI TIẾT 1 / 6 1 2 3 ... »",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo DCM ngày 04/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "VIX-DCM-2026-11-04-176cd35a",
@@ -15598,9 +15785,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-38-900-dong-co-phieu-rpid5423.html",
       "dataProvider": "24HMONEY",
+      "summary": "VIETCAP có báo cáo HPG ngày 01/06/2026 với khuyến nghị MUA, giá mục tiêu 38.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 38900,
-      "summary": "VIETCAP có báo cáo HPG ngày 01/06/2026 với khuyến nghị MUA, giá mục tiêu 38.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+      "targetPrice": 38900
     },
     {
       "id": "SSI-MSB-2026-06-01-dd640a4e",
