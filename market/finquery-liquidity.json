@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-25",
+  "asOf": "2026-11-26",
   "publishedAt": "2026-10-23T18:18:00+07:00",
-  "lastCheckedAt": "2026-11-27T19:32:05+00:00",
+  "lastCheckedAt": "2026-11-30T23:29:20+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -13,7 +13,7 @@
     "status": "secondary_source_crosschecked",
     "originAgency": "NHNN",
     "frequency": "business_daily",
-    "asOf": "2026-11-25",
+    "asOf": "2026-11-26",
     "source": "https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang",
     "crossCheck": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248",
     "observations": [
@@ -156,6 +156,10 @@
       {
         "date": "2026-11-25",
         "value": 4.84
+      },
+      {
+        "date": "2026-11-26",
+        "value": 6.05
       }
     ]
   },
@@ -206,52 +210,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-11-27",
+    "asOf": "2026-11-30",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": 2.927
+        "value": 3.343
       },
       {
         "tenor": "ON",
-        "value": 2.5
+        "value": 3.767
       },
       {
         "tenor": "1W",
-        "value": 2.673
+        "value": 2.527
       },
       {
         "tenor": "2W",
-        "value": 2.217
+        "value": 2.187
       },
       {
         "tenor": "3W",
-        "value": 1.927
+        "value": 1.937
       },
       {
         "tenor": "1M",
-        "value": 1.779
+        "value": 1.828
       },
       {
         "tenor": "2M",
-        "value": 2.361
+        "value": 2.457
       },
       {
         "tenor": "3M",
-        "value": 2.621
+        "value": 2.625
       },
       {
         "tenor": "6M",
-        "value": 2.452
+        "value": 2.457
       },
       {
         "tenor": "9M",
-        "value": 2.423
+        "value": 2.447
       },
       {
         "tenor": "1Y",
-        "value": 2.43
+        "value": 2.447
       }
     ],
     "licenseStatus": "source_attributed",
@@ -269,7 +273,7 @@
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -277,47 +281,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": 2.927
+          "value": 3.343
         },
         {
           "tenor": "ON",
-          "value": 2.5
+          "value": 3.767
         },
         {
           "tenor": "1W",
-          "value": 2.673
+          "value": 2.527
         },
         {
           "tenor": "2W",
-          "value": 2.217
+          "value": 2.187
         },
         {
           "tenor": "3W",
-          "value": 1.927
+          "value": 1.937
         },
         {
           "tenor": "1M",
-          "value": 1.779
+          "value": 1.828
         },
         {
           "tenor": "2M",
-          "value": 2.361
+          "value": 2.457
         },
         {
           "tenor": "3M",
-          "value": 2.621
+          "value": 2.625
         },
         {
           "tenor": "6M",
-          "value": 2.452
+          "value": 2.457
         },
         {
           "tenor": "9M",
-          "value": 2.423
+          "value": 2.447
         },
         {
           "tenor": "1Y",
-          "value": 2.43
+          "value": 2.447
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -333,7 +337,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -353,11 +357,11 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.98
+          "value": 3.979
         },
         {
           "tenor": "5Y",
-          "value": 4.243
+          "value": 4.241
         },
         {
           "tenor": "7Y",
@@ -365,11 +369,11 @@
         },
         {
           "tenor": "10Y",
-          "value": 4.433
+          "value": 4.432
         },
         {
           "tenor": "15Y",
-          "value": 4.551
+          "value": 4.546
         },
         {
           "tenor": "20Y",
