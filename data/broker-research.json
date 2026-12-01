@@ -1,8 +1,30 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-30T23:29:00+00:00",
+  "updatedAt": "2026-12-01T16:16:24+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "TCBS-SIP-2026-12-01-001b1c7b",
+      "symbol": "SIP",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-01",
+      "title": "Cập nhật KQKD SIP – Báo cáo cập nhật KQKD Q3/2026 Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo SIP ngày 01/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-CII-2026-12-01-001b1c7b",
+      "symbol": "CII",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-01",
+      "title": "Cập nhật KQKD CII – Báo cáo cập nhật KQKD Q3/2026 Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo CII ngày 01/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
     {
       "id": "VIX-KBC-2026-11-30-176cd35a",
       "symbol": "KBC",
@@ -58,6 +80,17 @@
       "brokerName": "Techcom Securities",
       "publishedAt": "2026-11-27",
       "title": "Cập nhật KQKD VPL – Báo cáo cập nhật KQKD Q3/2026 Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VPL ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VPL-2026-11-27-001b1c7b",
+      "symbol": "VPL",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-11-27",
+      "title": "Cập nhật KQKD VPL – Báo cáo cập nhật KQKD Q3/2026 VPL #VPL #Du lịch & lưu trú #Công suất phòng tăng #Thu nhập bất thường #Định giá cao Xem báo cáo Tải file Xem thêm (function () { var datalist = document.getElementById('",
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VPL ngày 27/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
