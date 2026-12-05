@@ -29,8 +29,11 @@ jobs:
       VNSTOCK_TELEMETRY: 'off'
       # Optional FHSC Open API key enables Vnstock 6 backfill; never commit keys.
       FHSC_API_KEY: ${{ secrets.FHSC_API_KEY }}
+      SSI_API_KEY: ${{ secrets.SSI_API_KEY }}
+      SSI_API_SECRET: ${{ secrets.SSI_API_SECRET }}
       VNSTOCK_V6_BACKFILL: '1'
       VNSTOCK_V6_BACKFILL_AGE_DAYS: '7'
+      VNSTOCK_V6_MAX_PER_RUN: '8'
       FINANCIAL_REQUEST_INTERVAL: '3'
       REQUESTED_SYMBOLS: ${{ inputs.symbols }}
       REFRESH_BUDGET: '100'
@@ -46,7 +49,7 @@ jobs:
       - name: Install optional Vnstock 6 for older VAS report years
         shell: bash
         run: |
-          if [ -n "${FHSC_API_KEY:-}" ]; then
+          if [ -n "${FHSC_API_KEY:-}" ] || [ -n "${SSI_API_KEY:-}" ]; then
             python -m pip install --disable-pip-version-check -q \
               --extra-index-url https://vnstocks.com/api/packages \
               'vnstock>=6.0.3,<7' 'vnstock-oapi>=0.1.4,<1' \
