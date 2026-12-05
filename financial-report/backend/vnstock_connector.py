@@ -10,7 +10,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 import http.cookiejar
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import pandas as pd
 from .data_validator import valid_ticker, validate_dataset, validate_period
 from .metrics import decorate
@@ -228,12 +228,13 @@ class VNStockConnector:
     def __init__(self, data_dir=None):
         self.data_dir=pathlib.Path(data_dir or ROOT/'data')
         self.audit=[]
+        self.v6_attempted=False
 
     def load_cache(self,ticker):
         path=self.data_dir/(valid_ticker(ticker)+'.json')
         return repair_legacy_units(json.loads(path.read_text(encoding='utf-8'))) if path.exists() else None
 
-    def fetch(self,ticker,refresh=False):
+    def fetch(self,ticker,refresh=False,v6_backfill=False):
         ticker=valid_ticker(ticker)
         cached=self.load_cache(ticker)
         if cached and not refresh:return validate_dataset(decorate(cached))
@@ -294,6 +295,38 @@ class VNStockConnector:
         if 'year' not in results:
             raise ValueError(f'{ticker}: chưa lấy được dữ liệu năm từ nguồn công bố.')
         data=results['year']
+        if cached:
+            for key in ('v6BackfillCheckedAt', 'v6HistoricalYears', 'v6HistoricalSource'):
+                if key in cached:data[key]=cached[key]
+        # Vnstock 6 + FHSC is an OPTIONAL history backfill. No credentials,
+        # outdated source, unsupported route or partial period can ever replace
+        # the verified annual/quarterly statements already collected above.
+        if (v6_backfill and os.environ.get('FHSC_API_KEY') and
+                len(data.get('years', [])) < 10):
+            last=data.get('v6BackfillCheckedAt')
+            should_try=True
+            try:
+                if last:
+                    dt=datetime.fromisoformat(str(last).replace('Z','+00:00'))
+                    dt=dt.replace(tzinfo=dt.tzinfo or timezone.utc)
+                    days=max(1,int(os.environ.get('VNSTOCK_V6_BACKFILL_AGE_DAYS','7')))
+                    should_try=datetime.now(timezone.utc)-dt.astimezone(timezone.utc)>=timedelta(days=days)
+            except (ValueError,TypeError,OverflowError):
+                should_try=True
+            if should_try:
+                self.v6_attempted=True
+                data['v6BackfillCheckedAt']=now
+                try:
+                    from .vnstock_v6 import fetch_annual_fhsc,merge_missing_annual_years
+                    older=fetch_annual_fhsc(ticker)
+                    added,data=merge_missing_annual_years(data,older,max_years=10)
+                    self.audit.append({'period':'year','source':'Vnstock6/FHSC',
+                                       'strategy':'verified_older_period_backfill',
+                                       'addedYears':added,'checkedAt':now})
+                except Exception as exc:
+                    self.audit.append({'period':'year','source':'Vnstock6/FHSC',
+                                       'status':'optional_unavailable',
+                                       'error':str(exc)[:240]})
         if 'quarter' in results:data['quarterly']=results['quarter']
         return validate_dataset(decorate(data))
 

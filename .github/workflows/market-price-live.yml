@@ -73,8 +73,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install independent delayed-price fallback
-        run: pip install --disable-pip-version-check -q pandas tradingview-screener==3.2.1
+      - name: Install independent delayed-price fallback (best effort)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The public delayed screener is a fallback, NOT a prerequisite for
+          # the primary Vietcap and KBS quote collectors. On 2026-12-04 the
+          # package index returned "versions: none" and blocked ALL prices.
+          python -m pip install --disable-pip-version-check -q pandas
+          if ! python -m pip install --disable-pip-version-check -q \
+            --index-url https://pypi.org/simple tradingview-screener==3.2.2; then
+            echo "::warning::Optional TradingView screener unavailable; continue with Vietcap/KBS."
+          fi
       - name: Check Vietnam trading window and morning-to-afternoon handoff
         id: session
         env:

@@ -24,7 +24,9 @@ JS = ['portfolio-rebalance-core.js','portfolio-intelligence.js','portfolio-polic
 FIX = r"""
 window.__fixture = {events:[], policy:null};
 const fixture = window.__fixture;
-const asOf='2026-10-30T07:45:00.004Z';
+// The allocation review fails closed when prices are > 5 days old.
+// Keep this synthetic browser-test quote current across real calendar dates.
+const asOf=new Date(Date.now()-60000).toISOString();
 const specs=[
  ['port','Cảng biển',-.4,1.2],['steel','Thép',2.2,8.5],['bank','Ngân hàng',.7,.3],
  ['tech','Công nghệ',-1.7,-9.4],['health','Y tế',.2,1.1],['consumer','Tiêu dùng',.9,.1],

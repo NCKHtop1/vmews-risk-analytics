@@ -8,16 +8,24 @@ const page=fs.readFileSync(path.join(root,'frontend/index.html'),'utf8');
 const script=fs.readFileSync(path.join(root,'frontend/derivatives-market.js'),'utf8');
 const build=fs.readFileSync(path.join(root,'scripts/build_cdn.py'),'utf8');
 const refTime=new Date().toISOString();
+// Futures fixture contracts must remain unexpired at test runtime. The
+// previous November 2026 contract IDs made Pages deployment fail in December.
+// Use the third Thursday three calendar months ahead as a test expiry.
+const futureMonth=new Date(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth()+3,1));
+const expiryDate=new Date(futureMonth);
+expiryDate.setUTCDate(1+((4-expiryDate.getUTCDay()+7)%7)+14);
+const expiry=expiryDate.toISOString().slice(0,10);
+const futureSuffix=String(expiryDate.getUTCFullYear()).slice(-2)+String(expiryDate.getUTCMonth()+1).padStart(2,'0');
 const f={
  schemaVersion:1,status:'ok',exchange:'HNX',type:'FUTURES_ONLY',
  source:'https://kbbuddywts.kbsec.com.vn/',sourceName:'KBS delayed market quotes',
  collectedAt:refTime,latestSourceTime:refTime,
  contracts:[
- {symbol:'VN30F2611',providerSymbol:'41I1GB000',underlying:'VN30',expiry:'2026-11-19',
+ {symbol:'VN30F'+futureSuffix,providerSymbol:'41I1GB000',underlying:'VN30',expiry,
   price:1842.5,reference:1838,change:4.5,volume:34000,openInterest:35000,
   market:'HNX_FUTURES',unit:'points',sourceTime:refTime,high:1858,low:1826,
   series:[{time:new Date(Date.now()-300000).toISOString(),price:1838},{time:refTime,price:1842.5}]},
- {symbol:'VN100F2611',providerSymbol:'41I2GB000',underlying:'VN100',expiry:'2026-11-19',
+ {symbol:'VN100F'+futureSuffix,providerSymbol:'41I2GB000',underlying:'VN100',expiry,
   price:1878.7,reference:1874.4,volume:1230,openInterest:220,
   market:'HNX_FUTURES',unit:'points',sourceTime:refTime,high:1900,low:1870}
  ]
@@ -42,8 +50,8 @@ test('Futures dashboard appears before monthly legacy statistics and in CDN buil
 test('reads VN30F/VN100F price board independently of monthly OI',()=>{
  const {api,get}=harness();api.setData(f);
  const html=get('money-futures-live').innerHTML;
- assert.match(html,/VN30F2611/);
- assert.match(html,/VN100F2611/);
+ assert.match(html,new RegExp(f.contracts[0].symbol));
+ assert.match(html,new RegExp(f.contracts[1].symbol));
  assert.match(html,/1\.842,5/);
  assert.match(html,/1\.878,7/);
  assert.match(html,/34\.000/);
