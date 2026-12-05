@@ -29,12 +29,12 @@ jobs:
               assert marker in page,('Missing production bundle feature',marker)
           print('VERCEL_CUSTOM_DOMAIN_ROUTE_AND_BUNDLE_PASS')
           PY
-      - name: Verify public HTTPS custom domain serves final release
+      - name: Verify HTTPS custom domain, expected login gate, and public release if exposed
         env:
           FINQUERY_DOMAIN: finquery.info.vn
         run: |
           python - <<'PY'
-          import os, socket, time, urllib.error, urllib.request
+          import os, socket, time, urllib.error, urllib.parse, urllib.request
           domain=os.environ['FINQUERY_DOMAIN']
           headers={'User-Agent':'FinQuery-production-domain-smoke/1.0','Cache-Control':'no-cache'}
           last=''
@@ -48,10 +48,19 @@ jobs:
                       actual=response.geturl()
                       assert response.status==200,(response.status,actual)
                       assert actual.startswith('https://'+domain+'/'),actual
+                      parsed=urllib.parse.urlparse(actual)
+                      if parsed.path=='/login.html':
+                          next_path=urllib.parse.parse_qs(parsed.query).get('next',[''])[0]
+                          assert next_path.startswith('/financial-report/index.html'),(
+                              'Login gate points to unexpected route',next_path)
+                          assert body.strip(), 'Empty login page'
+                          print('FINQUERY_DOMAIN_REACHABLE_AUTH_GATED',actual)
+                          print('::notice::The custom domain is reachable and requires login. Authenticated release contents cannot be verified without a session.')
+                          break
                       expected=('FinQuery · Giám sát','MAX_EXPORT_YEARS=10','function quoteFromVerifiedMinutes(')
                       missing=[key for key in expected if key not in body]
-                      assert not missing,('Custom domain serves an old release',missing,actual)
-                      print('FINQUERY_CUSTOM_DOMAIN_PRODUCTION_PASS',actual,len(body))
+                      assert not missing,('Public FinQuery release lacks features',missing,actual)
+                      print('FINQUERY_CUSTOM_DOMAIN_PUBLIC_RELEASE_PASS',actual,len(body))
                       break
               except Exception as exc:
                   last=str(exc)
