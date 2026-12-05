@@ -34,7 +34,7 @@ def parse_long_v6(frame, kind):
     result = {}
     for record in frame.to_dict('records'):
         period = str(record.get('period') or '').strip()
-        if not re.fullmatch(r'(19|20)\\d{2}', period):
+        if not re.fullmatch(r'(19|20)\d{2}', period):
             continue
         item_id = str(record.get('id') or '').strip()
         label = str(record.get('name') or '').strip()
