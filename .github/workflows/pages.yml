@@ -59,6 +59,7 @@ jobs:
           node --test financial-report/tests/portfolio_ux_handoff.test.cjs
           node --test financial-report/tests/derivatives_market.test.cjs
           node --test financial-report/tests/quote_session_calendar.test.cjs
+          node --test financial-report/tests/verified_minute_eod_quote.test.cjs
           node --test financial-report/tests/ownership_table_layout.test.cjs
           node --test financial-report/tests/liquidity_derivatives.test.cjs
           node --test financial-report/tests/ownership_intelligence.test.cjs
