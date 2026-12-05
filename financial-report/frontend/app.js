@@ -92,6 +92,9 @@ async function loadTodayWatch(){try{const committed=window.FinMarketData?.curren
 function error(message){$('error').hidden=!message;$('error').textContent=message||'';}
 function reportPeriods(s,mode){return sorted(s.rows.flatMap(r=>Object.keys(r.values).filter(p=>Number.isFinite(r.values[p])).map(p=>mode==='quarter'?p:Number(p))));}
 function eligible(){if(!state.data||!state.reports.length)return[];const ss=state.data.sections.filter(s=>state.reports.includes(s.id));return ss.length?ss.map(s=>s.periods).reduce((a,b)=>a.filter(p=>b.includes(p))):[];}
+const MAX_EXPORT_YEARS=10, MAX_EXPORT_QUARTERS=40;
+function exportLimit(){return state.mode==='quarter'?MAX_EXPORT_QUARTERS:MAX_EXPORT_YEARS;}
+function exportLimitText(){return state.mode==='quarter'?'40 quý (tương đương 10 năm)':'10 năm';}
 function checkData(d,symbol,mode='year'){
  if(d.symbol!==symbol||!Array.isArray(d.sections)||!d.sections.length)throw Error('Không tìm thấy báo cáo phù hợp.');
  const pattern=mode==='quarter'?/^\d{4}-Q[1-4]$/:/^\d{4}$/;const sectionIds=new Set();
@@ -108,6 +111,7 @@ function setMode(mode,preserve=false){
  state.data=mode==='quarter'?state.bundle.quarterly:state.bundle;
  document.querySelectorAll('input[name="period-type"]').forEach(b=>{b.checked=b.value===mode;});
  $('recent-years').textContent=mode==='quarter'?'4 quý gần nhất':'3 năm gần nhất';
+ $('all-years').textContent=mode==='quarter'?'Tối đa 40 quý':'Tối đa 10 năm';
  if(!state.data){state.years=[];state.reports=[];$('report-options').replaceChildren();$('availability').textContent=`${state.bundle.symbol}: chưa có dữ liệu ${mode==='quarter'?'quý':'năm'}.`;$('year-options').replaceChildren();renderPreview();return;}
  state.reports=preserve?state.reports.filter(id=>state.data.sections.some(s=>s.id===id)):state.data.sections.filter(s=>!['ratios','derived_ratios','notes'].includes(s.id)).map(s=>s.id);
  state.years=preserve?state.years.filter(p=>eligible().includes(p)):eligible().slice(mode==='quarter'?-4:-6);
@@ -120,11 +124,11 @@ function setMode(mode,preserve=false){
  renderReports();update();
 }
 function renderYears(){
- const available=eligible(),all=sorted(state.data?.sections.flatMap(s=>s.periods)||[]);state.years=state.years.filter(p=>available.includes(p));
+ const available=eligible(),all=sorted(state.data?.sections.flatMap(s=>s.periods)||[]);state.years=state.years.filter(p=>available.includes(p)).slice(-exportLimit());
  const checkbox=p=>`<label class="year-option"><input type="checkbox" value="${p}" ${state.years.includes(p)?'checked':''} ${!available.includes(p)?'disabled':''} aria-label="${state.mode==='quarter'?'Quý '+String(p).at(-1)+' năm '+String(p).slice(0,4):'Năm '+p}"><span>${state.mode==='quarter'?'Q'+String(p).at(-1):p}</span></label>`;
  $('year-options').classList.toggle('quarter-grid',state.mode==='quarter');
  $('year-options').innerHTML=state.mode==='quarter'?[...new Set(all.map(p=>p.slice(0,4)))].reverse().map(y=>`<div class="period-year">${y}</div><div class="quarter-row">${[1,2,3,4].map(q=>y+'-Q'+q).map(checkbox).join('')}</div>`).join(''):all.map(checkbox).join('');
- $('availability').textContent=available.length?`${state.data.symbol}: ${available.length} ${state.mode==='quarter'?'quý':'năm'} có dữ liệu, từ ${label(available[0])} đến ${label(available.at(-1))}.`:'Chưa có kỳ phù hợp với nội dung đã chọn.';
+ $('availability').textContent=available.length?`${state.data.symbol}: ${available.length} ${state.mode==='quarter'?'quý':'năm'} có dữ liệu, từ ${label(available[0])} đến ${label(available.at(-1))}. Có thể tải tối đa ${exportLimitText()} khi nguồn có đủ kỳ.`:'Chưa có kỳ phù hợp với nội dung đã chọn.';
 }
 function renderReports(){if(!state.data)return;$('report-options').innerHTML=state.data.sections.map(s=>`<div class="report-option"><input type="checkbox" id="report-${esc(s.id)}" value="${esc(s.id)}" ${!s.periods.length?'disabled':''} ${state.reports.includes(s.id)?'checked':''}><label for="report-${esc(s.id)}">${esc(names[s.id]||s.name)}${s.qualityStatus==='periods_unverified'?' · Chưa khớp kỳ':''}</label><small>${s.rows.filter(r=>Object.values(r.values).some(v=>v!==null)).length}</small></div>`).join('');}
 function renderPreview(){
@@ -154,13 +158,18 @@ async function loadCompany(raw){
  }catch(e){if(ctl.signal.aborted)return;error(`${symbol} chưa tải được báo cáo trong lần này. Hãy bấm Làm mới để thử lại.`);$('data-state').textContent='Chưa tải được';$('availability').textContent='Chưa mở lựa chọn kỳ cho mã này.';$('table-container').innerHTML='<div class="empty-state"><h3>Chưa có báo cáo để tải</h3><p>Thử tải lại hoặc chọn doanh nghiệp khác.</p></div>';$('row-count').textContent='0 chỉ tiêu';$('updated-at').textContent='—';$('summary').textContent='Chưa có báo cáo';}
  finally{if(!ctl.signal.aborted){state.loading=false;$('refresh-data').disabled=false;if(state.data)update();}}
 }
-function download(){if(!state.data||!state.years.length||!state.reports.length)return;try{const bytes=FinancialXlsx.workbook(state.data,state.years,state.reports);const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=`${state.data.symbol}_BCTC_${state.years.join('_')}.xlsx`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('download-status').textContent='Đã tạo file Excel.';}catch(e){error(e.message);}}
+function download(){if(!state.data||!state.years.length||!state.reports.length)return;try{if(state.years.length>exportLimit())throw Error('Một tệp Excel chỉ hỗ trợ tối đa '+exportLimitText());const bytes=FinancialXlsx.workbook(state.data,state.years,state.reports);const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=`${state.data.symbol}_BCTC_${state.years.join('_')}.xlsx`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('download-status').textContent='Đã tạo file Excel.';}catch(e){error(e.message);}}
 $('company-logo')?.addEventListener('load',()=>{const f=$('company-logo-fallback');if(f)f.hidden=true;});
 $('company-logo')?.addEventListener('error',e=>{const img=e.currentTarget,stage=Number(img.dataset.logoStage||0);if(stage===0&&img.dataset.logoAlt){img.dataset.logoStage='1';img.src=img.dataset.logoAlt;return;}if(stage===1&&img.dataset.logoAlt2){img.dataset.logoStage='2';img.src=img.dataset.logoAlt2;return;}if(stage<=2&&img.dataset.logoPlaceholder){img.dataset.logoStage='3';img.src=img.dataset.logoPlaceholder;return;}img.hidden=true;const f=$('company-logo-fallback');if(f)f.hidden=false;});
 $('company-form').addEventListener('submit',e=>{e.preventDefault();loadCompany($('ticker').value);});$('ticker').addEventListener('change',()=>loadCompany($('ticker').value));$('quick-tickers')?.addEventListener('click',e=>{const b=e.target.closest('button[data-symbol]');if(b)loadCompany(b.dataset.symbol);});
-$('year-options').addEventListener('change',e=>{const p=state.mode==='quarter'?e.target.value:Number(e.target.value);state.years=e.target.checked?sorted([...state.years,p]):state.years.filter(v=>v!==p);renderPreview();});
+$('year-options').addEventListener('change',e=>{const p=state.mode==='quarter'?e.target.value:Number(e.target.value);if(e.target.checked&&state.years.length>=exportLimit()){
+  e.target.checked=false;
+  $('download-status').textContent='Bạn có thể chọn tối đa '+exportLimitText()+' cho một tệp Excel.';
+  return;
+ }
+ state.years=e.target.checked?sorted([...state.years,p]):state.years.filter(v=>v!==p);renderPreview();});
 $('report-options').addEventListener('change',e=>{const r=e.target.value;state.reports=e.target.checked?[...state.reports,r]:state.reports.filter(v=>v!==r);update();});
-$('all-years').addEventListener('click',()=>{state.years=eligible();update();});$('recent-years').addEventListener('click',()=>{state.years=eligible().slice(state.mode==='quarter'?-4:-3);update();});$('latest-period').addEventListener('click',()=>{state.years=eligible().slice(-1);update();});$('clear-years').addEventListener('click',()=>{state.years=[];update();});
+$('all-years').addEventListener('click',()=>{state.years=eligible().slice(-exportLimit());update();});$('recent-years').addEventListener('click',()=>{state.years=eligible().slice(state.mode==='quarter'?-4:-3);update();});$('latest-period').addEventListener('click',()=>{state.years=eligible().slice(-1);update();});$('clear-years').addEventListener('click',()=>{state.years=[];update();});
 $('refresh-data').addEventListener('click',()=>loadCompany($('ticker').value));document.querySelectorAll('input[name="period-type"]').forEach(r=>r.addEventListener('change',()=>setMode(r.value)));
 $('report-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-report]');if(b){state.active=b.dataset.report;renderPreview();}});
 $('chart-metric').addEventListener('change',e=>{state.chartMetric=e.target.value;const overview=FinancialDashboard.render(state.data,state.years,state.chartMetric,state.overviewPeriod,state.overviewCompare);state.chartMetric=overview.metric;state.overviewPeriod=overview.focus;state.overviewCompare=overview.compare;});
@@ -199,7 +208,7 @@ async function init(){
  json(liveUrl('companies.json'),null,6000).then(list=>{if(Array.isArray(list)&&new Set(list.map(c=>c.symbol)).size===100){state.companies=list;companyOptions();}}).catch(()=>{});
  await loadCompany(new URLSearchParams(location.search).get('symbol')||'MBB');registerTools();
 }
-function registerTools(){const context=document.modelContext;if(!context?.registerTool)return;const life=new AbortController();context.registerTool({name:'select_financial_report',title:'Chọn báo cáo tài chính',description:'Chọn doanh nghiệp VN100, năm hoặc quý có dữ liệu và cập nhật bảng xem trước.',inputSchema:{type:'object',properties:{symbol:{type:'string'},mode:{type:'string',enum:['year','quarter']},periods:{type:'array',items:{type:['string','integer']},minItems:1}},required:['symbol'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:true},async execute(input){if(!input||typeof input.symbol!=='string')throw Error('Mã không hợp lệ');await loadCompany(input.symbol);if(!state.bundle)throw Error('Chưa có báo cáo');if(input.mode)setMode(input.mode);if(input.periods){if(!Array.isArray(input.periods)||!input.periods.length||input.periods.some(p=>!eligible().includes(p)))throw Error('Kỳ không có dữ liệu');state.years=sorted(input.periods);update();}return{symbol:state.bundle.symbol,mode:state.mode,periods:state.years,reports:state.reports};}},{signal:life.signal});window.addEventListener('pagehide',()=>life.abort(),{once:true});}
+function registerTools(){const context=document.modelContext;if(!context?.registerTool)return;const life=new AbortController();context.registerTool({name:'select_financial_report',title:'Chọn báo cáo tài chính',description:'Chọn doanh nghiệp VN100, năm hoặc quý có dữ liệu và cập nhật bảng xem trước.',inputSchema:{type:'object',properties:{symbol:{type:'string'},mode:{type:'string',enum:['year','quarter']},periods:{type:'array',items:{type:['string','integer']},minItems:1}},required:['symbol'],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:true},async execute(input){if(!input||typeof input.symbol!=='string')throw Error('Mã không hợp lệ');await loadCompany(input.symbol);if(!state.bundle)throw Error('Chưa có báo cáo');if(input.mode)setMode(input.mode);if(input.periods){if(!Array.isArray(input.periods)||!input.periods.length||input.periods.some(p=>!eligible().includes(p)))throw Error('Kỳ không có dữ liệu');if(input.periods.length>exportLimit())throw Error('Chỉ được chọn tối đa '+exportLimitText());state.years=sorted(input.periods);update();}return{symbol:state.bundle.symbol,mode:state.mode,periods:state.years,reports:state.reports};}},{signal:life.signal});window.addEventListener('pagehide',()=>life.abort(),{once:true});}
 init();
 })();
 
