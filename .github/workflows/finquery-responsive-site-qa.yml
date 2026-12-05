@@ -45,6 +45,7 @@ jobs:
         run: |
           node --check financial-report/frontend/responsive-navigation.js
           node --test financial-report/tests/responsive_system.test.cjs
+          node --test financial-report/tests/financial_trend_layout.test.cjs
           python -m py_compile financial-report/tests/site_responsive_browser.py
       - name: Chrome mobile and desktop navigation, charts, tables and overflow
         run: |
