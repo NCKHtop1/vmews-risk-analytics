@@ -1,5 +1,5 @@
 """Fair, bounded VN100 refresh; publish checkpoints and keep last good statements."""
-import argparse,json,os,pathlib,subprocess,sys,time
+import argparse,json,os,pathlib,re,subprocess,sys,time
 from datetime import datetime,timezone
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from backend.vnstock_connector import VNStockConnector
@@ -51,18 +51,27 @@ def main():
     if args.manifest_only:manifest(output,companies);return
     os.environ.setdefault('VNSTOCK_TELEMETRY','off')
     roster_status='retained'
-    try:
-        from vnstock import Listing
-        listing=Listing(source='VCI');group=listing.symbols_by_group('VN100')
-        symbols=list(group['symbol'] if hasattr(group,'columns') else group)
-        if len(set(symbols))!=100:raise ValueError('VN100 source did not return exactly 100 unique members.')
-        old={c['symbol']:c for c in companies}
-        all_companies=listing.symbols_by_exchange()
-        for _,r in all_companies.iterrows():
-            old[str(r['symbol'])]={'symbol':str(r['symbol']),'name':str(r['organ_name']),'exchange':str(r['exchange']).replace('HSX','HOSE')}
-        companies=[old.get(s,{'symbol':s,'name':s,'exchange':'HOSE'}) for s in sorted(symbols)]
-        roster_status='updated'
-    except Exception as e:print('VN100 catalog retained:',str(e)[:180],flush=True)
+    # Vnstock 6: Reference(source), not legacy Listing(source='VCI').
+    # A missing Open API key must never invalidate the cached VN100 roster.
+    if os.environ.get('SSI_API_KEY'):
+        try:
+            from vnstock import Reference
+            listing=Reference('ssi')
+            group=listing.index('VN100').members()
+            symbols=[str(x).upper() for x in group['symbol'].dropna().tolist()]
+            if len(symbols)!=100 or len(set(symbols))!=100:
+                raise ValueError('VN100 API did not return 100 distinct members.')
+            old={c['symbol']:c for c in companies}
+            all_companies=listing.equity.list(exchange='HOSE')
+            for _,r in all_companies.iterrows():
+                symbol=str(r.get('symbol') or '').upper()
+                if not re.fullmatch(r'[A-Z]{3}',symbol):
+                    continue
+                old[symbol]={'symbol':symbol,'name':str(r.get('organ_name') or symbol),'exchange':'HOSE'}
+            companies=[old.get(s,{'symbol':s,'name':s,'exchange':'HOSE'}) for s in sorted(symbols)]
+            roster_status='updated'
+        except Exception as e:
+            print('VN100 catalog retained (SSI Open API):',str(e)[:180],flush=True)
     if len({c['symbol'] for c in companies})!=100:raise ValueError('A validated 100-member VN100 roster is required.')
     write(output/'companies.json',companies)
     write(output/'universe.json',{'name':'VN100','source':'vnstock / VCI symbols_by_group','checkedAt':datetime.now(timezone.utc).isoformat(),'status':roster_status,'members':companies})
@@ -71,13 +80,16 @@ def main():
     symbols=args.symbols.split(',') if args.symbols else refresh_order(companies,status)
     metas={c['symbol']:c for c in companies}
     if any(s not in metas for s in symbols):raise ValueError('Only current VN100 members can be refreshed.')
-    started=time.monotonic();audit=[];ok=0
+    started=time.monotonic();audit=[];ok=0;v6_attempts=0
+    v6_cap=max(0,int(os.environ.get('VNSTOCK_V6_MAX_PER_RUN','8')))
+    enable_v6=os.environ.get('VNSTOCK_V6_BACKFILL')=='1' and bool(os.environ.get('FHSC_API_KEY'))
     for i,symbol in enumerate(symbols):
         if time.monotonic()-started>args.budget_minutes*60:break
         connector=VNStockConnector(output)
         attempt={'checkedAt':datetime.now(timezone.utc).isoformat()}
         try:
-            data=connector.fetch(symbol,refresh=True)
+            data=connector.fetch(symbol,refresh=True,v6_backfill=enable_v6 and v6_attempts<v6_cap)
+            if connector.v6_attempted:v6_attempts+=1
             data.update({k:v for k,v in metas[symbol].items() if k in ('name','exchange')})
             if data.get('quarterly'):data['quarterly'].update({k:data[k] for k in ('name','exchange') if k in data})
             if not data['years'] and not data.get('quarterly',{}).get('periods'):raise ValueError('No complete core-report period.')
@@ -90,7 +102,12 @@ def main():
         audit.append({'symbol':symbol,**attempt,'reports':connector.audit})
         write(status_path,status)
         summary=manifest(output,companies)
-        write(output/'refresh-status.json',{'updatedAt':summary['updatedAt'],'coverage':summary['coverage'],'updated':ok,'attempts':audit})
+        write(output/'refresh-status.json',{
+            'updatedAt':summary['updatedAt'],'coverage':summary['coverage'],
+            'scannedSymbols':len(audit),'targetSymbols':len(symbols),
+            'scanComplete':len(audit)==len(symbols),
+            'updated':ok,'failed':len(audit)-ok,'v6BackfillAttempts':v6_attempts,
+            'attempts':audit})
         if args.publish and (i+1)%5==0:publish(output)
     summary=manifest(output,companies)
     if args.publish:publish(output)
