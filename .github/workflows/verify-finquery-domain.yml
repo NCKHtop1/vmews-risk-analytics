@@ -1,0 +1,63 @@
+name: Verify FinQuery custom domain production
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - vercel.json
+      - financial-report/index.html
+      - .github/workflows/verify-finquery-domain.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate domain-only Vercel route and compiled FinQuery release
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config=json.loads(Path('vercel.json').read_text())
+          matches=[x for x in config.get('redirects',[]) if x.get('source')=='/' and x.get('destination')=='/financial-report/' and x.get('has')==[{'type':'host','value':'finquery.info.vn'}]]
+          assert len(matches)==1 and matches[0].get('permanent') is False
+          page=Path('financial-report/index.html').read_text(encoding='utf8')
+          for marker in ('FinQuery · Giám sát', 'MAX_EXPORT_YEARS=10',
+                         'function quoteFromVerifiedMinutes(', 'ownership-table-scroll'):
+              assert marker in page,('Missing production bundle feature',marker)
+          print('VERCEL_CUSTOM_DOMAIN_ROUTE_AND_BUNDLE_PASS')
+          PY
+      - name: Verify public HTTPS custom domain serves final release
+        env:
+          FINQUERY_DOMAIN: finquery.info.vn
+        run: |
+          python - <<'PY'
+          import os, socket, time, urllib.error, urllib.request
+          domain=os.environ['FINQUERY_DOMAIN']
+          headers={'User-Agent':'FinQuery-production-domain-smoke/1.0','Cache-Control':'no-cache'}
+          last=''
+          for attempt in range(1,8):
+              try:
+                  addresses=sorted({info[4][0] for info in socket.getaddrinfo(domain,443,type=socket.SOCK_STREAM)})
+                  print('DNS',addresses)
+                  req=urllib.request.Request('https://'+domain+'/?verify='+str(int(time.time())),headers=headers)
+                  with urllib.request.urlopen(req,timeout=14) as response:
+                      body=response.read(5_000_000).decode('utf-8','replace')
+                      actual=response.geturl()
+                      assert response.status==200,(response.status,actual)
+                      assert actual.startswith('https://'+domain+'/'),actual
+                      expected=('FinQuery · Giám sát','MAX_EXPORT_YEARS=10','function quoteFromVerifiedMinutes(')
+                      missing=[key for key in expected if key not in body]
+                      assert not missing,('Custom domain serves an old release',missing,actual)
+                      print('FINQUERY_CUSTOM_DOMAIN_PRODUCTION_PASS',actual,len(body))
+                      break
+              except Exception as exc:
+                  last=str(exc)
+                  print('FINQUERY_CUSTOM_DOMAIN_RETRY',attempt,last[:240],flush=True)
+                  if attempt<7:
+                      time.sleep(15)
+          else:
+              raise SystemExit('CUSTOM_DOMAIN_NOT_VERIFIED: '+last)
+          PY
