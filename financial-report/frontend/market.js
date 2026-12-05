@@ -36,7 +36,24 @@ function marketSessionActive(){const phase=marketPhase();return phase==='MORNING
 function quoteAgeMinutes(q){const raw=q?.sourceTime||q?.collectedAt,t=Date.parse(raw||'');if(!Number.isFinite(t)||futureTimestamp(raw))return Infinity;return Math.max(0,(Date.now()-t)/60000);}
 function quoteNeedsFallback(q){if(!marketSessionActive())return false;if(!q)return true;const raw=q.sourceTime||q.collectedAt,t=Date.parse(raw||'');if(!Number.isFinite(t)||futureTimestamp(raw))return true;const now=vnClock(),src=vnClock(t);if(q.status==='retained'||src.day!==now.day)return true;return Date.now()-t>18*60*1000;}
 function quoteNeedsCloseCatch(q){const now=vnClock(),phase=marketPhase();if(['Sat','Sun'].includes(now.weekday)||phase==='PREOPEN'||phase==='MORNING'||phase==='AFTERNOON')return false;const target=phase==='LUNCH'?11*60+25:(phase==='CLOSED'&&now.minutes>=14*60+45?14*60+40:null);if(target===null)return false;if(!q)return true;const raw=q.sourceTime||q.collectedAt,t=Date.parse(raw||'');if(!Number.isFinite(t)||futureTimestamp(raw))return true;const src=vnClock(t);return src.day!==now.day||src.minutes<target;}
-function quoteStale(q){if(!q)return true;const raw=q.sourceTime||q.collectedAt,t=Date.parse(raw||'');if(!Number.isFinite(t)||futureTimestamp(raw))return true;const now=vnClock(),src=vnClock(t);if(q.status==='retained'||src.day!==now.day)return true;if(!marketSessionActive())return false;return Date.now()-t>25*60*1000;}
+function expectedQuoteSession(ts=Date.now()){
+ const now=vnClock(ts),d=new Date(now.day+'T12:00:00+07:00');
+ // Last completed weekday is the expected session on weekends/pre-open.
+ // Exchange holidays require the server's certified session calendar.
+ if(now.weekday==='Sat'||now.weekday==='Sun'||now.minutes<9*60){
+  const step=now.weekday==='Sun'?2:now.weekday==='Sat'?1:now.weekday==='Mon'?3:1;
+  d.setUTCDate(d.getUTCDate()-step);
+ }
+ return vnClock(d.getTime()).day;
+}
+function quoteStale(q){
+ if(!q)return true;
+ const raw=q.sourceTime||q.collectedAt,t=Date.parse(raw||'');
+ if(!Number.isFinite(t)||futureTimestamp(raw)||q.status==='retained')return true;
+ const src=vnClock(t),expected=expectedQuoteSession();
+ if(src.day!==expected)return true;
+ return marketSessionActive()&&Date.now()-t>25*60*1000;
+}
 function quoteTime(q){if(!q)return'Chưa có';return date(q.sourceTime||q.collectedAt);}
 function manageQuoteRetry(hasLive){
  if(hasLive||!state.symbol||!marketSessionActive()||!LIVE_FALLBACK_API){
