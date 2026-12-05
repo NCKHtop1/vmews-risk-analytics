@@ -63,12 +63,21 @@ function model(data,selected,focus=null,compare=null){
  return{periods,available:chosen.available,latest,compare:prior,metrics,capital};
 }
 function periodIndex(p){return p.includes('-Q')?Number(p.slice(0,4))*4+Number(p.at(-1)):Number(p)*4;}
-function geometry(series,width=560,height=190,padding={left:65,right:24,top:18,bottom:35}){
+function geometry(series,width=560,height=190,padding={left:80,right:30,top:18,bottom:37}){
  const values=series.map(p=>p.value).filter(Number.isFinite),min=Math.min(0,...values),max=Math.max(0,...values);const span=max-min||1;
  const lo=min<0?min-span*.12:0,hi=max>0?max+span*.12:span*.08;const start=series.length?periodIndex(series[0].period):0,end=series.length?periodIndex(series.at(-1).period):1;
  const x=p=>start===end?(padding.left+width-padding.right)/2:padding.left+(periodIndex(p)-start)/(end-start)*(width-padding.left-padding.right);
  const y=v=>padding.top+(hi-v)/(hi-lo)*(height-padding.top-padding.bottom);
- const points=series.map(s=>({...s,x:x(s.period),y:s.value===null?null:y(s.value)}));let pen=false;const path=points.map(p=>{if(p.y===null){pen=false;return'';}const out=`${pen?'L':'M'}${p.x.toFixed(2)},${p.y.toFixed(2)}`;pen=true;return out;}).join(' ');
+ const points=series.map(s=>({...s,x:x(s.period),y:s.value===null?null:y(s.value)}));
+ let pen=false,previousPeriod=null;
+ // A skipped year or quarter must not look like an uninterrupted observation.
+ const path=points.map(p=>{
+  if(p.y===null){pen=false;previousPeriod=null;return'';}
+  const step=String(p.period).includes('-Q')?1:4;
+  const adjacent=previousPeriod!==null&&periodIndex(p.period)-previousPeriod===step;
+  const out=(pen&&adjacent?'L':'M')+p.x.toFixed(2)+','+p.y.toFixed(2);
+  pen=true;previousPeriod=periodIndex(p.period);return out;
+ }).join(' ');
  return{points,path,zero:y(0),lo,hi,y,padding,width,height};
 }
 function sparkline(series,title='Chỉ tiêu'){
@@ -83,14 +92,30 @@ function sparkline(series,title='Chỉ tiêu'){
   esc(title+' theo kỳ')+'"><path d="'+g.path+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg>';
 }
 function cards(m){return m.metrics.map((k,i)=>{const context=k.value===null?'Chưa có dữ liệu':m.compare?(k.before===null?`Không có số liệu ${label(m.compare)}`:`so với ${label(m.compare)}`):label(m.latest);return`<article class="kpi-card kpi-${i}"><div class="kpi-label"><span>${esc(k.label)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${k.icon}"/></svg></div><div class="kpi-value">${k.value===null?'—':nf.format(k.value)}<span>tỷ đồng</span></div><div class="kpi-bottom"><div>${k.delta===null?`<span class="kpi-context">${esc(context)}</span>`:`<span class="kpi-change ${k.delta<0?'down':'up'}">${k.delta>0?'+':''}${nf.format(k.delta)}%</span><span class="kpi-context">${esc(context)}</span>`}</div>${sparkline(k.series,k.label)}</div></article>`}).join('');}
-function axisNumber(v){return Math.abs(v)>=1e6?nf.format(v/1e6)+'tr':Math.abs(v)>=1000?nf.format(v/1000)+'k':nf.format(v);}
+function axisNumber(v){return Math.abs(v)>=1e6?nf.format(v/1e6)+' triệu':Math.abs(v)>=1000?nf.format(v/1000)+' nghìn':nf.format(v);}
+function periodTicks(points){
+ if(!points.length)return[];
+ // Reserve first and last axis labels; skip intermediate labels that collide.
+ const boxes=points.map((p,i)=>{
+  const text=label(p.period),half=Math.max(25,text.length*3.65+5);
+  return {i,period:p.period,x:p.x,left:p.x-half,right:p.x+half};
+ });
+ if(boxes.length===1)return boxes;
+ const ticks=[boxes[0]],last=boxes.at(-1),gap=10;
+ for(const box of boxes.slice(1,-1)){
+  if(box.left>=ticks.at(-1).right+gap&&box.right<=last.left-gap)ticks.push(box);
+ }
+ ticks.push(last);
+ return ticks;
+}
 function trend(metric){
  if(!metric||!metric.series.some(s=>s.value!==null))return'<div class="chart-empty">Chưa có dữ liệu cho chỉ tiêu này.</div>';
  const g=geometry(metric.series),ticks=Array.from({length:4},(_,i)=>g.lo+(g.hi-g.lo)*i/3),valid=g.points.filter(p=>p.value!==null);
- const axis=ticks.map(v=>'<g><line x1="65" x2="536" y1="'+g.y(v)+'" y2="'+g.y(v)+'" class="chart-gridline"/><text x="55" y="'+(g.y(v)+4)+'" text-anchor="end">'+esc(axisNumber(v))+'</text></g>').join('');
+ const axis=ticks.map(v=>'<g><line x1="80" x2="530" y1="'+g.y(v)+'" y2="'+g.y(v)+'" class="chart-gridline"/><text x="72" y="'+(g.y(v)+4)+'" text-anchor="end">'+esc(axisNumber(v))+'</text></g>').join('');
+ const shownTicks=new Set(periodTicks(g.points).map(p=>p.i));
  const points=g.points.map((p,i)=>{
-  const tick=i===0||i===g.points.length-1||g.points.length<=7?
-   '<text x="'+p.x+'" y="178" text-anchor="'+(i===0?'start':i===g.points.length-1?'end':'middle')+'">'+esc(label(p.period))+'</text>':'';
+  const tick=shownTicks.has(i)?
+   '<text class="trend-axis-tick'+(i===0||i===g.points.length-1?' is-edge':'')+'" x="'+p.x+'" y="178" text-anchor="middle">'+esc(label(p.period))+'</text>':'';
   if(p.value===null)return tick;
   const shown=precise.format(p.value),full=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:4}).format(p.value);
   return tick+'<g class="chart-point" tabindex="0" role="img" aria-label="'+esc(label(p.period)+': '+shown+' tỷ đồng')+
@@ -102,7 +127,7 @@ function trend(metric){
    '<circle cx="'+p.x+'" cy="'+p.y+'" r="4" class="point-dot"/></g>';
  }).join('');
  return'<svg class="trend-svg" data-fq-inspect="financial" data-fq-top="18" data-fq-bottom="155" data-fq-color="#5264dc" viewBox="0 0 560 190" role="group" tabindex="0" aria-label="'+esc(metric.label)+' theo kỳ, đơn vị tỷ đồng">'+axis+
-  '<line x1="65" x2="536" y1="'+g.zero+'" y2="'+g.zero+'" class="zero-line"/><path d="'+g.path+'" class="trend-line"/>'+points+'</svg>'+
+  '<line x1="80" x2="530" y1="'+g.zero+'" y2="'+g.zero+'" class="zero-line"/><path d="'+g.path+'" class="trend-line"/>'+points+'</svg>'+
   '<div class="chart-readout" aria-live="polite">'+esc(label(valid.at(-1).period))+'<strong>'+precise.format(valid.at(-1).value)+' <span>tỷ đồng</span></strong></div>';
 }
 function capital(m){
@@ -121,5 +146,5 @@ function render(data,periods,selected='profit',focus=null,compare=null){
  el('chart-metric').innerHTML=available.map(k=>`<option value="${k.key}" ${k.key===selected?'selected':''}>${esc(k.label)}</option>`).join('');el('chart-metric').disabled=!available.length;
  el('trend-chart').innerHTML=trend(m.metrics.find(k=>k.key===selected));el('capital-period').textContent=label(m.latest);el('capital-chart').innerHTML=capital(m);return{metric:selected,focus:m.latest,compare:m.compare};
 }
-root.FinancialDashboard={model,geometry,render,availablePeriods,comparisonPeriods};if(typeof module!=='undefined')module.exports=root.FinancialDashboard;
+root.FinancialDashboard={model,geometry,periodTicks,render,availablePeriods,comparisonPeriods};if(typeof module!=='undefined')module.exports=root.FinancialDashboard;
 })(typeof window==='undefined'?globalThis:window);
