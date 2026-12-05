@@ -3755,6 +3755,43 @@ function quoteStale(q){
  if(src.day!==expected)return true;
  return marketSessionActive()&&Date.now()-t>25*60*1000;
 }
+function quoteFromVerifiedMinutes(snapshot,symbol,previous,asOf=Date.now()){
+ // Prices from actual timestamped minute bars, never a fabricated live quote.
+ // This read-only EOD bridge does not alter analytical bundle sourceTime.
+ if(!/^[A-Z]{3}$/.test(symbol)||!snapshot||snapshot.status!=='ok'||
+    snapshot.symbol!==symbol||snapshot.interval!=='1m'||snapshot.unit!=='VND'||
+    !Array.isArray(snapshot.bars))return null;
+ const phase=marketPhase(asOf);
+ if(phase==='MORNING'||phase==='AFTERNOON'||phase==='LUNCH')return null;
+ const expected=expectedQuoteSession(asOf),days=new Map();
+ for(const bar of snapshot.bars){
+  const ts=Date.parse(bar?.time||''),price=Number(bar?.close);
+  if(!Number.isFinite(ts)||ts<=0||ts>asOf+300000||
+     !Number.isFinite(price)||price<=0)continue;
+  const day=vnClock(ts).day;
+  if(!days.has(day))days.set(day,[]);
+  days.get(day).push({ts,price,volume:Number(bar?.volume)||0});
+ }
+ const rows=(days.get(expected)||[]).sort((a,b)=>a.ts-b.ts);
+ if(rows.length<60)return null;
+ const last=rows.at(-1),local=vnClock(last.ts);
+ if(local.minutes<14*60+40)return null;
+ const priorStamp=Date.parse(previous?.sourceTime||'');
+ if(Number.isFinite(priorStamp)&&priorStamp>=last.ts)return null;
+ const previousDay=[...days.keys()].filter(day=>day<expected).sort().at(-1);
+ const priorRows=(days.get(previousDay)||[]).sort((a,b)=>a.ts-b.ts);
+ const priorClose=priorRows.length>=60&&vnClock(priorRows.at(-1).ts).minutes>=14*60+40?
+   priorRows.at(-1).price:null;
+ const volume=rows.reduce((sum,x)=>sum+(Number.isFinite(x.volume)&&x.volume>=0?x.volume:0),0);
+ return {
+  symbol,price:last.price,reference:priorClose,
+  changePct:priorClose>0?(last.price/priorClose-1)*100:null,
+  volume:volume>0?volume:null,sourceTime:new Date(last.ts).toISOString(),
+  collectedAt:snapshot.checkedAt||snapshot.collectedAt||null,
+  source:'Vietcap verified 1m historical candles',sourceMode:'VERIFIED_EOD_MINUTE_ARCHIVE',
+  unit:'VND',status:'ok'
+ };
+}
 function quoteTime(q){if(!q)return'Chưa có';return date(q.sourceTime||q.collectedAt);}
 function manageQuoteRetry(hasLive){
  if(hasLive||!state.symbol||!marketSessionActive()||!LIVE_FALLBACK_API){
@@ -3766,7 +3803,7 @@ function manageQuoteRetry(hasLive){
  state.quoteRetryTimer=setTimeout(()=>{state.quoteRetryTimer=null;refresh();},delay);
 }
 function renderQuoteFreshness(q){const el=$('quote-freshness');if(!el)return;const stale=quoteStale(q);el.hidden=!stale;el.textContent=stale&&q?(q.status==='retained'?'Bản gần nhất · ':'Giá chưa được cập nhật · ')+quoteTime(q):'';}
-function showQuote(){const link=$('forecast-link');const url=new URL(link.href);url.searchParams.set('symbol',state.symbol);link.href=url.href;link.textContent='Xem dự báo '+state.symbol+' ↗';$('forecast-symbol').textContent=state.symbol;const nativeTitle=$('native-chart-title');if(nativeTitle)nativeTitle.textContent='Biểu đồ FinQuery · '+state.symbol;$('market-symbol').textContent=state.symbol;const q=state.quotes[state.symbol];renderQuoteFreshness(q);$('watch-toggle').textContent=(watch.includes(state.symbol)?'★ Đang theo dõi':'☆ Theo dõi');$('watch-toggle').setAttribute('aria-pressed',String(watch.includes(state.symbol)));$('quote-price').textContent=q?fmt(q.price)+' đ':'Chưa có giá';$('quote-change').textContent=q?`${q.changePct>0?'+':''}${fmt(q.changePct)}%`:'—';$('quote-change').className=q?.changePct>0?'price-up':q?.changePct<0?'price-down':'price-flat';$('quote-time').textContent=q?quoteTime(q):'Chưa tải được bảng giá. Bấm cập nhật để thử lại.';}
+function showQuote(){const link=$('forecast-link');const url=new URL(link.href);url.searchParams.set('symbol',state.symbol);link.href=url.href;link.textContent='Xem dự báo '+state.symbol+' ↗';$('forecast-symbol').textContent=state.symbol;const nativeTitle=$('native-chart-title');if(nativeTitle)nativeTitle.textContent='Biểu đồ FinQuery · '+state.symbol;$('market-symbol').textContent=state.symbol;const q=state.quotes[state.symbol];renderQuoteFreshness(q);$('watch-toggle').textContent=(watch.includes(state.symbol)?'★ Đang theo dõi':'☆ Theo dõi');$('watch-toggle').setAttribute('aria-pressed',String(watch.includes(state.symbol)));$('quote-price').textContent=q?fmt(q.price)+' đ':'Chưa có giá';$('quote-change').textContent=q&&Number.isFinite(q.changePct)?`${q.changePct>0?'+':''}${fmt(q.changePct)}%`:'—';$('quote-change').className=q?.changePct>0?'price-up':q?.changePct<0?'price-down':'price-flat';$('quote-time').textContent=q?quoteTime(q):'Chưa tải được bảng giá. Bấm cập nhật để thử lại.';}
 function factorTone(v){return v>8?'driver-positive':v<-8?'driver-negative':'driver-neutral';}
 function driverSummary(d){if(!d)return'<span class="driver-missing">Đang tính…</span>';const top=d.factors?.[0];return `<button type="button" class="driver-button ${factorTone(d.score)}" data-driver="${esc(d.symbol)}" aria-expanded="${state.driverOpen===d.symbol}"><strong>${d.score>0?'+':''}${fmt(d.score)}</strong><span>${esc(top?.label||'Tín hiệu hỗn hợp')}</span></button>`;}
 function driverDetail(d){if(!d)return'';const factors=(d.factors||[]).map(f=>`<div class="driver-factor"><span>${esc(f.label)} <small>trọng số ${Math.round((f.weight||0)*100)}%</small></span><b class="${factorTone(f.contribution)}">${f.contribution>0?'+':''}${fmt(f.contribution)}</b></div>`).join('');const metrics=[['Thị trường',Number.isFinite(d.marketMedianChangePct)?(d.marketMedianChangePct>0?'+':'')+fmt(d.marketMedianChangePct)+'%':'—'],['Sức mạnh tương đối',Number.isFinite(d.relativeStrengthPct)?(d.relativeStrengthPct>0?'+':'')+fmt(d.relativeStrengthPct)+'%':'—'],['KL / TB20',Number.isFinite(d.volumeRatio20)?fmt(d.volumeRatio20)+'x':'—'],['Động lượng 5P',Number.isFinite(d.momentum5dPct)?(d.momentum5dPct>0?'+':'')+fmt(d.momentum5dPct)+'%':'—'],['Biến động 20P',Number.isFinite(d.volatility20dPct)?fmt(d.volatility20dPct)+'%':'—']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');const headlines=(d.headlines||[]).slice(0,3).map(h=>{const u=safeURL(h.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(h.title)} <small>${esc(h.source||'Nguồn')}</small></a>`:'';}).join('');return `<tr class="driver-row"><td colspan="8"><div class="driver-panel"><div class="driver-panel-head"><div><strong>Phân rã biến động · ${esc(d.symbol)}</strong><p>${esc(d.summary||'')}</p></div><span>Mức xác nhận dữ liệu: ${esc(d.confidence||'—')} · ${fmt(d.confidenceScore)}/100</span></div><div class="driver-metrics">${metrics}</div><div class="driver-factors">${factors}</div>${headlines?`<div class="driver-headlines"><span>Tin liên quan gần nhất</span>${headlines}</div>`:''}</div></td></tr>`;}
@@ -4007,6 +4044,21 @@ async function refresh(){
  if(newsStale(state.news)&&LIVE_FALLBACK_API){
   try{const live=await liveFallback('news');state.news=mergeNewsBundles(state.news,live,true);usedNewsFallback=true;}catch(error){newsFallbackError=String(error?.message||error).slice(0,120);}
  }
+ let usedVerifiedMinuteArchive=false;
+ if(state.symbol&&quoteStale(state.quotes[state.symbol])){
+  const requested=state.symbol;
+  try{
+   const history=await get('intraday/'+requested+'.json');
+   if(state.symbol===requested){
+    const recovered=quoteFromVerifiedMinutes(history,requested,state.quotes[requested]);
+    if(recovered){
+     window.FinMarketData.mergeQuotes(state.quotes,{[requested]:recovered});
+     state.priceOnlyMode=true;
+     usedVerifiedMinuteArchive=true;
+    }
+   }
+  }catch(_){/* Keep explicit stale state when minute history is unavailable. */}
+ }
  let selected=state.quotes[state.symbol],usedCloseCatch=false;
  if(LIVE_FALLBACK_API&&((marketSessionActive()&&quoteNeedsFallback(selected))||quoteNeedsCloseCatch(selected))){
   try{
@@ -4026,7 +4078,7 @@ async function refresh(){
  if(state.initialized&&previousNewsMax){const fresh=(state.news?.items||[]).filter(x=>(Date.parse(x.publishedAt)||0)>previousNewsMax).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));const relevant=strictCompanyNews(fresh,state.symbol,1)[0];if(relevant)chartController.noteNews(relevant);/* Watchlist news are not validated issuer impacts: no browser push. */}
  state.initialized=true;window.FinQueryAI?.sync(state.symbol);
  const degraded=results.some(r=>r.status==='rejected'),bundleWaiting=results[0].status==='rejected';
- const refreshStatus=$('market-refresh-status');if(refreshStatus)refreshStatus.textContent=state.priceOnlyMode?'Giá đã được tải riêng; bộ phân tích, chiến lược và rủi ro đang chờ đồng bộ cùng phiên.':bundleWaiting?'Đang đồng bộ bộ dữ liệu mới; hệ thống giữ snapshot hoàn chỉnh gần nhất.':currentQuote&&!currentQuoteLive&&marketSessionActive()?(quoteFallbackError?'Nguồn trực tiếp chưa phản hồi; hệ thống đang tự thử lại.':'Đang đồng bộ snapshot mới trong phiên.'):usedQuoteFallback?'Giá trực tiếp đã cập nhật; các module phân tích giữ snapshot hoàn chỉnh gần nhất cho đến khi đồng bộ xong.':usedCloseCatch?(marketPhase()==='LUNCH'?'Đã đồng bộ giá chốt phiên sáng.':'Đã đồng bộ giá chốt phiên chiều.'):(degraded?'Một phần dữ liệu chưa tải được; giữ snapshot hoàn chỉnh gần nhất nếu có.':'');
+ const refreshStatus=$('market-refresh-status');if(refreshStatus)refreshStatus.textContent=usedVerifiedMinuteArchive?'Giá phiên gần nhất lấy từ dữ liệu khớp lệnh 1 phút đã ghi nhận. Bộ phân tích vẫn chờ snapshot đồng bộ cùng phiên.':state.priceOnlyMode?'Giá đã được tải riêng; bộ phân tích, chiến lược và rủi ro đang chờ đồng bộ cùng phiên.':bundleWaiting?'Đang đồng bộ bộ dữ liệu mới; hệ thống giữ snapshot hoàn chỉnh gần nhất.':currentQuote&&!currentQuoteLive&&marketSessionActive()?(quoteFallbackError?'Nguồn trực tiếp chưa phản hồi; hệ thống đang tự thử lại.':'Đang đồng bộ snapshot mới trong phiên.'):usedQuoteFallback?'Giá trực tiếp đã cập nhật; các module phân tích giữ snapshot hoàn chỉnh gần nhất cho đến khi đồng bộ xong.':usedCloseCatch?(marketPhase()==='LUNCH'?'Đã đồng bộ giá chốt phiên sáng.':'Đã đồng bộ giá chốt phiên chiều.'):(degraded?'Một phần dữ liệu chưa tải được; giữ snapshot hoàn chỉnh gần nhất nếu có.':'');
  const selectedAge=Number.isFinite(quoteAgeMinutes(currentQuote))?quoteAgeMinutes(currentQuote):null;
  document.dispatchEvent(new CustomEvent('finquery:market-refresh',{detail:{symbol:state.symbol,selectedAge,selectedFresh:Boolean(currentQuoteLive),usedQuoteFallback,usedCloseCatch,usedNewsFallback,quoteFallbackError,newsFallbackError,sourceTime:currentQuote?.sourceTime||null,checkedAt:currentQuote?.collectedAt||null}}));
  }catch(error){console.error('Market refresh failed',error);manageQuoteRetry(false);const status=$('market-refresh-status');if(status)status.textContent='Cập nhật bị gián đoạn; hệ thống đang tự thử lại.';}finally{state.refreshing=false;if(refreshButton)refreshButton.disabled=false;}
