@@ -1126,3 +1126,55 @@ svg[data-fq-inspect] .fq-chart-cursor{fill:#fff;stroke:#3565c7;stroke-width:2.5}
 /* News navigation: touch-friendly on compact displays without research telemetry. */
 @media(max-width:850px){.news-primary-tabs button{min-height:40px!important}}
 @media(max-width:760px){.news-primary-tabs{scrollbar-width:thin;overscroll-behavior-x:contain}.news-primary-tabs button{flex-shrink:0}}
+
+
+/* FinQuery ownership disclosure table: prevent long persons and notices overlapping cells. */
+#market-ownership-content .ownership-table-scroll{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+#market-ownership-content .ownership-table{
+  width:100%;
+  min-width:1530px;
+  table-layout:fixed;
+  border-collapse:separate;
+}
+#market-ownership-content .ownership-table th,
+#market-ownership-content .ownership-table td{
+  min-width:0;
+  max-width:none;
+  box-sizing:border-box;
+  vertical-align:top;
+  text-overflow:clip;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  white-space:normal;
+}
+#market-ownership-content .ownership-table td strong,
+#market-ownership-content .ownership-table td small{
+  display:block;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.5;
+}
+#market-ownership-content .ownership-table td.owner-date,
+#market-ownership-content .ownership-table td.owner-number{
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+#market-ownership-content .ownership-table-scroll:focus-visible{
+  outline:2px solid #416beb;
+  outline-offset:2px;
+}
+@media(max-width:640px){
+  #market-ownership-content .ownership-table{min-width:1530px}
+  #market-ownership-content .ownership-table td,
+  #market-ownership-content .ownership-table th{padding:10px 9px}
+}
