@@ -21,7 +21,7 @@ FRONT = Path(__file__).resolve().parents[1] / "frontend"
 WIDTHS = [(320, 720), (360, 780), (390, 844), (430, 932),
           (768, 900), (1024, 800), (1440, 900), (1920, 1080)]
 CSS = ("style.css", "market.css", "risk-monitor.css", "responsive-system.css", "fonts.css")
-JS = ("responsive-navigation.js", "section-collapse.js", "workspace-tabs.js")
+JS = ("responsive-navigation.js", "section-collapse.js", "workspace-tabs.js", "dashboard.js")
 
 
 def fixture(folder):
@@ -95,6 +95,15 @@ def main():
                   document.getElementById('macro-body').hidden=false;
                   document.getElementById('macro-body').style.display='block';
                   document.querySelector('body').classList.remove('site-locked');
+                  const periodKeys=['2024-Q2','2024-Q3','2024-Q4','2026-Q1','2026-Q2','2026-Q3'];
+                  const amounts=[1128801062,1156917195,1289644328,1611222764,1733012662,1837857452];
+                  const values=Object.fromEntries(periodKeys.map((period,i)=>[period,amounts[i]]));
+                  const dashboardFixture={symbol:'MBB',periodType:'quarter',periods:periodKeys,sections:[
+                   {id:'balance_sheet',name:'Bảng cân đối kế toán',rows:[
+                    {id:'total_assets',label:'Tổng tài sản',unit:'triệu đồng',values}
+                   ]}
+                  ]};
+                  window.FinancialDashboard.render(dashboardFixture,periodKeys,'assets');
                 """)
                 report = driver.execute_script("""
                     const $=s=>document.querySelector(s);
@@ -131,7 +140,14 @@ def main():
                       riskTable:box('.risk-stock-table-wrap'),
                       compactToggle:box('#finquery-nav-toggle'),
                       tabFits,controlsFit,leaks,touch,
-                      advancedClosed:!$('#chart-advanced-tools').open};
+                      advancedClosed:!$('#chart-advanced-tools').open,
+                      trendPeriodTicks:[...document.querySelectorAll('#trend-chart .trend-axis-tick')]
+                        .filter(e=>getComputedStyle(e).display!=='none').map(e=>{
+                         const r=e.getBoundingClientRect();
+                         return {text:e.textContent,left:r.left,right:r.right};
+                        }),
+                      trendContainer:box('#trend-chart'),
+                      trendReadout:box('#trend-chart .chart-readout')};
                 """)
                 print("FINQUERY_RESPONSIVE", width, json.dumps(report, ensure_ascii=False), flush=True)
                 assert report["documentWidth"] <= width + 2, ("document overflow", width, report)
@@ -139,6 +155,12 @@ def main():
                 assert report["tabFits"] and report["controlsFit"], ("clipped tabs/controls", width, report)
                 assert report["advancedClosed"], ("advanced tools expanded by default", width)
                 assert report["chart"]["width"] > 150, ("chart collapsed", width)
+                axis=report["trendPeriodTicks"]
+                assert len(axis)>=2, ("financial axis labels not drawn", width, axis)
+                assert all(axis[i]["left"]>=axis[i-1]["right"]-1 for i in range(1,len(axis))), ("overlapping financial axis labels",width,axis)
+                assert report["trendReadout"]["right"]<=width+2, ("financial chart readout overflow",width,report["trendReadout"])
+                if width<=430:
+                    assert report["trendContainer"]["scroll"]>report["trendContainer"]["client"], ("mobile financial chart needs its own horizontal scroll",width,report["trendContainer"])
                 assert report["table"]["scroll"] >= report["table"]["client"], ("report table clipped", width)
                 assert report["riskTable"]["scroll"] >= report["riskTable"]["client"], ("risk table clipped", width)
                 if width <= 850:
