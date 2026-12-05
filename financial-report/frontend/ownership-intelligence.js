@@ -126,7 +126,10 @@ function render(){
    (kind||volume?'<small>'+esc([kind,volume].filter(Boolean).join(' · '))+'</small>':'')+'</td>'+
    '</tr>';
  }).join('');
- const table='<div class="ownership-table-scroll"><table class="ownership-table"><thead><tr>'+
+ const table='<div class="ownership-table-scroll" tabindex="0" role="region" aria-label="Bảng công bố giao dịch người nội bộ, cuộn ngang để xem toàn bộ cột"><table class="ownership-table"><colgroup>'+
+ '<col style="width:110px"><col style="width:300px"><col style="width:285px"><col style="width:115px"><col style="width:125px">'+
+ '<col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:235px">'+
+ '</colgroup><thead><tr>'+
  '<th>Công bố</th><th>Người/tổ chức</th><th>Giao dịch</th><th>Số lượng</th><th>Nắm giữ sau</th>'+
  '<th>T+1</th><th>T+3</th><th>T+5</th><th>T+10</th><th>Diễn biến</th>'+
  '</tr></thead><tbody>'+list+'</tbody></table></div>';
