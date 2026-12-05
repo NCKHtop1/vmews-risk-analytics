@@ -13,6 +13,8 @@ class ExcelBuilder:
     def build_bytes(self,data,years=None,report_ids=None):
         data=decorate(data)
         years=validate_period(data,years or data.get('periods',data['years']),report_ids)
+        maximum=40 if data.get('periodType')=='quarter' else 10
+        if len(years)>maximum:raise ValueError(f'Chỉ hỗ trợ tối đa {maximum} kỳ trong mỗi tệp Excel.')
         sections=[s for s in data['sections'] if report_ids is None or s['id'] in report_ids]
         workbook=Workbook();workbook.remove(workbook.active)
         groups=[('BCTC',[s for s in sections if s['id'] not in ('ratios','derived_ratios','notes')]),('Chi_so',[s for s in sections if s['id'] in ('ratios','derived_ratios')]),('Thuyet_minh',[s for s in sections if s['id']=='notes'])]
