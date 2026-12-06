@@ -128,7 +128,7 @@ function renderYears(){
  const checkbox=p=>`<label class="year-option"><input type="checkbox" value="${p}" ${state.years.includes(p)?'checked':''} ${!available.includes(p)?'disabled':''} aria-label="${state.mode==='quarter'?'Quý '+String(p).at(-1)+' năm '+String(p).slice(0,4):'Năm '+p}"><span>${state.mode==='quarter'?'Q'+String(p).at(-1):p}</span></label>`;
  $('year-options').classList.toggle('quarter-grid',state.mode==='quarter');
  $('year-options').innerHTML=state.mode==='quarter'?[...new Set(all.map(p=>p.slice(0,4)))].reverse().map(y=>`<div class="period-year">${y}</div><div class="quarter-row">${[1,2,3,4].map(q=>y+'-Q'+q).map(checkbox).join('')}</div>`).join(''):all.map(checkbox).join('');
- $('availability').textContent=available.length?`${state.data.symbol}: ${available.length} ${state.mode==='quarter'?'quý':'năm'} có dữ liệu, từ ${label(available[0])} đến ${label(available.at(-1))}. Có thể tải tối đa ${exportLimitText()} khi nguồn có đủ kỳ.`:'Chưa có kỳ phù hợp với nội dung đã chọn.';
+ $('availability').textContent=available.length?`${state.data.symbol} · ${label(available[0])}–${label(available.at(-1))} · ${available.length} ${state.mode==='quarter'?'quý':'năm'}`:'Chưa có kỳ phù hợp.';
 }
 function renderReports(){if(!state.data)return;$('report-options').innerHTML=state.data.sections.map(s=>`<div class="report-option"><input type="checkbox" id="report-${esc(s.id)}" value="${esc(s.id)}" ${!s.periods.length?'disabled':''} ${state.reports.includes(s.id)?'checked':''}><label for="report-${esc(s.id)}">${esc(names[s.id]||s.name)}${s.qualityStatus==='periods_unverified'?' · Chưa khớp kỳ':''}</label><small>${s.rows.filter(r=>Object.values(r.values).some(v=>v!==null)).length}</small></div>`).join('');}
 function renderPreview(){
