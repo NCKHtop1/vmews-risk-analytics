@@ -224,5 +224,5 @@ test('Dolphin UI exposes reconnect after invalid browser session key',()=>{
  assert.match(src,/rememberSession\(secret\);state\.model=model;state\.geminiReady=true/);
  assert.match(src,/Gemini đã trả lời thử thành công/);
  assert.doesNotMatch(src,/renderGeminiStatus\('Không thể generateContent · '/);
- assert.match(css,/\.dolphin-key-form\[hidden\]\{display:none!important\}/);
+ assert.match(css,/\.dolphin-key-form\[hidden\],\.dolphin-disconnect\[hidden\]\{display:none!important\}/);
 });
