@@ -51,6 +51,22 @@ button.term-info-button.term-info-inline{width:14px!important;height:14px!import
  .dolphin-connect-card.server-connected{margin:10px 10px 0}
  .dolphin-evidence-tag{font-size:8px}
 }
+
+
+/* Dolphin connection remediation: never conceal the key form after a failed probe. */
+.dolphin-connect-guide[hidden],.dolphin-key-form[hidden],.dolphin-disconnect[hidden]{display:none!important}
+.dolphin-connect-card.needs-key{border-color:#d5dff0;background:#f9fbff}
+.dolphin-connect-card.needs-key .dolphin-connect-head small{color:#985024;line-height:1.55;font-weight:600}
+.dolphin-connect-card.needs-key .dolphin-connect-guide{display:grid;gap:8px}
+.dolphin-connect-card.needs-key .dolphin-connect-guide p{font-size:10px;line-height:1.6;color:#40546d}
+.dolphin-connect-card.needs-key .dolphin-key-form{display:flex;align-items:stretch;gap:8px;min-width:0}
+.dolphin-connect-card.needs-key .dolphin-key-form input{min-height:38px;min-width:0;flex:1;font-size:12px}
+.dolphin-connect-card.needs-key .dolphin-key-form button{min-height:38px;white-space:nowrap}
+@media(max-width:600px){
+ .dolphin-connect-card.needs-key .dolphin-key-form{flex-direction:column}
+ .dolphin-connect-card.needs-key .dolphin-key-form input,
+ .dolphin-connect-card.needs-key .dolphin-key-form button{width:100%;min-height:40px}
+}
 </style><style>.market-section{margin:0 0 30px;padding:24px;background:#fff;border:1px solid #e3e9f1;border-radius:18px;min-width:0}.market-top,.market-controls,.price-head,.market-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.market-top h2{font-size:22px;margin:0}.market-subtitle{color:#778399;font-size:12px;line-height:1.7}.market-section button,.market-section select,.market-section input[type=search]{font:inherit;border:1px solid #dfe6ef;border-radius:8px;background:#fff;padding:8px 12px;color:#273650}.market-section button{cursor:pointer}.market-section button:hover{background:#eef4ff}.market-section button:focus-visible,.market-section select:focus-visible,.market-section input:focus-visible{outline:2px solid #416beb;outline-offset:2px}.market-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:22px;margin-top:22px}.market-price{min-width:0}.price-head h3{margin:0 0 6px;font-size:20px}#quote-price{font-size:28px;font-weight:700;letter-spacing:-1px}#quote-change{margin-left:12px;font-weight:600}.price-up{color:#08875f!important}.price-down{color:#cb3f54!important}.price-flat{color:#a77b11!important}.market-controls{justify-content:flex-start;margin:18px 0 10px;font-size:12px}.market-controls label{display:flex;align-items:center;gap:5px}.ma20-label{color:#b17a17}.ma50-label{color:#7766d8}#price-chart{min-height:220px;outline-offset:4px}#price-chart svg{width:100%;display:block}.axis-label{font-family:inherit;font-size:11px;fill:#7c889a}#price-readout{font-size:11px;min-height:32px;line-height:1.7;color:#4c5c75;font-variant-numeric:tabular-nums}#chart-scroll{width:100%;accent-color:#4263d9}#chart-range-label{font-size:11px;color:#6a7890}.market-news{border-left:1px solid #e7edf4;padding-left:22px;min-width:0}.market-news h3{margin:0;font-size:16px}.market-news select{font-size:12px;margin-top:10px}#news-list{max-height:430px;overflow:auto}.news-item{padding:13px 0;border-bottom:1px solid #edf0f6}.news-item p{font-size:11px;color:#566981;margin:0 0 6px}.news-item p span{color:#8691a4}.news-item a{color:#253750;text-decoration:none;font-size:13px;line-height:1.6;font-weight:550}.news-item a:hover{color:#4167db}.market-empty{padding:25px 12px;color:#7d8a9f;font-size:13px;line-height:1.7}.market-board{margin-top:25px;border-top:1px solid #e6ecf4;padding-top:20px}.market-board h3{font-size:16px;margin:0}.market-toolbar{font-size:12px;margin:14px 0}.market-toolbar label{display:flex;gap:6px;align-items:center}.market-table-wrap{max-height:325px;overflow:auto}.market-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.market-table td,.market-table th{padding:9px 10px;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap}.market-table thead th{position:sticky;top:0;background:#f6f8fc;color:#65748d;font-weight:500;z-index:1}.market-table th:nth-child(2){text-align:left}.market-table tbody .selected{background:#f0f4ff}.market-table .star-button,.market-table .ticker-link{padding:0;border:0;background:none;font-size:14px}.market-table .star-button{color:#c59735}.market-table .ticker-link{color:#315ac8;font-weight:700}.market-footnote{font-size:11px;line-height:1.7;color:#8290a5;margin-bottom:0}@media(max-width:1000px){.market-grid{grid-template-columns:1fr}.market-news{border-left:0;border-top:1px solid #e7edf4;padding:20px 0 0}#news-list{max-height:300px}}@media(max-width:600px){.market-section{padding:16px 12px}.market-top h2{font-size:19px}.market-controls{gap:7px}.market-section button,.market-section select{padding:7px 9px}#price-chart{min-height:160px}.market-toolbar input{max-width:180px}}
 
 /* Quote board columns are independent of financial statement columns. */
@@ -8811,9 +8827,32 @@ async function callServerLLM(question,context,sources,owner){
  return {...payload,provider:'FinQuery AI server',model:payload.model,
   researchPass:{status:'one_pass'},anchors:provenanceAnchors()};
 }
+function looksLikeGeminiKey(value){return /^AIza[A-Za-z0-9_-]{20,200}$/.test(String(value||''));}
 function sessionSecret(){
- if(state.directKey)return state.directKey;
- try{return sessionStorage.getItem(GEMINI_SESSION_KEY)?.trim()||'';}catch{return'';}
+ let key=state.directKey;
+ if(!key)try{key=sessionStorage.getItem(GEMINI_SESSION_KEY)?.trim()||'';}catch{}
+ if(key&&!looksLikeGeminiKey(key)){
+  // Old/incorrect session keys must never hide the connection form.
+  state.directKey='';state.geminiReady=false;state.lastGeminiError='GEMINI_KEY_FORMAT_INVALID';
+  try{sessionStorage.removeItem(GEMINI_SESSION_KEY);}catch{}
+  return '';
+ }
+ return key||'';
+}
+function explainGeminiConnectionError(error){
+ const code=String(error?.code||error?.message||error||'');
+ if(code==='GEMINI_KEY_REQUIRED'||code==='AI_BACKEND_NEEDS_PERSONAL_KEY')
+  return 'Chưa có khóa AI. Dán khóa Gemini để kết nối, hoặc quản trị viên bật AI máy chủ.';
+ if(code==='GEMINI_KEY_FORMAT_INVALID')
+  return 'Khóa chưa đúng định dạng Gemini (thường bắt đầu bằng AIza). Hãy nhập lại.';
+ if(code==='GEMINI_KEY_UNAVAILABLE'||/HTTP (?:401|403)/.test(code))
+  return 'Khóa Gemini bị từ chối. Kiểm tra quyền API tại Google AI Studio hoặc đổi khóa.';
+ if(code==='GEMINI_QUOTA'||/HTTP 429/.test(code))
+  return 'Gemini đang giới hạn quota. Thử lại sau hoặc chọn khóa khác.';
+ if(code==='GEMINI_MODEL_UNAVAILABLE')return 'Khóa này chưa có model Flash phù hợp.';
+ if(code==='GEMINI_PROVIDER_UNAVAILABLE'||code==='GEMINI_UPSTREAM_UNAVAILABLE')
+  return 'Chưa xác minh được phản hồi Gemini. Kiểm tra kết nối và thử lại.';
+ return 'Không kết nối được Gemini. Vui lòng thử lại với một khóa hợp lệ.';
 }
 function rememberSession(secret){
  state.directKey=String(secret||'').trim();state.geminiReady=false;state.lastGeminiError='';
@@ -9320,22 +9359,24 @@ function renderGeminiStatus(message=''){
   guide=$('dolphin-gemini-guide'),disconnect=$('dolphin-gemini-disconnect'),note=$('dolphin-gemini-note');
  card?.classList.toggle('connected',server||ready);
  card?.classList.toggle('server-connected',server);
- if(status)status.textContent=message||(server?'FinQuery AI Gateway đã cấu hình · '+modeLabel():
-  ready?'Gemini cá nhân đã xác thực · '+(state.model||'Flash'):
-  state.serverByok?(secret?'Máy chủ Dolphin V7 · Gemini bằng khóa cá nhân':'Máy chủ Dolphin V7 sẵn sàng · kết nối Gemini cá nhân'):
-  state.serverError?('Máy chủ AI chưa sẵn sàng · '+state.serverError):
-  secret?'Gemini cá nhân cần kiểm tra lại.':'Dùng Gemini cá nhân khi máy chủ chưa sẵn sàng.');
- if(form)form.hidden=server||Boolean(secret);
- if(guide)guide.hidden=server||Boolean(secret);
+ card?.classList.toggle('needs-key',!server&&!ready);
+ if(status)status.textContent=message||(server?'AI máy chủ đã cấu hình · chỉ xác nhận sau khi model phản hồi':
+  ready?'Gemini đã trả lời thử thành công · '+(state.model||'Flash'):
+  state.lastGeminiError?explainGeminiConnectionError(state.lastGeminiError):
+  state.serverByok?(secret?'Có khóa Gemini trong phiên · cần xác minh lại':'Chưa kết nối AI · hãy dán khóa Gemini bên dưới'):
+  state.serverError?('AI máy chủ chưa sẵn sàng · '+state.serverError):
+  secret?'Khóa Gemini cần xác minh lại.':'Chưa kết nối AI · cần API key Gemini hoặc AI máy chủ.');
+ if(form)form.hidden=server||ready;
+ if(guide)guide.hidden=server||ready;
  if(disconnect)disconnect.hidden=server||!secret;
- if(note)note.textContent=server?'Dữ liệu FinQuery được xử lý qua API đã xác thực. Không cần nhập khóa AI.':
-  ready?'Gemini qua máy chủ FinQuery · '+modeLabel()+' · khóa không lưu trên server.':
-  'Khi dùng Gemini cá nhân, khóa được gửi bằng HTTPS đến máy chủ FinQuery cho yêu cầu đó, không lưu ở server.';
+ if(note)note.textContent=server?'FinQuery gửi yêu cầu qua API đã xác thực, kết nối model được kiểm tra khi phân tích.':
+  ready?'Gemini đã xác nhận generateContent · '+modeLabel()+' · khóa không lưu trên server.':
+  'Nhập API key tại đây, không gửi qua chat. Khi dùng Gemini cá nhân, khóa chỉ chuyển qua HTTPS tới máy chủ cho từng yêu cầu, không lưu ở server.';
  document.querySelectorAll('[data-dolphin-mode]').forEach(b=>b.classList.toggle('active',b.dataset.dolphinMode===state.mode));
 }
 async function probeServerGemini(secret){
  if(!state.serverByok)throw Error('Máy chủ BYOK chưa khả dụng.');
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),24000);
  try{
   const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{
    method:'POST',credentials:'same-origin',cache:'no-store',
@@ -9343,23 +9384,48 @@ async function probeServerGemini(secret){
    body:JSON.stringify({probe:true,geminiApiKey:secret}),signal:controller.signal
   });
   const result=await res.json().catch(()=>({}));
-  if(!res.ok||result.ok!==true)throw Error(result.error||'Máy chủ không xác nhận được khóa Gemini.');
+  if(!res.ok||result.ok!==true||result.generationVerified!==true){
+   const err=new Error(String(result.error||'GEMINI_PROVIDER_UNAVAILABLE'));
+   err.code=String(result.error||'GEMINI_PROVIDER_UNAVAILABLE');
+   err.status=res.status;throw err;
+  }
   state.model=String(result.model||'Gemini Flash');state.geminiReady=true;state.lastGeminiError='';
   return state.model;
  }finally{clearTimeout(timer);}
 }
 async function connectGeminiFromUI(){
- const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();if(!secret)return;
- if(button)button.disabled=true;renderGeminiStatus('Đang test generateContent thật với Google Gemini…');
- try{rememberSession(secret);const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);if(input)input.value='';renderGeminiStatus(state.serverByok?'Đã xác nhận khóa và danh sách model · '+model:'Gemini phản hồi OK · '+model);}
- catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);if(Number(error?.status)===401)forgetSession();if(input)input.value='';renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
- finally{if(button)button.disabled=false;}
+ const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();
+ if(!secret){renderGeminiStatus(explainGeminiConnectionError('GEMINI_KEY_REQUIRED'));input?.focus();return;}
+ if(!looksLikeGeminiKey(secret)){
+  state.lastGeminiError='GEMINI_KEY_FORMAT_INVALID';
+  renderGeminiStatus(explainGeminiConnectionError(state.lastGeminiError));input?.focus();return;
+ }
+ if(button)button.disabled=true;renderGeminiStatus('Đang kiểm tra phản hồi generateContent thật…');
+ try{
+  const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);
+  rememberSession(secret);state.model=model;state.geminiReady=true;state.lastGeminiError='';
+  if(input)input.value='';renderGeminiStatus('Gemini đã trả lời thử thành công · '+model);
+ }catch(error){
+  // Do not persist invalid keys; preserve the input so it can be corrected.
+  forgetSession();state.lastGeminiError=String(error?.code||error?.message||error);
+  renderGeminiStatus(explainGeminiConnectionError(state.lastGeminiError));
+  input?.focus();
+ }finally{if(button)button.disabled=false;}
 }
 async function refreshGeminiSession(){
- mountGeminiUI();const secret=sessionSecret();if(!secret)return;
- renderGeminiStatus('Đang kiểm tra lại generateContent…');
- try{const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);renderGeminiStatus(state.serverByok?'Gemini đã xác nhận danh sách model · '+model:'Gemini phản hồi OK · '+model);}
- catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
+ mountGeminiUI();const secret=sessionSecret();
+ if(!secret){renderGeminiStatus();return;}
+ renderGeminiStatus('Đang kiểm tra lại phản hồi Gemini…');
+ try{
+  const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);
+  state.geminiReady=true;state.lastGeminiError='';
+  renderGeminiStatus('Gemini đã trả lời thử thành công · '+model);
+ }catch(error){
+  state.geminiReady=false;const code=String(error?.code||error?.message||error);
+  if(['GEMINI_KEY_REQUIRED','GEMINI_KEY_FORMAT_INVALID','GEMINI_KEY_UNAVAILABLE'].includes(code))forgetSession();
+  state.lastGeminiError=code;
+  renderGeminiStatus(explainGeminiConnectionError(code));
+ }
 }
 function ensureGlobalAILayer(){
  const body=document.body;if(!body)return;
