@@ -629,9 +629,32 @@ async function callServerLLM(question,context,sources,owner){
  return {...payload,provider:'FinQuery AI server',model:payload.model,
   researchPass:{status:'one_pass'},anchors:provenanceAnchors()};
 }
+function looksLikeGeminiKey(value){return /^AIza[A-Za-z0-9_-]{20,200}$/.test(String(value||''));}
 function sessionSecret(){
- if(state.directKey)return state.directKey;
- try{return sessionStorage.getItem(GEMINI_SESSION_KEY)?.trim()||'';}catch{return'';}
+ let key=state.directKey;
+ if(!key)try{key=sessionStorage.getItem(GEMINI_SESSION_KEY)?.trim()||'';}catch{}
+ if(key&&!looksLikeGeminiKey(key)){
+  // Old/incorrect session keys must never hide the connection form.
+  state.directKey='';state.geminiReady=false;state.lastGeminiError='GEMINI_KEY_FORMAT_INVALID';
+  try{sessionStorage.removeItem(GEMINI_SESSION_KEY);}catch{}
+  return '';
+ }
+ return key||'';
+}
+function explainGeminiConnectionError(error){
+ const code=String(error?.code||error?.message||error||'');
+ if(code==='GEMINI_KEY_REQUIRED'||code==='AI_BACKEND_NEEDS_PERSONAL_KEY')
+  return 'Chưa có khóa AI. Dán khóa Gemini để kết nối, hoặc quản trị viên bật AI máy chủ.';
+ if(code==='GEMINI_KEY_FORMAT_INVALID')
+  return 'Khóa chưa đúng định dạng Gemini (thường bắt đầu bằng AIza). Hãy nhập lại.';
+ if(code==='GEMINI_KEY_UNAVAILABLE'||/HTTP (?:401|403)/.test(code))
+  return 'Khóa Gemini bị từ chối. Kiểm tra quyền API tại Google AI Studio hoặc đổi khóa.';
+ if(code==='GEMINI_QUOTA'||/HTTP 429/.test(code))
+  return 'Gemini đang giới hạn quota. Thử lại sau hoặc chọn khóa khác.';
+ if(code==='GEMINI_MODEL_UNAVAILABLE')return 'Khóa này chưa có model Flash phù hợp.';
+ if(code==='GEMINI_PROVIDER_UNAVAILABLE'||code==='GEMINI_UPSTREAM_UNAVAILABLE')
+  return 'Chưa xác minh được phản hồi Gemini. Kiểm tra kết nối và thử lại.';
+ return 'Không kết nối được Gemini. Vui lòng thử lại với một khóa hợp lệ.';
 }
 function rememberSession(secret){
  state.directKey=String(secret||'').trim();state.geminiReady=false;state.lastGeminiError='';
@@ -1138,22 +1161,24 @@ function renderGeminiStatus(message=''){
   guide=$('dolphin-gemini-guide'),disconnect=$('dolphin-gemini-disconnect'),note=$('dolphin-gemini-note');
  card?.classList.toggle('connected',server||ready);
  card?.classList.toggle('server-connected',server);
- if(status)status.textContent=message||(server?'FinQuery AI Gateway đã cấu hình · '+modeLabel():
-  ready?'Gemini cá nhân đã xác thực · '+(state.model||'Flash'):
-  state.serverByok?(secret?'Máy chủ Dolphin V7 · Gemini bằng khóa cá nhân':'Máy chủ Dolphin V7 sẵn sàng · kết nối Gemini cá nhân'):
-  state.serverError?('Máy chủ AI chưa sẵn sàng · '+state.serverError):
-  secret?'Gemini cá nhân cần kiểm tra lại.':'Dùng Gemini cá nhân khi máy chủ chưa sẵn sàng.');
- if(form)form.hidden=server||Boolean(secret);
- if(guide)guide.hidden=server||Boolean(secret);
+ card?.classList.toggle('needs-key',!server&&!ready);
+ if(status)status.textContent=message||(server?'AI máy chủ đã cấu hình · chỉ xác nhận sau khi model phản hồi':
+  ready?'Gemini đã trả lời thử thành công · '+(state.model||'Flash'):
+  state.lastGeminiError?explainGeminiConnectionError(state.lastGeminiError):
+  state.serverByok?(secret?'Có khóa Gemini trong phiên · cần xác minh lại':'Chưa kết nối AI · hãy dán khóa Gemini bên dưới'):
+  state.serverError?('AI máy chủ chưa sẵn sàng · '+state.serverError):
+  secret?'Khóa Gemini cần xác minh lại.':'Chưa kết nối AI · cần API key Gemini hoặc AI máy chủ.');
+ if(form)form.hidden=server||ready;
+ if(guide)guide.hidden=server||ready;
  if(disconnect)disconnect.hidden=server||!secret;
- if(note)note.textContent=server?'Dữ liệu FinQuery được xử lý qua API đã xác thực. Không cần nhập khóa AI.':
-  ready?'Gemini qua máy chủ FinQuery · '+modeLabel()+' · khóa không lưu trên server.':
-  'Khi dùng Gemini cá nhân, khóa được gửi bằng HTTPS đến máy chủ FinQuery cho yêu cầu đó, không lưu ở server.';
+ if(note)note.textContent=server?'FinQuery gửi yêu cầu qua API đã xác thực, kết nối model được kiểm tra khi phân tích.':
+  ready?'Gemini đã xác nhận generateContent · '+modeLabel()+' · khóa không lưu trên server.':
+  'Nhập API key tại đây, không gửi qua chat. Khi dùng Gemini cá nhân, khóa chỉ chuyển qua HTTPS tới máy chủ cho từng yêu cầu, không lưu ở server.';
  document.querySelectorAll('[data-dolphin-mode]').forEach(b=>b.classList.toggle('active',b.dataset.dolphinMode===state.mode));
 }
 async function probeServerGemini(secret){
  if(!state.serverByok)throw Error('Máy chủ BYOK chưa khả dụng.');
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),24000);
  try{
   const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{
    method:'POST',credentials:'same-origin',cache:'no-store',
@@ -1161,23 +1186,48 @@ async function probeServerGemini(secret){
    body:JSON.stringify({probe:true,geminiApiKey:secret}),signal:controller.signal
   });
   const result=await res.json().catch(()=>({}));
-  if(!res.ok||result.ok!==true)throw Error(result.error||'Máy chủ không xác nhận được khóa Gemini.');
+  if(!res.ok||result.ok!==true||result.generationVerified!==true){
+   const err=new Error(String(result.error||'GEMINI_PROVIDER_UNAVAILABLE'));
+   err.code=String(result.error||'GEMINI_PROVIDER_UNAVAILABLE');
+   err.status=res.status;throw err;
+  }
   state.model=String(result.model||'Gemini Flash');state.geminiReady=true;state.lastGeminiError='';
   return state.model;
  }finally{clearTimeout(timer);}
 }
 async function connectGeminiFromUI(){
- const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();if(!secret)return;
- if(button)button.disabled=true;renderGeminiStatus('Đang test generateContent thật với Google Gemini…');
- try{rememberSession(secret);const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);if(input)input.value='';renderGeminiStatus(state.serverByok?'Đã xác nhận khóa và danh sách model · '+model:'Gemini phản hồi OK · '+model);}
- catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);if(Number(error?.status)===401)forgetSession();if(input)input.value='';renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
- finally{if(button)button.disabled=false;}
+ const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();
+ if(!secret){renderGeminiStatus(explainGeminiConnectionError('GEMINI_KEY_REQUIRED'));input?.focus();return;}
+ if(!looksLikeGeminiKey(secret)){
+  state.lastGeminiError='GEMINI_KEY_FORMAT_INVALID';
+  renderGeminiStatus(explainGeminiConnectionError(state.lastGeminiError));input?.focus();return;
+ }
+ if(button)button.disabled=true;renderGeminiStatus('Đang kiểm tra phản hồi generateContent thật…');
+ try{
+  const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);
+  rememberSession(secret);state.model=model;state.geminiReady=true;state.lastGeminiError='';
+  if(input)input.value='';renderGeminiStatus('Gemini đã trả lời thử thành công · '+model);
+ }catch(error){
+  // Do not persist invalid keys; preserve the input so it can be corrected.
+  forgetSession();state.lastGeminiError=String(error?.code||error?.message||error);
+  renderGeminiStatus(explainGeminiConnectionError(state.lastGeminiError));
+  input?.focus();
+ }finally{if(button)button.disabled=false;}
 }
 async function refreshGeminiSession(){
- mountGeminiUI();const secret=sessionSecret();if(!secret)return;
- renderGeminiStatus('Đang kiểm tra lại generateContent…');
- try{const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);renderGeminiStatus(state.serverByok?'Gemini đã xác nhận danh sách model · '+model:'Gemini phản hồi OK · '+model);}
- catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
+ mountGeminiUI();const secret=sessionSecret();
+ if(!secret){renderGeminiStatus();return;}
+ renderGeminiStatus('Đang kiểm tra lại phản hồi Gemini…');
+ try{
+  const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);
+  state.geminiReady=true;state.lastGeminiError='';
+  renderGeminiStatus('Gemini đã trả lời thử thành công · '+model);
+ }catch(error){
+  state.geminiReady=false;const code=String(error?.code||error?.message||error);
+  if(['GEMINI_KEY_REQUIRED','GEMINI_KEY_FORMAT_INVALID','GEMINI_KEY_UNAVAILABLE'].includes(code))forgetSession();
+  state.lastGeminiError=code;
+  renderGeminiStatus(explainGeminiConnectionError(code));
+ }
 }
 function ensureGlobalAILayer(){
  const body=document.body;if(!body)return;
