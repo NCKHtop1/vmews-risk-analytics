@@ -621,7 +621,8 @@ async function callServerLLM(question,context,sources,owner){
   e.code=String(payload.error||'DOLPHIN_SERVER_ERROR');e.status=response.status;throw e;
  }
  if(!payload.answer||typeof payload.answer!=='string')throw Error('Dolphin AI không trả về nội dung.');
- state.serverReady=true;state.serverModel=String(payload.model||'AI Gateway');state.serverError='';
+ state.serverReady=payload.sourceMode==='FINQUERY_SERVER_GROUNDED';state.serverByok=payload.sourceMode==='FINQUERY_GROUNDED_BYOK_SERVER';
+ state.serverModel=String(payload.model||'AI Gateway');state.serverError='';
  return {...payload,provider:'FinQuery AI server',model:payload.model,
   researchPass:{status:'one_pass'},anchors:provenanceAnchors()};
 }
