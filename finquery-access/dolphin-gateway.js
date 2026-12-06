@@ -168,6 +168,47 @@ function gatewayEnabled(req){
 function personalGeminiKey(value){
  return typeof value==='string'&&/^AIza[A-Za-z0-9_-]{20,200}$/.test(value)?value:'';
 }
+function managedGeminiKey(){
+ // Optional project-level credential. Never include it in GET status, logs or HTML.
+ return personalGeminiKey(process.env.DOLPHIN_GEMINI_API_KEY);
+}
+function providerStatus(error){
+ const code=String(error?.code||error?.message||'');
+ return ['GEMINI_KEY_REQUIRED','GEMINI_KEY_FORMAT_INVALID','GEMINI_KEY_UNAVAILABLE',
+  'GEMINI_QUOTA','GEMINI_MODEL_UNAVAILABLE','GEMINI_PROVIDER_UNAVAILABLE'].includes(code)
+  ?code:'GEMINI_PROVIDER_UNAVAILABLE';
+}
+async function verifyGeminiGeneration(secret,models,fetcher=fetch){
+ const model=geminiOrder(models,'normal')[0]||geminiOrder(models,'deep')[0];
+ if(!model){const error=new Error('GEMINI_MODEL_UNAVAILABLE');error.code=error.message;throw error;}
+ const url='https://generativelanguage.googleapis.com/v1beta/models/'+
+  encodeURIComponent(model)+':generateContent';
+ let response;
+ try{
+  response=await fetcher(url,{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':secret},
+   body:JSON.stringify({
+    contents:[{role:'user',parts:[{text:'Reply with exactly OK'}]}],
+    generationConfig:{temperature:0,maxOutputTokens:192,
+     ...(/^gemini-3(?:\.|-)/.test(model)?{thinkingConfig:{thinkingLevel:'low'}}:{})}
+   }),
+   signal:AbortSignal.timeout(22000)
+  });
+ }catch{
+  const error=new Error('GEMINI_PROVIDER_UNAVAILABLE');error.code=error.message;throw error;
+ }
+ if(!response.ok){
+  const code=response.status===429?'GEMINI_QUOTA':
+   response.status===401||response.status===403?'GEMINI_KEY_UNAVAILABLE':
+   response.status===404?'GEMINI_MODEL_UNAVAILABLE':'GEMINI_PROVIDER_UNAVAILABLE';
+  const error=new Error(code);error.code=code;throw error;
+ }
+ const data=await response.json().catch(()=>({}));
+ const output=(data.candidates||[]).flatMap(c=>c?.content?.parts||[])
+  .map(p=>String(p.text||'')).join('\n').trim();
+ if(!output){const error=new Error('GEMINI_PROVIDER_UNAVAILABLE');error.code=error.message;throw error;}
+ return model;
+}
 function geminiModelScore(name){
  const m=String(name).match(/^gemini-(\d+)(?:\.(\d+))?/);
  return m?Number(m[1])*100+Number(m[2]||0):0;
@@ -240,35 +281,50 @@ async function inferPersonalGemini(input,secret,fetcher=fetch){
 async function handler(req,res,user,{originAllowed,approveUsage}={}){
  if(!user||user.status!=='active')return reply(res,401,{error:'LOGIN_REQUIRED'});
  if(req.method==='GET')return reply(res,200,{
-  version:'DOLPHIN_V7',configured:gatewayEnabled(req),byokProxy:true,
-  mode:['normal','deep'],transport:'server',provider:'FinQuery AI Gateway / Gemini BYOK',
-  auth:'session',source:'FinQuery',note:'Gateway chưa bật billing vẫn hỗ trợ Gemini qua máy chủ với khóa cá nhân.'
+  version:'DOLPHIN_V7',configured:gatewayEnabled(req)||Boolean(managedGeminiKey()),
+  gatewayConfigured:gatewayEnabled(req),managedKeyConfigured:Boolean(managedGeminiKey()),
+  requiresPersonalKey:!gatewayEnabled(req)&&!managedGeminiKey(),byokProxy:true,
+  connectionVerified:false,mode:['normal','deep'],transport:'server',
+  provider:'FinQuery AI Gateway / Gemini BYOK',
+  auth:'session',source:'FinQuery',
+  note:'Đã cấu hình máy chủ không có nghĩa model đã được xác thực bằng generateContent.'
  });
  if(req.method!=='POST')return reply(res,405,{error:'METHOD_NOT_ALLOWED'});
  if(!originAllowed?.(req))return reply(res,403,{error:'ORIGIN_REQUIRED'});
  let body;
  try{body=parseBody(req);}
  catch(e){return reply(res,e.message==='PAYLOAD_TOO_LARGE'?413:400,{error:e.message||'INVALID_PAYLOAD'});}
- const personalKey=personalGeminiKey(body.geminiApiKey);
+ const rawKey=String(body.geminiApiKey||'').trim();
+ const personalKey=personalGeminiKey(rawKey),managedKey=managedGeminiKey();
  if(body.probe===true){
-  if(!personalKey)return reply(res,400,{error:'GEMINI_KEY_REQUIRED'});
+  if(!rawKey)return reply(res,400,{error:'GEMINI_KEY_REQUIRED',
+   message:'Hãy dán API key Gemini vào ô Kết nối.'});
+  if(!personalKey)return reply(res,422,{error:'GEMINI_KEY_FORMAT_INVALID',
+   message:'Khóa chưa đúng định dạng Gemini API key (thường bắt đầu bằng AIza).'});
   try{
    const models=await listGeminiModels(personalKey);
-   return reply(res,200,{version:'DOLPHIN_V7',ok:models.length>0,
-    mode:'personal',model:geminiOrder(models,'deep')[0]||null,
-    modelListVerified:true,generationVerified:false});
-  }catch(e){return reply(res,422,{error:e.code||'GEMINI_KEY_UNAVAILABLE'});}
+   const model=await verifyGeminiGeneration(personalKey,models);
+   return reply(res,200,{version:'DOLPHIN_V7',ok:true,
+    mode:'personal',model,modelListVerified:true,generationVerified:true});
+  }catch(e){
+   const code=providerStatus(e);
+   return reply(res,code==='GEMINI_QUOTA'?429:422,{error:code});
+  }
  }
  const enabled=gatewayEnabled(req);
- if(!enabled&&!personalKey)return reply(res,503,{error:'AI_BACKEND_NEEDS_PERSONAL_KEY',
-  message:'Máy chủ FinQuery đã hoạt động; cần khóa Gemini cá nhân hoặc bật thanh toán AI Gateway.'});
+ if(rawKey&&!personalKey&&!enabled&&!managedKey)
+  return reply(res,422,{error:'GEMINI_KEY_FORMAT_INVALID',
+   message:'Khóa chưa đúng định dạng Gemini API key.'});
+ if(!enabled&&!managedKey&&!personalKey)return reply(res,503,{error:'AI_BACKEND_NEEDS_PERSONAL_KEY',
+  message:'Máy chủ FinQuery chưa được cấp model. Hãy kết nối Gemini cá nhân hoặc cấu hình DOLPHIN_GEMINI_API_KEY trên Vercel.'});
  let input;
  try{input=sanitizedInput(body);}
  catch(e){return reply(res,e.message==='CONTEXT_TOO_LARGE'||e.message==='PAYLOAD_TOO_LARGE'?413:400,{error:e.message||'INVALID_REQUEST'});}
  if(throttled(user))return reply(res,429,{error:'DOLPHIN_USER_RATE_LIMIT'});
  if(approveUsage&&!(await approveUsage(user)))return reply(res,429,{error:'DOLPHIN_USER_HOURLY_QUOTA'});
  try{
-  const value=enabled?await infer(input,token(req)):await inferPersonalGemini(input,personalKey);
+  const value=enabled?await infer(input,token(req)):
+   await inferPersonalGemini(input,managedKey||personalKey);
   return reply(res,200,{...value,contextVersion:String(input.context.contextVersion||'').slice(0,80)});
  }catch(e){
   console.warn('[dolphin-v7]',e.code||'AI_UPSTREAM_UNAVAILABLE',
@@ -286,6 +342,8 @@ handler.infer=infer;
 handler.inferPersonalGemini=inferPersonalGemini;
 handler.listGeminiModels=listGeminiModels;
 handler.gatewayEnabled=gatewayEnabled;
+handler.verifyGeminiGeneration=verifyGeminiGeneration;
+handler.personalGeminiKey=personalGeminiKey;
 handler.sanitizedInput=sanitizedInput;
 handler.auditAnswer=auditAnswer;
 handler.models=MODELS;

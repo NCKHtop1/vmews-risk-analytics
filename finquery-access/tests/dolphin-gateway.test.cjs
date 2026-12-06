@@ -1,6 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
+const vm=require('node:vm');
 const gateway=require('../dolphin-gateway.js');
 const context={
  scope:'financial-report',contextVersion:'DOLPHIN_V7',symbol:'REE',
@@ -135,8 +136,8 @@ test('server probe requires a recognized personal key and never enables unauthen
  const badKey=response();
  await gateway({method:'POST',headers:{origin:'https://finquery.info.vn'},
   body:{probe:true,geminiApiKey:'wrong'}},badKey,user,{originAllowed:()=>true});
- assert.equal(badKey.status,400);
- assert.equal(badKey.data.error,'GEMINI_KEY_REQUIRED');
+ assert.equal(badKey.status,422);
+ assert.equal(badKey.data.error,'GEMINI_KEY_FORMAT_INVALID');
 });
 test('unpaid Gateway remains disabled until explicit server-side billing flag',()=>{
  const req={headers:{'x-vercel-oidc-token':'qa-fake-token'}};
@@ -147,4 +148,129 @@ test('unpaid Gateway remains disabled until explicit server-side billing flag',(
  assert.equal(gateway.gatewayEnabled(req),true);
  if(prior===undefined)delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
  else process.env.DOLPHIN_AI_GATEWAY_ENABLED=prior;
+});
+
+test('no model credentials in production status yields honest setup state',async()=>{
+ const saved=process.env.DOLPHIN_GEMINI_API_KEY;
+ const savedFlag=process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+ try{
+  delete process.env.DOLPHIN_GEMINI_API_KEY;
+  delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+  const res=response();
+  await gateway({method:'GET',headers:{}},res,{id:'u1',status:'active'},{
+   originAllowed:()=>true
+  });
+  assert.equal(res.status,200);
+  assert.equal(res.data.version,'DOLPHIN_V7');
+  assert.equal(res.data.configured,false);
+  assert.equal(res.data.requiresPersonalKey,true);
+  assert.equal(res.data.connectionVerified,false);
+ }finally{
+  if(saved===undefined)delete process.env.DOLPHIN_GEMINI_API_KEY;
+  else process.env.DOLPHIN_GEMINI_API_KEY=saved;
+  if(savedFlag===undefined)delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+  else process.env.DOLPHIN_AI_GATEWAY_ENABLED=savedFlag;
+ }
+});
+test('a managed API key is an opt-in secret that never appears in status',async()=>{
+ const saved=process.env.DOLPHIN_GEMINI_API_KEY;
+ const savedFlag=process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+ const secret='AIza'+('z'.repeat(34));
+ try{
+  process.env.DOLPHIN_GEMINI_API_KEY=secret;
+  delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+  const res=response();
+  await gateway({method:'GET',headers:{}},res,{id:'u1',status:'active'},{originAllowed:()=>true});
+  assert.equal(res.data.configured,true);
+  assert.equal(res.data.managedKeyConfigured,true);
+  assert.equal(res.data.requiresPersonalKey,false);
+  assert.doesNotMatch(JSON.stringify(res.data),/AIzazzz/);
+ }finally{
+  if(saved===undefined)delete process.env.DOLPHIN_GEMINI_API_KEY;
+  else process.env.DOLPHIN_GEMINI_API_KEY=saved;
+  if(savedFlag===undefined)delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+  else process.env.DOLPHIN_AI_GATEWAY_ENABLED=savedFlag;
+ }
+});
+test('server probe requires an actual generateContent response, not just a model list',async()=>{
+ const valid='AIza'+('t'.repeat(34));
+ const models=['gemini-3.7-flash','gemini-3.1-flash-lite'];
+ let calls=0;
+ const verified=await gateway.verifyGeminiGeneration(valid,models,async(url,opt)=>{
+  calls++;
+  assert.match(url,/\/gemini-3\.1-flash-lite:generateContent$/);
+  assert.equal(opt.headers['x-goog-api-key'],valid);
+  const req=JSON.parse(opt.body);
+  assert.match(req.contents[0].parts[0].text,/Reply with exactly OK/);
+  return {ok:true,json:async()=>({
+   candidates:[{content:{parts:[{text:'OK'}]}}]
+  })};
+ });
+ assert.equal(verified,'gemini-3.1-flash-lite');
+ assert.equal(calls,1);
+ await assert.rejects(gateway.verifyGeminiGeneration(valid,models,async()=>({
+  ok:true,json:async()=>({candidates:[{content:{parts:[]}}]})
+ })),/GEMINI_PROVIDER_UNAVAILABLE/);
+});
+test('Dolphin UI exposes reconnect after invalid browser session key',()=>{
+ const root=path.resolve(__dirname,'../..');
+ const src=fs.readFileSync(path.join(root,'financial-report/frontend/research-ai.js'),'utf8');
+ const css=fs.readFileSync(path.join(root,'financial-report/frontend/style.css'),'utf8');
+ assert.match(src,/function looksLikeGeminiKey\(/);
+ assert.match(src,/state\.lastGeminiError='GEMINI_KEY_FORMAT_INVALID'/);
+ assert.match(src,/sessionStorage\.removeItem\(GEMINI_SESSION_KEY\)/);
+ assert.match(src,/if\(form\)form\.hidden=server\|\|ready;/);
+ assert.match(src,/if\(guide\)guide\.hidden=server\|\|ready;/);
+ assert.match(src,/result\.generationVerified!==true/);
+ assert.match(src,/rememberSession\(secret\);state\.model=model;state\.geminiReady=true/);
+ assert.match(src,/Gemini đã trả lời thử thành công/);
+ assert.doesNotMatch(src,/renderGeminiStatus\('Không thể generateContent · '/);
+ assert.match(css,/\.dolphin-key-form\[hidden\],\.dolphin-disconnect\[hidden\]\{display:none!important\}/);
+});
+
+test('browser status runtime resets stale key and shows input after rejection',()=>{
+ const root=path.resolve(__dirname,'../..');
+ const source=fs.readFileSync(path.join(root,'financial-report/frontend/research-ai.js'),'utf8');
+ const pick=(start,end)=>{
+  const a=source.indexOf(start),b=source.indexOf(end,a+start.length);
+  assert.ok(a>=0&&b>a,'missing '+start);
+  return source.slice(a,b);
+ };
+ const code=pick('function looksLikeGeminiKey(', 'function rememberSession(')+'\n'+
+  pick('function renderGeminiStatus(', 'async function probeServerGemini(');
+ const elems=new Map();
+ for(const name of ['dolphin-gemini-connect','dolphin-gemini-status',
+  'dolphin-gemini-form','dolphin-gemini-guide','dolphin-gemini-disconnect',
+  'dolphin-gemini-note']){
+  elems.set(name,{hidden:true,textContent:'',classList:{toggle(){}}});
+ }
+ const storage=new Map([['key','not-a-gemini-key']]);
+ const state={
+  directKey:'',geminiReady:false,lastGeminiError:'',
+  serverReady:false,serverByok:true,serverError:'',mode:'normal',model:''
+ };
+ const ctx=vm.createContext({
+  state,GEMINI_SESSION_KEY:'key',
+  sessionStorage:{
+   getItem:k=>storage.get(k)||null,
+   removeItem:k=>storage.delete(k)
+  },
+  $:id=>elems.get(id)||null,
+  document:{querySelectorAll:()=>[]},
+  modeLabel:()=> 'Nhanh'
+ });
+ vm.runInContext(code,ctx,{timeout:1500});
+ vm.runInContext('renderGeminiStatus()',ctx);
+ assert.equal(storage.has('key'),false);
+ assert.equal(state.directKey,'');
+ assert.equal(elems.get('dolphin-gemini-form').hidden,false);
+ assert.equal(elems.get('dolphin-gemini-guide').hidden,false);
+ assert.match(elems.get('dolphin-gemini-status').textContent,/Khóa chưa đúng định dạng/);
+ state.directKey='AIza'+('k'.repeat(34));state.geminiReady=true;state.lastGeminiError='';
+ vm.runInContext('renderGeminiStatus()',ctx);
+ assert.equal(elems.get('dolphin-gemini-form').hidden,true);
+ state.geminiReady=false;state.lastGeminiError='GEMINI_KEY_UNAVAILABLE';
+ vm.runInContext('renderGeminiStatus()',ctx);
+ assert.equal(elems.get('dolphin-gemini-form').hidden,false);
+ assert.match(elems.get('dolphin-gemini-status').textContent,/Khóa Gemini bị từ chối/);
 });
