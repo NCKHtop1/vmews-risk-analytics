@@ -43,3 +43,19 @@ button.term-info-button.term-info-inline{width:14px!important;height:14px!import
  .dolphin-connect-card.server-connected{margin:10px 10px 0}
  .dolphin-evidence-tag{font-size:8px}
 }
+
+
+/* Dolphin connection remediation: never conceal the key form after a failed probe. */
+.dolphin-connect-guide[hidden],.dolphin-key-form[hidden],.dolphin-disconnect[hidden]{display:none!important}
+.dolphin-connect-card.needs-key{border-color:#d5dff0;background:#f9fbff}
+.dolphin-connect-card.needs-key .dolphin-connect-head small{color:#985024;line-height:1.55;font-weight:600}
+.dolphin-connect-card.needs-key .dolphin-connect-guide{display:grid;gap:8px}
+.dolphin-connect-card.needs-key .dolphin-connect-guide p{font-size:10px;line-height:1.6;color:#40546d}
+.dolphin-connect-card.needs-key .dolphin-key-form{display:flex;align-items:stretch;gap:8px;min-width:0}
+.dolphin-connect-card.needs-key .dolphin-key-form input{min-height:38px;min-width:0;flex:1;font-size:12px}
+.dolphin-connect-card.needs-key .dolphin-key-form button{min-height:38px;white-space:nowrap}
+@media(max-width:600px){
+ .dolphin-connect-card.needs-key .dolphin-key-form{flex-direction:column}
+ .dolphin-connect-card.needs-key .dolphin-key-form input,
+ .dolphin-connect-card.needs-key .dolphin-key-form button{width:100%;min-height:40px}
+}
