@@ -38,6 +38,7 @@ jobs:
       - run: node --check financial-report/scripts/build_strategy_snapshot.cjs && node --check financial-report/scripts/build_sector_risk_calibration.cjs && node --check financial-report/scripts/build_risk_monitor.cjs
       - run: node --test financial-report/tests/chart_math.test.cjs financial-report/tests/chart_stream.test.cjs financial-report/tests/market_data.test.cjs financial-report/tests/strategy_engine.test.cjs financial-report/tests/strategy_snapshot.test.cjs financial-report/tests/research_agent.test.cjs financial-report/tests/research_ai_deep.test.cjs financial-report/tests/risk_monitor.test.cjs
       - run: node --test financial-report/tests/ownership_table_layout.test.cjs
+      - run: node --test financial-report/tests/ownership_convergence.test.cjs
       - run: node --test financial-report/tests/financial_trend_layout.test.cjs
       - run: node --test financial-report/tests/verified_minute_eod_quote.test.cjs
       - run: node financial-report/tests/knowledge.test.cjs
