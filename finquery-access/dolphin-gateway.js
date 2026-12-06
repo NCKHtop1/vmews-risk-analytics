@@ -162,37 +162,130 @@ async function infer(input,requestToken,fetcher=fetch) {
  const error=new Error(code);error.code=code;error.attempts=attempts.map(x=>({model:x.model,status:x.status}));
  throw error;
 }
+function gatewayEnabled(req){
+ return process.env.DOLPHIN_AI_GATEWAY_ENABLED==='1'&&Boolean(token(req));
+}
+function personalGeminiKey(value){
+ return typeof value==='string'&&/^AIza[A-Za-z0-9_-]{20,200}$/.test(value)?value:'';
+}
+function geminiModelScore(name){
+ const m=String(name).match(/^gemini-(\d+)(?:\.(\d+))?/);
+ return m?Number(m[1])*100+Number(m[2]||0):0;
+}
+async function listGeminiModels(secret,fetcher=fetch){
+ const response=await fetcher('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',{
+  method:'GET',headers:{'x-goog-api-key':secret,Accept:'application/json'},
+  signal:AbortSignal.timeout(10000)
+ });
+ if(!response.ok){
+  const e=new Error(response.status===429?'GEMINI_QUOTA':'GEMINI_KEY_UNAVAILABLE');
+  e.code=e.message;throw e;
+ }
+ const payload=await response.json();
+ const models=(payload.models||[]).filter(m=>{
+  const n=String(m.name||'').replace(/^models\//,'');
+  const actions=m.supportedGenerationMethods||m.supportedActions||[];
+  return /^gemini-[0-9.]+-flash(?:-lite)?(?:-.+)?$/.test(n)&&
+   !/image|audio|tts|embedding|robotics/.test(n)&&
+   (!actions.length||actions.includes('generateContent')||actions.includes('generate_content'));
+ }).map(m=>String(m.name).replace(/^models\//,''));
+ return [...new Set(models)].sort((a,b)=>{
+  const experimental=s=>/preview|experimental|exp-/.test(s)?1:0;
+  return experimental(a)-experimental(b)||geminiModelScore(b)-geminiModelScore(a);
+ });
+}
+function geminiOrder(models,mode){
+ const full=models.filter(n=>/flash/.test(n)&&!/(?:flash-lite|flash_lite)/.test(n));
+ const lite=models.filter(n=>/flash-lite|flash_lite/.test(n));
+ return mode==='deep'?[...full,...lite].slice(0,2):[...lite,...full].slice(0,2);
+}
+async function inferPersonalGemini(input,secret,fetcher=fetch){
+ const models=geminiOrder(await listGeminiModels(secret,fetcher),input.mode);
+ if(!models.length){const e=new Error('GEMINI_MODELS_UNAVAILABLE');e.code=e.message;throw e;}
+ const prompt=gatewayMessages(input).filter(x=>x.role!=='system')
+  .map(x=>x.role+': '+x.content).join('\n\n');
+ const messages={systemInstruction:{parts:[{text:systemPrompt(input.mode)}]},
+  contents:[{role:'user',parts:[{text:prompt}]}],
+  generationConfig:{temperature:0.15,maxOutputTokens:input.mode==='deep'?3600:1600}};
+ const attempts=[];
+ for(let i=0;i<models.length;i++){
+  const model=models[i];
+  try{
+   const response=await fetcher(
+    'https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',
+    {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':secret},
+     body:JSON.stringify(messages),
+     signal:AbortSignal.timeout(input.mode==='deep'?(i?26000:39000):(i?16000:22000))}
+   );
+   if(!response.ok){
+    attempts.push({model,status:response.status});
+    if([400,401,403,429].includes(response.status))break;
+    continue;
+   }
+   const data=await response.json();
+   const answer=(data?.candidates||[]).flatMap(c=>c?.content?.parts||[])
+    .map(p=>p?.text||'').join('\n').trim();
+   if(!answer){attempts.push({model,status:'empty'});continue;}
+   return {answer,model,provider:'Gemini personal key via FinQuery server',
+    sourceMode:'FINQUERY_GROUNDED_BYOK_SERVER',failoverUsed:i>0,
+    qualityAudit:auditAnswer(answer,input),version:'DOLPHIN_V7',
+    sources:[],anchors:[],researchPass:{status:'one_pass'}};
+  }catch(e){attempts.push({model,status:e.name==='TimeoutError'?'timeout':'network'});}
+ }
+ const last=attempts.at(-1)?.status;
+ const code=last===429?'GEMINI_QUOTA':last===401||last===403?'GEMINI_KEY_UNAVAILABLE':'GEMINI_UPSTREAM_UNAVAILABLE';
+ const err=new Error(code);err.code=code;err.attempts=attempts;throw err;
+}
+
 async function handler(req,res,user,{originAllowed,approveUsage}={}){
  if(!user||user.status!=='active')return reply(res,401,{error:'LOGIN_REQUIRED'});
  if(req.method==='GET')return reply(res,200,{
-  version:'DOLPHIN_V7',configured:Boolean(token(req)),
-  mode:['normal','deep'],transport:'server',provider:'Vercel AI Gateway',
-  auth:'session',source:'FinQuery',note:'Kết nối chỉ xác nhận khi gọi model thành công.'
+  version:'DOLPHIN_V7',configured:gatewayEnabled(req),byokProxy:true,
+  mode:['normal','deep'],transport:'server',provider:'FinQuery AI Gateway / Gemini BYOK',
+  auth:'session',source:'FinQuery',note:'Gateway chưa bật billing vẫn hỗ trợ Gemini qua máy chủ với khóa cá nhân.'
  });
  if(req.method!=='POST')return reply(res,405,{error:'METHOD_NOT_ALLOWED'});
  if(!originAllowed?.(req))return reply(res,403,{error:'ORIGIN_REQUIRED'});
- const key=token(req);
- if(!key)return reply(res,503,{error:'AI_GATEWAY_NOT_CONFIGURED'});
+ let body;
+ try{body=parseBody(req);}
+ catch(e){return reply(res,e.message==='PAYLOAD_TOO_LARGE'?413:400,{error:e.message||'INVALID_PAYLOAD'});}
+ const personalKey=personalGeminiKey(body.geminiApiKey);
+ if(body.probe===true){
+  if(!personalKey)return reply(res,400,{error:'GEMINI_KEY_REQUIRED'});
+  try{
+   const models=await listGeminiModels(personalKey);
+   return reply(res,200,{version:'DOLPHIN_V7',ok:models.length>0,
+    mode:'personal',model:geminiOrder(models,'deep')[0]||null,
+    modelListVerified:true,generationVerified:false});
+  }catch(e){return reply(res,422,{error:e.code||'GEMINI_KEY_UNAVAILABLE'});}
+ }
+ const enabled=gatewayEnabled(req);
+ if(!enabled&&!personalKey)return reply(res,503,{error:'AI_BACKEND_NEEDS_PERSONAL_KEY',
+  message:'Máy chủ FinQuery đã hoạt động; cần khóa Gemini cá nhân hoặc bật thanh toán AI Gateway.'});
  let input;
- try{input=sanitizedInput(parseBody(req));}
+ try{input=sanitizedInput(body);}
  catch(e){return reply(res,e.message==='CONTEXT_TOO_LARGE'||e.message==='PAYLOAD_TOO_LARGE'?413:400,{error:e.message||'INVALID_REQUEST'});}
  if(throttled(user))return reply(res,429,{error:'DOLPHIN_USER_RATE_LIMIT'});
  if(approveUsage&&!(await approveUsage(user)))return reply(res,429,{error:'DOLPHIN_USER_HOURLY_QUOTA'});
  try{
-  const value=await infer(input,key);
+  const value=enabled?await infer(input,token(req)):await inferPersonalGemini(input,personalKey);
   return reply(res,200,{...value,contextVersion:String(input.context.contextVersion||'').slice(0,80)});
  }catch(e){
   console.warn('[dolphin-v7]',e.code||'AI_UPSTREAM_UNAVAILABLE',
    e.attempts?.map(x=>x.model+':'+x.status).join(',')||'unknown');
-  return reply(res,e.code==='AI_RATE_LIMIT'?429:e.code==='AI_CREDITS_REQUIRED'?503:502,{
+  return reply(res,e.code==='AI_RATE_LIMIT'||e.code==='GEMINI_QUOTA'?429:e.code==='AI_CREDITS_REQUIRED'?503:502,{
    error:e.code||'AI_UPSTREAM_UNAVAILABLE',message:
     e.code==='AI_CREDITS_REQUIRED'?'AI Gateway chưa có tín dụng sử dụng.':
     e.code==='AI_RATE_LIMIT'?'AI Gateway đang giới hạn tốc độ.':
+    e.code?.startsWith('GEMINI')?'Gemini chưa phản hồi; kiểm tra khóa/quota và thử lại.':
     'AI Gateway chưa trả lời được; dữ liệu FinQuery vẫn sẵn sàng.'
   });
  }
 }
 handler.infer=infer;
+handler.inferPersonalGemini=inferPersonalGemini;
+handler.listGeminiModels=listGeminiModels;
+handler.gatewayEnabled=gatewayEnabled;
 handler.sanitizedInput=sanitizedInput;
 handler.auditAnswer=auditAnswer;
 handler.models=MODELS;
