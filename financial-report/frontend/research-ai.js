@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const DOLPHIN_VERSION='DOLPHIN_V7';
 const AI_MODE_KEY='finquery_dolphin_mode';
-const state={symbol:'',history:[],busy:false,directKey:'',model:'',modelCandidates:[],mode:'normal',lastQuestion:'',currentController:null,geminiReady:false,lastGeminiError:'',serverReady:null,serverModel:'',serverError:''};
+const state={symbol:'',history:[],busy:false,directKey:'',model:'',modelCandidates:[],mode:'normal',lastQuestion:'',currentController:null,geminiReady:false,lastGeminiError:'',serverReady:null,serverByok:false,serverModel:'',serverError:''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const nf=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
@@ -566,13 +566,14 @@ async function refreshServerStatus(){
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
  try{
   const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{method:'GET',credentials:'same-origin',cache:'no-store',signal:ctl.signal});
-  if(!res.ok){state.serverReady=false;return false;}
+  if(!res.ok){state.serverReady=false;state.serverByok=false;return false;}
   const info=await res.json();
   state.serverReady=info.version==='DOLPHIN_V7'&&info.configured===true;
-  state.serverError=state.serverReady?'':String(info.error||'Máy chủ chưa được cấu hình AI Gateway.');
+  state.serverByok=info.version==='DOLPHIN_V7'&&info.byokProxy===true;
+  state.serverError=state.serverReady?'':state.serverByok?'':String(info.error||'Máy chủ chưa được cấu hình AI Gateway.');
   if(state.serverReady)state.serverModel='FinQuery AI Gateway';
   return state.serverReady;
- }catch(error){state.serverReady=false;state.serverError='Máy chủ AI tạm thời không phản hồi.';return false;}
+ }catch(error){state.serverReady=false;state.serverByok=false;state.serverError='Máy chủ AI tạm thời không phản hồi.';return false;}
  finally{clearTimeout(timer);renderGeminiStatus();}
 }
 function compactServerContext(context){
@@ -609,7 +610,8 @@ async function callServerLLM(question,context,sources,owner){
  const response=await fetch(DOLPHIN_SERVER_ENDPOINT,{
   method:'POST',credentials:'same-origin',cache:'no-store',
   headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({question,context:compactServerContext(context),history:state.history.slice(-8),sources,mode:state.mode}),
+  body:JSON.stringify({question,context:compactServerContext(context),history:state.history.slice(-8),sources,mode:state.mode,
+   ...(state.serverReady!==true&&sessionSecret()?{geminiApiKey:sessionSecret()}:{})}),
   signal:owner.signal
  });
  let payload={};try{payload=await response.json();}catch{}
@@ -620,7 +622,7 @@ async function callServerLLM(question,context,sources,owner){
  }
  if(!payload.answer||typeof payload.answer!=='string')throw Error('Dolphin AI không trả về nội dung.');
  state.serverReady=true;state.serverModel=String(payload.model||'AI Gateway');state.serverError='';
- return {...payload,provider:'FinQuery AI Gateway',model:payload.model,
+ return {...payload,provider:'FinQuery AI server',model:payload.model,
   researchPass:{status:'one_pass'},anchors:provenanceAnchors()};
 }
 function sessionSecret(){
@@ -1013,7 +1015,7 @@ async function callLLM(question,owner){
  }
  // Server-first; personal Gemini remains an explicit fallback only.
  let serverFailure=null;
- if(state.serverReady!==false){
+ if(state.serverReady!==false||(state.serverByok&&Boolean(sessionSecret()))){
   try{
    renderGeminiStatus('Dolphin đang đối chiếu dữ liệu qua máy chủ…');
    return await callServerLLM(question,agentContext,sourceHints,owner);
@@ -1099,7 +1101,7 @@ function llmHTML(answer,meta={}){
   meta.qualityAudit?.status==='tagged'?' · có nhãn nguồn':
   meta.qualityAudit?.status==='unverified'?' · cần đối chiếu số liệu':'';
  const model=meta.model?' · '+esc(meta.model):'';
- const sourceHint=meta.provider==='FinQuery AI Gateway'?'Dolphin V7 · máy chủ FinQuery':'Dolphin · Gemini cá nhân';
+ const sourceHint=meta.provider==='FinQuery AI server'?'Dolphin V7 · máy chủ FinQuery':'Dolphin · Gemini cá nhân';
  return '<section class="analysis-block"><div class="analysis-narrative">'+blocks.join('')+'</div><small>'+sourceHint+' · '+esc(modeLabel()+qa)+model+'</small></section>';
 }
 function nearBottom(box){return !box||box.scrollHeight-box.scrollTop-box.clientHeight<120;}
@@ -1134,27 +1136,43 @@ function renderGeminiStatus(message=''){
  card?.classList.toggle('server-connected',server);
  if(status)status.textContent=message||(server?'FinQuery AI Gateway đã cấu hình · '+modeLabel():
   ready?'Gemini cá nhân đã xác thực · '+(state.model||'Flash'):
+  state.serverByok?(secret?'Máy chủ Dolphin V7 · Gemini bằng khóa cá nhân':'Máy chủ Dolphin V7 sẵn sàng · kết nối Gemini cá nhân'):
   state.serverError?('Máy chủ AI chưa sẵn sàng · '+state.serverError):
   secret?'Gemini cá nhân cần kiểm tra lại.':'Dùng Gemini cá nhân khi máy chủ chưa sẵn sàng.');
  if(form)form.hidden=server||Boolean(secret);
  if(guide)guide.hidden=server||Boolean(secret);
  if(disconnect)disconnect.hidden=server||!secret;
  if(note)note.textContent=server?'Dữ liệu FinQuery được xử lý qua API đã xác thực. Không cần nhập khóa AI.':
-  ready?'Gemini cá nhân · '+modeLabel()+' · nguồn dữ liệu FinQuery.':
-  'Khóa Gemini cá nhân chỉ dùng trong phiên trình duyệt; không gửi vào backend.';
+  ready?'Gemini qua máy chủ FinQuery · '+modeLabel()+' · khóa không lưu trên server.':
+  'Khi dùng Gemini cá nhân, khóa được gửi bằng HTTPS đến máy chủ FinQuery cho yêu cầu đó, không lưu ở server.';
  document.querySelectorAll('[data-dolphin-mode]').forEach(b=>b.classList.toggle('active',b.dataset.dolphinMode===state.mode));
+}
+async function probeServerGemini(secret){
+ if(!state.serverByok)throw Error('Máy chủ BYOK chưa khả dụng.');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14000);
+ try{
+  const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{
+   method:'POST',credentials:'same-origin',cache:'no-store',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({probe:true,geminiApiKey:secret}),signal:controller.signal
+  });
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok||result.ok!==true)throw Error(result.error||'Máy chủ không xác nhận được khóa Gemini.');
+  state.model=String(result.model||'Gemini Flash');state.geminiReady=true;state.lastGeminiError='';
+  return state.model;
+ }finally{clearTimeout(timer);}
 }
 async function connectGeminiFromUI(){
  const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();if(!secret)return;
  if(button)button.disabled=true;renderGeminiStatus('Đang test generateContent thật với Google Gemini…');
- try{rememberSession(secret);const model=await validateGemini(secret);if(input)input.value='';renderGeminiStatus('Gemini phản hồi OK · '+model);}
+ try{rememberSession(secret);const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);if(input)input.value='';renderGeminiStatus(state.serverByok?'Đã xác nhận khóa và danh sách model · '+model:'Gemini phản hồi OK · '+model);}
  catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);if(Number(error?.status)===401)forgetSession();if(input)input.value='';renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
  finally{if(button)button.disabled=false;}
 }
 async function refreshGeminiSession(){
  mountGeminiUI();const secret=sessionSecret();if(!secret)return;
  renderGeminiStatus('Đang kiểm tra lại generateContent…');
- try{const model=await validateGemini(secret);renderGeminiStatus('Gemini phản hồi OK · '+model);}
+ try{const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);renderGeminiStatus(state.serverByok?'Gemini đã xác nhận danh sách model · '+model:'Gemini phản hồi OK · '+model);}
  catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
 }
 function ensureGlobalAILayer(){
@@ -1180,13 +1198,13 @@ async function ask(question,preferredMode=null){
   state.history.push({role:'user',content:q},{role:'assistant',content:String(payload.answer).slice(0,2400)});state.history=state.history.slice(-8);renderGeminiStatus();
  }catch(error){
   waiting?.remove();if(error?.name==='AbortError'&&!deadlineExpired){addAnalysis({html:'<div class="analysis-empty">Đã dừng phân tích.</div>'});return;}
-  const local=analyze(q),noKey=(error?.code==='NO_GEMINI_KEY'||error?.code==='AI_NOT_CONNECTED'||error?.code==='AI_GATEWAY_NOT_CONFIGURED'),transient=error?.code==='GEMINI_TRANSIENT_EXHAUSTED'||transientGemini(error?.status),detail=String(error?.message||'').slice(0,320);
+  const local=analyze(q),noKey=(error?.code==='NO_GEMINI_KEY'||error?.code==='AI_NOT_CONNECTED'||error?.code==='AI_GATEWAY_NOT_CONFIGURED'||error?.code==='AI_BACKEND_NEEDS_PERSONAL_KEY'),transient=error?.code==='GEMINI_TRANSIENT_EXHAUSTED'||transientGemini(error?.status),detail=String(error?.message||'').slice(0,320);
   local.html='<div class="analysis-empty"><strong>Phân tích nội bộ FinQuery · không phải phản hồi AI.</strong><p>'+(noKey?'Dolphin AI chưa kết nối.':'Kết nối AI bị gián đoạn; hiển thị dữ liệu được xử lý cục bộ.')+'</p></div>'+local.html;addAnalysis(local);
   if(error?.message&&!noKey){if(!transient)state.geminiReady=false;state.lastGeminiError=detail;renderGeminiStatus(transient?'Kết nối đang bận.':'Chưa kết nối được.');}
  }finally{if(deadlineId!==null)clearTimeout(deadlineId);state.busy=false;state.currentController=null;if(send){send.disabled=false;send.textContent='Phân tích';delete send.dataset.busy;}}
 }
 function sync(symbol){const next=symbol||'';if(state.symbol&&next&&next!==state.symbol)state.history=[];state.symbol=next;const title=$('research-ai-title'),fab=$('ai-fab');if(title)title.textContent=`Phân tích chuyên sâu · ${state.symbol||'VN100'}`;if(fab)fab.dataset.symbol=state.symbol||'VN100';}
-window.FinQueryAI={version:DOLPHIN_VERSION,sync,ask,analyze,open:openDrawer,close:closeDrawer,ensureGlobalLayer:ensureGlobalAILayer,connect:connectGeminiFromUI,disconnect:()=>{forgetSession();renderGeminiStatus();},setMode:setAIMode,geminiStatus:()=>({keyStored:Boolean(sessionSecret()),connected:state.serverReady===true||Boolean(sessionSecret()&&state.geminiReady),serverReady:state.serverReady,serverModel:state.serverModel||null,mode:state.mode,model:state.serverReady?state.serverModel:state.model||null,error:state.serverError||state.lastGeminiError||null})};
+window.FinQueryAI={version:DOLPHIN_VERSION,sync,ask,analyze,open:openDrawer,close:closeDrawer,ensureGlobalLayer:ensureGlobalAILayer,connect:connectGeminiFromUI,disconnect:()=>{forgetSession();renderGeminiStatus();},setMode:setAIMode,geminiStatus:()=>({keyStored:Boolean(sessionSecret()),connected:state.serverReady===true||Boolean(sessionSecret()&&state.geminiReady),serverReady:state.serverReady,serverByok:state.serverByok,serverModel:state.serverModel||null,mode:state.mode,model:state.serverReady?state.serverModel:state.model||null,error:state.serverError||state.lastGeminiError||null})};
 const form=$('research-ai-form'),input=$('research-ai-question'),sendButton=$('research-ai-send');
 form?.addEventListener('submit',e=>{e.preventDefault();if(state.busy){state.currentController?.abort();return;}const q=input.value.trim();if(q){input.value='';input.style.height='';ask(q);}});
 input?.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px';});
