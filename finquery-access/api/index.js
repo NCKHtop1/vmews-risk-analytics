@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const { neon } = require('@neondatabase/serverless');
+const dolphinGateway = require('../dolphin-gateway');
 
 const COOKIE = 'finquery_session';
 const SESSION_DAYS = 7;
@@ -584,6 +585,7 @@ module.exports = async function handler(req,res) {
     if (route === 'api/user/portfolio') return userPortfolio(req,res,user);
     if (route === 'api/user/portfolio-policy') return userPortfolioPolicy(req,res,user);
     if (route === 'api/market/on-observations') return onObservations(req,res,user);
+    if (route === 'api/ai/dolphin') return dolphinGateway(req,res,user,{originAllowed});
     if (route.startsWith('api/')) return json(res,404,{error:'Not found'});
     return gateway(req,res,route,user);
   } catch (err) {
