@@ -62,6 +62,7 @@ jobs:
           node --test financial-report/tests/financial_trend_layout.test.cjs
           node --test financial-report/tests/verified_minute_eod_quote.test.cjs
           node --test financial-report/tests/ownership_table_layout.test.cjs
+          node --test financial-report/tests/ownership_convergence.test.cjs
           node --test financial-report/tests/liquidity_derivatives.test.cjs
           node --test financial-report/tests/ownership_intelligence.test.cjs
           node --test financial-report/tests/alpha_radar.test.cjs
