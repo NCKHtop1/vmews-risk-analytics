@@ -3,6 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const ROOT=path.resolve(__dirname,'..');
 const C=require('../frontend/ownership-convergence.js');
 const now=Date.parse('2026-12-06T22:55:00+07:00');
 const date='2026-12-04';
