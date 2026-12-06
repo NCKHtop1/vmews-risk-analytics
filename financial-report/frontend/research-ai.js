@@ -563,6 +563,9 @@ function modelPlan(mode=state.mode){
 
 const DOLPHIN_SERVER_ENDPOINT='/api/ai/dolphin';
 async function refreshServerStatus(){
+ if(typeof AbortController==='undefined'||typeof fetch!=='function'){
+  state.serverReady=false;state.serverByok=false;return false;
+ }
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
  try{
   const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{method:'GET',credentials:'same-origin',cache:'no-store',signal:ctl.signal});
