@@ -103,7 +103,7 @@ function analyze({symbol,events=[],snapshot=null,now=Date.now()}={}){
  const contrary=recent.filter(e=>e.type===(direction==='buy'?'executed_sell':'executed_buy'));
  const strong=score===4&&aligned.length>0&&contrary.length===0;
  const status=strong?'strong':score>=3?'watch':'neutral';
- const tone=direction==='buy'?(strong?'strong-positive':'positive'):
+ const tone=score<3?'neutral':direction==='buy'?(strong?'strong-positive':'positive'):
   direction==='sell'?(strong?'strong-negative':'negative'):'neutral';
  const label=strong?(direction==='buy'?'Hội tụ mua rất mạnh':'Cảnh báo bán rất mạnh'):
   score>=3?(direction==='buy'?'Nghiêng mua theo kỹ thuật':'Nghiêng bán theo kỹ thuật'):
