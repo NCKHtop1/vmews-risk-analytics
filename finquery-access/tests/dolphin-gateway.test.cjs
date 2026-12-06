@@ -31,11 +31,11 @@ test('backend-only authenticated gate and same-origin controls',async()=>{
  const wrongOrigin=response();
  await gateway(request,wrongOrigin,{id:'test',status:'active'},{originAllowed:()=>false});
  assert.equal(wrongOrigin.status,403);
- const missingCredits=response();
- await gateway(request,missingCredits,{id:'test',status:'active'},{originAllowed:()=>true});
- // If CI has an OIDC environment, this test is only verifying the input gate.
- if(!process.env.VERCEL_OIDC_TOKEN&&!process.env.AI_GATEWAY_API_KEY)
+ if(!process.env.VERCEL_OIDC_TOKEN&&!process.env.AI_GATEWAY_API_KEY){
+  const missingCredits=response();
+  await gateway(request,missingCredits,{id:'test',status:'active'},{originAllowed:()=>true});
   assert.equal(missingCredits.status,503);
+ }
 });
 test('valid REE context is scoped, no unrelated company or oversized prompt',()=>{
  const i=input();assert.equal(i.symbol,'REE');assert.equal(i.mode,'deep');
