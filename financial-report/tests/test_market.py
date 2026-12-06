@@ -1986,13 +1986,13 @@ class MarketTests(unittest.TestCase):
         self.assertIn("technical-scanner-rows",flow)
         self.assertIn("idea-report-list",flow)
 
-    def test_dolphin_v6_retries_transient_gemini_and_keeps_valid_key_connected(self):
+    def test_dolphin_v7_preserves_direct_gemini_fallback_and_key_session(self):
         js=(ROOT/'frontend/research-ai.js').read_text()
         html=(ROOT/'frontend/index.html').read_text()
         css=(ROOT/'frontend/market.css').read_text()
         self.assertIn('generativelanguage.googleapis.com',js)
         self.assertIn('vmews_solution_ai_browser_session',js)
-        self.assertIn("DOLPHIN_VERSION='DOLPHIN_V6'",js)
+        self.assertIn("DOLPHIN_VERSION='DOLPHIN_V7'",js)
         self.assertIn("AI_MODE_KEY='finquery_dolphin_mode'",js)
         self.assertIn("gemini-3.5-flash-lite",js)
         self.assertIn("gemini-3.8-flash",js)
@@ -2264,11 +2264,11 @@ class MarketTests(unittest.TestCase):
         self.assertNotIn('⌃',insights)
         self.assertIn('.clean-chevron',css)
 
-    def test_production_bundle_matches_dolphin_v6(self):
+    def test_production_bundle_matches_dolphin_v7(self):
         bundle=(ROOT/'index.html').read_text()
         source=(ROOT/'frontend/research-ai.js').read_text()
-        self.assertIn('DOLPHIN_V6',source)
-        self.assertIn('DOLPHIN_V6',bundle)
+        self.assertIn('DOLPHIN_V7',source)
+        self.assertIn('DOLPHIN_V7',bundle)
         self.assertIn('strictCompanyNews',bundle)
         self.assertIn('chart-data-mismatch',bundle)
         self.assertIn('Flash-Lite',bundle)
