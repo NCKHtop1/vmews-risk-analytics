@@ -69,7 +69,7 @@ test('deep answers have deterministic quality audit and bounded repair pass',()=
  assert.match(src,/Đang rà soát chất lượng lập luận và biên tập vòng cuối/);
  assert.match(src,/qualityRepair=\{status:'not_needed'\}/);
  assert.match(src,/repairedAudit\.score>=qualityAudit\.score/);
- assert.match(src,/kiểm định lập luận/);
+ assert.match(src,/rà soát lập luận/);
 });
 
 test('deep quality repair cannot invent a new analytical basis',()=>{
