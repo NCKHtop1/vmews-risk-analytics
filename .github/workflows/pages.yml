@@ -366,7 +366,9 @@ jobs:
             sleep $((attempt * 3))
           done
           test "$ready" = 1
-          grep -q 'DOLPHIN_V6' /tmp/page.html
+          grep -q 'DOLPHIN_V7' /tmp/page.html
+          grep -q 'DOLPHIN_SERVER_ENDPOINT=' /tmp/page.html
+          grep -q 'dolphin-evidence-tag' /tmp/page.html
           grep -q 'technical-scanner-access-code' /tmp/page.html
           ! grep -q 'id="investment-ideas"' /tmp/page.html
           ! grep -q 'href="#investment-ideas"' /tmp/page.html
