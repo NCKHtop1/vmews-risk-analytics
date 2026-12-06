@@ -107,3 +107,44 @@ test('Dolphin V7 appears in source HTML and browser routes through protected API
  assert.match(entry,/route === 'api\/ai\/dolphin'/);
  assert.ok(entry.indexOf("route === 'api/ai/dolphin'")<entry.indexOf("route.startsWith('api/')"));
 });
+
+test('Gemini BYOK uses only supported available Flash models and no persistent key',async()=>{
+ const secret='AIza'+('q'.repeat(34));
+ let count=0;
+ const result=await gateway.inferPersonalGemini(input(),secret,async(url,options)=>{
+  count++;
+  assert.equal(options.headers['x-goog-api-key'],secret);
+  if(url.endsWith('/models?pageSize=100'))return{
+   ok:true,json:async()=>({models:[
+    {name:'models/gemini-3.7-flash',supportedGenerationMethods:['generateContent']},
+    {name:'models/gemini-3.1-flash-lite',supportedGenerationMethods:['generateContent']},
+    {name:'models/gemini-2.0-flash-image',supportedGenerationMethods:['generateContent']}
+   ]})
+  };
+  assert.match(url,/models\/gemini-3\.7-flash:generateContent$/);
+  assert.equal(JSON.parse(options.body).systemInstruction.parts.length,1);
+  return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:'REE năm 2025 doanh thu tăng 19,42%. [BCTC]'}]}}]})};
+ });
+ assert.equal(count,2);
+ assert.equal(result.model,'gemini-3.7-flash');
+ assert.equal(result.sourceMode,'FINQUERY_GROUNDED_BYOK_SERVER');
+ assert.equal(result.qualityAudit.status,'tagged');
+});
+test('server probe requires a recognized personal key and never enables unauthenticated use',async()=>{
+ const user={id:'probe-user',status:'active',email:'test@example.com'};
+ const badKey=response();
+ await gateway({method:'POST',headers:{origin:'https://finquery.info.vn'},
+  body:{probe:true,geminiApiKey:'wrong'}},badKey,user,{originAllowed:()=>true});
+ assert.equal(badKey.status,400);
+ assert.equal(badKey.data.error,'GEMINI_KEY_REQUIRED');
+});
+test('unpaid Gateway remains disabled until explicit server-side billing flag',()=>{
+ const req={headers:{'x-vercel-oidc-token':'qa-fake-token'}};
+ const prior=process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+ delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+ assert.equal(gateway.gatewayEnabled(req),false);
+ process.env.DOLPHIN_AI_GATEWAY_ENABLED='1';
+ assert.equal(gateway.gatewayEnabled(req),true);
+ if(prior===undefined)delete process.env.DOLPHIN_AI_GATEWAY_ENABLED;
+ else process.env.DOLPHIN_AI_GATEWAY_ENABLED=prior;
+});
