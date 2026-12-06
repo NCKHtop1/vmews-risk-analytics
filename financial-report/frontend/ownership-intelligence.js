@@ -91,6 +91,38 @@ function marketSignal(event){
  }
  return SIGNAL[r.signal]||['Theo dõi','watch'];
 }
+function confluenceSummary(symbol,events){
+ const bundle=window.FinMarketData?.currentBundle?.()||null;
+ const insight=window.FinOwnershipConvergence?.analyze?.({
+  symbol,events,snapshot:bundle?.strategy||null,now:Date.now()
+ })||null;
+ const status=insight?.status||'waiting',tone=insight?.tone||'neutral';
+ const source=insight?.sourceDay?' · Chỉ báo '+day(insight.sourceDay+'T12:00:00+07:00'):'';
+ const wanted=insight?.expectedDay?' · Phiên cần có '+day(insight.expectedDay+'T12:00:00+07:00'):'';
+ const score=insight?.score!==null&&Number.isInteger(insight?.score)?
+  '<strong>'+insight.score+'/'+insight.total+' nhóm</strong>':'';
+ const evidence=insight?.eventEvidence?
+  ' · Giao dịch '+(insight.direction==='buy'?'mua':'bán')+' đã thực hiện được đối chiếu':
+  ' · Chưa có giao dịch nội bộ đã thực hiện cùng chiều gần đây';
+ const items=(insight?.groups||[]).map(g=>'<span class="owner-confluence-rule'+
+  (g.passed?' passed':'')+'"><i aria-hidden="true">'+(g.passed?'✓':'·')+'</i>'+esc(g.label)+'</span>').join('');
+ const title=insight?.label||'Chờ đồng bộ chỉ báo';
+ const desc=status==='stale'?'Dữ liệu chỉ báo chưa khớp phiên giao dịch gần nhất. Không phát tín hiệu mua/bán.':
+  status==='incomplete'?'Chỉ báo thiếu dữ liệu đầu vào. Không phát tín hiệu mạnh.':
+  status==='waiting'?'Đang chờ bộ dữ liệu giá và chiến lược đồng bộ.':
+  'Mức hội tụ dựa trên 4 nhóm điều kiện độc lập, không phải xác suất tăng hoặc giảm giá.';
+ return'<section class="owner-confluence-card owner-confluence-'+esc(tone)+
+  (status==='strong'?' owner-confluence-highlight':'')+
+  '" aria-label="Tín hiệu hội tụ giao dịch nội bộ và chỉ báo kỹ thuật">'+
+  '<div class="owner-confluence-top"><div class="owner-confluence-title">'+
+  '<small>HỘI TỤ KỸ THUẬT · '+esc(symbol)+'</small><h4>'+esc(title)+'</h4></div>'+
+  '<span class="owner-confluence-count">'+score+'</span></div>'+
+  (items?'<div class="owner-confluence-rules">'+items+'</div>':'')+
+  '<p class="owner-confluence-context">'+esc(desc)+esc(source)+
+  (status==='stale'?esc(wanted):status==='strong'||status==='watch'?esc(evidence):'')+'</p>'+
+  '<p class="owner-confluence-foot">T+1 đến T+10 là diễn biến đã xảy ra sau công bố, không dùng để dự đoán giá. Đăng ký mua/bán chưa phải giao dịch thực hiện.</p>'+
+  '<a class="owner-confluence-link" href="#strategy-builder">Đối chiếu thêm trong Strategy Builder</a></section>';
+}
 function render(){
  const symbol=selected();
  if(!state.data){
@@ -108,7 +140,7 @@ function render(){
    const message=code==='ok'?'Chưa có công bố giao dịch nội bộ trong 24 tháng gần đây.':
      code==='unavailable'||code==='not_checked'?'Đang bổ sung công bố giao dịch nội bộ.':
      'Chưa có công bố được đối chiếu.';
-   host.innerHTML=head+summary+counts+'<section class="ownership-empty"><p>'+esc(message)+'</p></section>';
+   host.innerHTML=head+summary+counts+'<section class="ownership-empty"><p>'+esc(message)+'</p></section>'+confluenceSummary(symbol,events);
    return;
  }
  const list=events.map(r=>{
@@ -133,7 +165,7 @@ function render(){
  '<th>Công bố</th><th>Người/tổ chức</th><th>Giao dịch</th><th>Số lượng</th><th>Nắm giữ sau</th>'+
  '<th>T+1</th><th>T+3</th><th>T+5</th><th>T+10</th><th>Diễn biến</th>'+
  '</tr></thead><tbody>'+list+'</tbody></table></div>';
- host.innerHTML=head+summary+counts+table;
+ host.innerHTML=head+summary+counts+table+confluenceSummary(symbol,events);
 }
 async function fetchBounded(url){
  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
@@ -154,6 +186,7 @@ async function load(){
  })();
  return state.pending;
 }
+document.addEventListener('finquery:market-bundle',render);
 document.addEventListener('finquery:symbol-change',render);
 // app.js dispatches on window before updating the input; render on the next microtask.
 window.addEventListener?.('finquery:symbol-change',()=>Promise.resolve().then(render));
