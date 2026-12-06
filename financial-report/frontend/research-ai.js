@@ -575,12 +575,41 @@ async function refreshServerStatus(){
  }catch(error){state.serverReady=false;state.serverError='Máy chủ AI tạm thời không phản hồi.';return false;}
  finally{clearTimeout(timer);renderGeminiStatus();}
 }
+function compactServerContext(context){
+ const out={...context,agent:context.agent?{...context.agent}:undefined};
+ if(out.agent?.evidence){
+  out.agent.evidence={...out.agent.evidence};
+  // Data is already in localFinancialData; don't upload it twice.
+  if(out.localFinancialData&&out.agent.evidence.financial)
+   out.agent.evidence.financial={source:'localFinancialData',deduplicated:true};
+ }
+ const bytes=()=>new TextEncoder().encode(JSON.stringify(out)).length;
+ if(bytes()>74000){
+  out.localFinancialData={...out.localFinancialData,
+   annualRows:(out.localFinancialData?.annualRows||[]).slice(0,65),
+   quarterRows:(out.localFinancialData?.quarterRows||[]).slice(0,65)};
+  out.brokerResearch=(out.brokerResearch||[]).slice(0,5);
+  out.recentNews=(out.recentNews||[]).slice(0,6);
+  out.sectorNews=(out.sectorNews||[]).slice(0,4);
+  out.academicContext={...out.academicContext,
+   references:(out.academicContext?.references||[]).slice(0,5)};
+ }
+ if(bytes()>74000){
+  out.localFinancialData={...out.localFinancialData,
+   annualRows:(out.localFinancialData?.annualRows||[]).slice(0,30),
+   quarterRows:(out.localFinancialData?.quarterRows||[]).slice(0,30)};
+  out.macroSnapshot={unavailable:'Quá lớn, cần truy vấn ngắn hơn'};
+  out.agent=out.agent?{version:out.agent.version,intent:out.agent.intent,
+   targetSymbol:out.agent.targetSymbol,validation:out.agent.validation}:undefined;
+ }
+ return out;
+}
 async function callServerLLM(question,context,sources,owner){
  requireActiveQuestion(owner);
  const response=await fetch(DOLPHIN_SERVER_ENDPOINT,{
   method:'POST',credentials:'same-origin',cache:'no-store',
   headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({question,context,history:state.history.slice(-8),sources,mode:state.mode}),
+  body:JSON.stringify({question,context:compactServerContext(context),history:state.history.slice(-8),sources,mode:state.mode}),
   signal:owner.signal
  });
  let payload={};try{payload=await response.json();}catch{}
@@ -1055,8 +1084,9 @@ async function callLLM(question,owner){
  throw lastError||new Error('Gemini tạm thời chưa phản hồi.');
 }
 function inlineMarkdown(value){
- // Evidence tags are still required in auditDeepAnswer, but not shown in the UI.
- let out=esc(String(value||'')).replace(/\[(BCTC|QUARTER|MARKET|SCANNER|NEWS|RESEARCH|WEB|ACADEMIC)\]/g,'');
+ // Keep data provenance visible: never silently strip evidence markers.
+ let out=esc(String(value||'')).replace(/\[(BCTC|QUARTER|MARKET|SCANNER|NEWS|RESEARCH|WEB|ACADEMIC)\]/g,
+  (_,tag)=>'<span class="dolphin-evidence-tag" title="Nguồn: '+tag+'">'+tag+'</span>');
  return out.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
 }
 function llmHTML(answer,meta={}){
@@ -1064,8 +1094,13 @@ function llmHTML(answer,meta={}){
  const flush=()=>{if(!bullets.length)return;blocks.push('<div class="research-case">'+bullets.map(x=>'<p>• '+inlineMarkdown(x)+'</p>').join('')+'</div>');bullets=[];};
  for(const rawLine of lines){const line=rawLine.trim();if(!line){flush();continue;}const h=line.match(/^#{1,4}\s+(.+)$/);if(h){flush();blocks.push('<h4>'+inlineMarkdown(h[1])+'</h4>');continue;}const b=line.match(/^[-*]\s+(.+)$/);if(b){bullets.push(b[1]);continue;}flush();blocks.push('<p>'+inlineMarkdown(line)+'</p>');}
  flush();
- const qa=meta.qualityAudit?(' · kiểm định lập luận '+Math.round(meta.qualityAudit.score||0)+'/100'+(meta.qualityRepair?.status==='applied'?' · đã biên tập vòng cuối':'')):'';
- return '<section class="analysis-block"><div class="analysis-narrative">'+blocks.join('')+'</div><small>FinQuery AI · '+esc(modeLabel()+qa)+'</small></section>';
+ const qa=Number.isFinite(meta.qualityAudit?.score)?
+  (' · rà soát lập luận '+Math.round(meta.qualityAudit.score)+'/100'+(meta.qualityRepair?.status==='applied'?' · đã biên tập':'')):
+  meta.qualityAudit?.status==='tagged'?' · có nhãn nguồn':
+  meta.qualityAudit?.status==='unverified'?' · cần đối chiếu số liệu':'';
+ const model=meta.model?' · '+esc(meta.model):'';
+ const sourceHint=meta.provider==='FinQuery AI Gateway'?'Dolphin V7 · máy chủ FinQuery':'Dolphin · Gemini cá nhân';
+ return '<section class="analysis-block"><div class="analysis-narrative">'+blocks.join('')+'</div><small>'+sourceHint+' · '+esc(modeLabel()+qa)+model+'</small></section>';
 }
 function nearBottom(box){return !box||box.scrollHeight-box.scrollTop-box.clientHeight<120;}
 function scrollIfNeeded(box,wasNear=true){if(box&&wasNear)box.scrollTop=box.scrollHeight;}
