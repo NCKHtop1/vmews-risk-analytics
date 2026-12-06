@@ -162,7 +162,7 @@ async function infer(input,requestToken,fetcher=fetch) {
  const error=new Error(code);error.code=code;error.attempts=attempts.map(x=>({model:x.model,status:x.status}));
  throw error;
 }
-async function handler(req,res,user,{originAllowed}={}){
+async function handler(req,res,user,{originAllowed,approveUsage}={}){
  if(!user||user.status!=='active')return reply(res,401,{error:'LOGIN_REQUIRED'});
  if(req.method==='GET')return reply(res,200,{
   version:'DOLPHIN_V7',configured:Boolean(token(req)),
@@ -177,6 +177,7 @@ async function handler(req,res,user,{originAllowed}={}){
  try{input=sanitizedInput(parseBody(req));}
  catch(e){return reply(res,e.message==='CONTEXT_TOO_LARGE'||e.message==='PAYLOAD_TOO_LARGE'?413:400,{error:e.message||'INVALID_REQUEST'});}
  if(throttled(user))return reply(res,429,{error:'DOLPHIN_USER_RATE_LIMIT'});
+ if(approveUsage&&!(await approveUsage(user)))return reply(res,429,{error:'DOLPHIN_USER_HOURLY_QUOTA'});
  try{
   const value=await infer(input,key);
   return reply(res,200,{...value,contextVersion:String(input.context.contextVersion||'').slice(0,80)});
