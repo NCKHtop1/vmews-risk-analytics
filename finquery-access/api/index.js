@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const { neon } = require('@neondatabase/serverless');
+const dolphinGateway = require('../dolphin-gateway');
 
 const COOKIE = 'finquery_session';
 const SESSION_DAYS = 7;
@@ -115,6 +116,19 @@ function redirect(res, location, status) {
 function safeNext(value) {
   const v = String(value || '/financial-report/index.html');
   return v.startsWith('/') && !v.startsWith('//') && !v.includes('\\') && !/[\r\n]/.test(v) ? v : '/financial-report/index.html';
+}
+async function approveDolphinUsage(user){
+ // Durable per-account hourly cap on top of the in-memory burst guard.
+ // Store no prompts, financial data, provider credentials or AI response.
+ const rows=await db().query(
+  "INSERT INTO public.finquery_audit(actor_email,action,target_email,meta) "+
+  "SELECT $1,'dolphin_ai_request',$1,$2::jsonb "+
+  "WHERE (SELECT COUNT(*) FROM public.finquery_audit "+
+  "WHERE actor_email=$1 AND action='dolphin_ai_request' "+
+  "AND created_at>NOW()-INTERVAL '1 hour')<40 RETURNING id",
+  [String(user.email||''),JSON.stringify({version:'V7'})]
+ );
+ return rows.length===1;
 }
 async function audit(actor, action, target, meta) {
   await db().query('INSERT INTO public.finquery_audit(actor_email,action,target_email,meta) VALUES ($1,$2,$3,$4::jsonb)', [
@@ -584,6 +598,7 @@ module.exports = async function handler(req,res) {
     if (route === 'api/user/portfolio') return userPortfolio(req,res,user);
     if (route === 'api/user/portfolio-policy') return userPortfolioPolicy(req,res,user);
     if (route === 'api/market/on-observations') return onObservations(req,res,user);
+    if (route === 'api/ai/dolphin') return dolphinGateway(req,res,user,{originAllowed,approveUsage:approveDolphinUsage});
     if (route.startsWith('api/')) return json(res,404,{error:'Not found'});
     return gateway(req,res,route,user);
   } catch (err) {

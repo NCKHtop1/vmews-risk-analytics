@@ -1,8 +1,8 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id);
-const DOLPHIN_VERSION='DOLPHIN_V6';
+const DOLPHIN_VERSION='DOLPHIN_V7';
 const AI_MODE_KEY='finquery_dolphin_mode';
-const state={symbol:'',history:[],busy:false,directKey:'',model:'',modelCandidates:[],mode:'normal',lastQuestion:'',currentController:null,geminiReady:false,lastGeminiError:''};
+const state={symbol:'',history:[],busy:false,directKey:'',model:'',modelCandidates:[],mode:'normal',lastQuestion:'',currentController:null,geminiReady:false,lastGeminiError:'',serverReady:null,serverByok:false,serverModel:'',serverError:''};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const nf=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
@@ -561,6 +561,71 @@ function modelPlan(mode=state.mode){
  return plan.slice(0,6);
 }
 
+const DOLPHIN_SERVER_ENDPOINT='/api/ai/dolphin';
+async function refreshServerStatus(){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
+ try{
+  const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{method:'GET',credentials:'same-origin',cache:'no-store',signal:ctl.signal});
+  if(!res.ok){state.serverReady=false;state.serverByok=false;return false;}
+  const info=await res.json();
+  state.serverReady=info.version==='DOLPHIN_V7'&&info.configured===true;
+  state.serverByok=info.version==='DOLPHIN_V7'&&info.byokProxy===true;
+  state.serverError=state.serverReady?'':state.serverByok?'':String(info.error||'Máy chủ chưa được cấu hình AI Gateway.');
+  if(state.serverReady)state.serverModel='FinQuery AI Gateway';
+  return state.serverReady;
+ }catch(error){state.serverReady=false;state.serverByok=false;state.serverError='Máy chủ AI tạm thời không phản hồi.';return false;}
+ finally{clearTimeout(timer);renderGeminiStatus();}
+}
+function compactServerContext(context){
+ const out={...context,agent:context.agent?{...context.agent}:undefined};
+ if(out.agent?.evidence){
+  out.agent.evidence={...out.agent.evidence};
+  // Data is already in localFinancialData; don't upload it twice.
+  if(out.localFinancialData&&out.agent.evidence.financial)
+   out.agent.evidence.financial={source:'localFinancialData',deduplicated:true};
+ }
+ const bytes=()=>new TextEncoder().encode(JSON.stringify(out)).length;
+ if(bytes()>74000){
+  out.localFinancialData={...out.localFinancialData,
+   annualRows:(out.localFinancialData?.annualRows||[]).slice(0,65),
+   quarterRows:(out.localFinancialData?.quarterRows||[]).slice(0,65)};
+  out.brokerResearch=(out.brokerResearch||[]).slice(0,5);
+  out.recentNews=(out.recentNews||[]).slice(0,6);
+  out.sectorNews=(out.sectorNews||[]).slice(0,4);
+  out.academicContext={...out.academicContext,
+   references:(out.academicContext?.references||[]).slice(0,5)};
+ }
+ if(bytes()>74000){
+  out.localFinancialData={...out.localFinancialData,
+   annualRows:(out.localFinancialData?.annualRows||[]).slice(0,30),
+   quarterRows:(out.localFinancialData?.quarterRows||[]).slice(0,30)};
+  out.macroSnapshot={unavailable:'Quá lớn, cần truy vấn ngắn hơn'};
+  out.agent=out.agent?{version:out.agent.version,intent:out.agent.intent,
+   targetSymbol:out.agent.targetSymbol,validation:out.agent.validation}:undefined;
+ }
+ return out;
+}
+async function callServerLLM(question,context,sources,owner){
+ requireActiveQuestion(owner);
+ const response=await fetch(DOLPHIN_SERVER_ENDPOINT,{
+  method:'POST',credentials:'same-origin',cache:'no-store',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({question,context:compactServerContext(context),history:state.history.slice(-8),sources,mode:state.mode,
+   ...(state.serverReady!==true&&sessionSecret()?{geminiApiKey:sessionSecret()}:{})}),
+  signal:owner.signal
+ });
+ let payload={};try{payload=await response.json();}catch{}
+ requireActiveQuestion(owner);
+ if(!response.ok){
+  const e=new Error(String(payload.message||'Dolphin AI máy chủ chưa phản hồi.'));
+  e.code=String(payload.error||'DOLPHIN_SERVER_ERROR');e.status=response.status;throw e;
+ }
+ if(!payload.answer||typeof payload.answer!=='string')throw Error('Dolphin AI không trả về nội dung.');
+ state.serverReady=payload.sourceMode==='FINQUERY_SERVER_GROUNDED';state.serverByok=payload.sourceMode==='FINQUERY_GROUNDED_BYOK_SERVER';
+ state.serverModel=String(payload.model||'AI Gateway');state.serverError='';
+ return {...payload,provider:'FinQuery AI server',model:payload.model,
+  researchPass:{status:'one_pass'},anchors:provenanceAnchors()};
+}
 function sessionSecret(){
  if(state.directKey)return state.directKey;
  try{return sessionStorage.getItem(GEMINI_SESSION_KEY)?.trim()||'';}catch{return'';}
@@ -939,10 +1004,6 @@ async function callLLM(question,owner){
   prepared=await window.FinResearchAgent.prepare(question);
   requireActiveQuestion(owner);
  }
- const secret=sessionSecret();
- if(!secret){const err=new Error('Dolphin chưa kết nối Gemini.');err.code='NO_GEMINI_KEY';throw err;}
- if(!state.modelCandidates.length||!state.geminiReady)await validateGemini(secret);
- requireActiveQuestion(owner);
  const baseContext=buildLLMContext(question),sourceHints=sourcesForLLM();
  let agentContext=baseContext,agentAudit=null;
  if(window.FinResearchAgent?.run){
@@ -953,6 +1014,27 @@ async function callLLM(question,owner){
    agentContext={...baseContext,agent:{version:'FINQUERY_RESEARCH_AGENT_V1',status:'error',error:String(error?.message||error).slice(0,240)}};
   }
  }
+ // Server-first; personal Gemini remains an explicit fallback only.
+ let serverFailure=null;
+ if(state.serverReady!==false||(state.serverByok&&Boolean(sessionSecret()))){
+  try{
+   renderGeminiStatus('Dolphin đang đối chiếu dữ liệu qua máy chủ…');
+   return await callServerLLM(question,agentContext,sourceHints,owner);
+  }catch(error){
+   if(error?.name==='AbortError'||owner.signal.aborted)throw error;
+   serverFailure=error;state.serverError=String(error?.message||'').slice(0,180);
+   if(['AI_CREDITS_REQUIRED','AI_GATEWAY_AUTH','AI_GATEWAY_NOT_CONFIGURED'].includes(error.code))state.serverReady=false;
+   renderGeminiStatus('Máy chủ AI chưa phản hồi · kiểm tra Gemini dự phòng…');
+  }
+ }
+ const secret=sessionSecret();
+ if(!secret){
+  if(serverFailure)throw serverFailure;
+  const err=new Error('Máy chủ AI chưa sẵn sàng và chưa có khóa Gemini cá nhân.');
+  err.code='AI_NOT_CONNECTED';throw err;
+ }
+ if(!state.modelCandidates.length||!state.geminiReady)await validateGemini(secret);
+ requireActiveQuestion(owner);
  const candidates=modelPlan(state.mode);
  if(!candidates.length)throw new Error('Không tìm thấy Gemini Flash phù hợp.');
  const deep=state.mode==='deep'||inferredQuestionMode(question)==='deep';
@@ -1005,8 +1087,9 @@ async function callLLM(question,owner){
  throw lastError||new Error('Gemini tạm thời chưa phản hồi.');
 }
 function inlineMarkdown(value){
- // Evidence tags are still required in auditDeepAnswer, but not shown in the UI.
- let out=esc(String(value||'')).replace(/\[(BCTC|QUARTER|MARKET|SCANNER|NEWS|RESEARCH|WEB|ACADEMIC)\]/g,'');
+ // Keep data provenance visible: never silently strip evidence markers.
+ let out=esc(String(value||'')).replace(/\[(BCTC|QUARTER|MARKET|SCANNER|NEWS|RESEARCH|WEB|ACADEMIC)\]/g,
+  (_,tag)=>'<span class="dolphin-evidence-tag" title="Nguồn: '+tag+'">'+tag+'</span>');
  return out.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
 }
 function llmHTML(answer,meta={}){
@@ -1014,8 +1097,13 @@ function llmHTML(answer,meta={}){
  const flush=()=>{if(!bullets.length)return;blocks.push('<div class="research-case">'+bullets.map(x=>'<p>• '+inlineMarkdown(x)+'</p>').join('')+'</div>');bullets=[];};
  for(const rawLine of lines){const line=rawLine.trim();if(!line){flush();continue;}const h=line.match(/^#{1,4}\s+(.+)$/);if(h){flush();blocks.push('<h4>'+inlineMarkdown(h[1])+'</h4>');continue;}const b=line.match(/^[-*]\s+(.+)$/);if(b){bullets.push(b[1]);continue;}flush();blocks.push('<p>'+inlineMarkdown(line)+'</p>');}
  flush();
- const qa=meta.qualityAudit?(' · kiểm định lập luận '+Math.round(meta.qualityAudit.score||0)+'/100'+(meta.qualityRepair?.status==='applied'?' · đã biên tập vòng cuối':'')):'';
- return '<section class="analysis-block"><div class="analysis-narrative">'+blocks.join('')+'</div><small>FinQuery AI · '+esc(modeLabel()+qa)+'</small></section>';
+ const qa=Number.isFinite(meta.qualityAudit?.score)?
+  (' · rà soát lập luận '+Math.round(meta.qualityAudit.score)+'/100'+(meta.qualityRepair?.status==='applied'?' · đã biên tập':'')):
+  meta.qualityAudit?.status==='tagged'?' · có nhãn nguồn':
+  meta.qualityAudit?.status==='unverified'?' · cần đối chiếu số liệu':'';
+ const model=meta.model?' · '+esc(meta.model):'';
+ const sourceHint=meta.provider==='FinQuery AI server'?'Dolphin V7 · máy chủ FinQuery':'Dolphin · Gemini cá nhân';
+ return '<section class="analysis-block"><div class="analysis-narrative">'+blocks.join('')+'</div><small>'+sourceHint+' · '+esc(modeLabel()+qa)+model+'</small></section>';
 }
 function nearBottom(box){return !box||box.scrollHeight-box.scrollTop-box.clientHeight<120;}
 function scrollIfNeeded(box,wasNear=true){if(box&&wasNear)box.scrollTop=box.scrollHeight;}
@@ -1025,7 +1113,7 @@ function addThinking(){return addAnalysis({html:'<div class="analysis-empty"><sp
 function mountGeminiUI(){
  const drawer=$('research-ai');if(!drawer||$('dolphin-gemini-connect'))return;
  const box=document.createElement('section');box.id='dolphin-gemini-connect';box.className='dolphin-connect-card';
- box.innerHTML='<div class="dolphin-connect-head"><div><strong>Bật Dolphin AI thông minh</strong><small id="dolphin-gemini-status">Đang kiểm tra kết nối…</small></div><button id="dolphin-gemini-disconnect" class="dolphin-disconnect" type="button">Ngắt</button></div><div class="dolphin-mode-switch" aria-label="Chế độ AI"><button type="button" data-dolphin-mode="normal">⚡ Nhanh & tiết kiệm<small>Flash-Lite</small></button><button type="button" data-dolphin-mode="deep">✦ Phân tích sâu<small>Flash</small></button></div><div id="dolphin-gemini-guide" class="dolphin-connect-guide"><p><b>3 bước để bật AI:</b> lấy khóa miễn phí từ Google AI Studio, sao chép rồi kết nối.</p><div><a id="dolphin-gemini-get-key" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">1. Lấy khóa miễn phí ↗</a><button id="dolphin-gemini-paste" type="button">2. Dán khóa</button></div></div><div id="dolphin-gemini-form" class="dolphin-key-form"><input id="dolphin-gemini-key" type="password" autocomplete="off" spellcheck="false" placeholder="Dán khóa Gemini của Google"><button id="dolphin-gemini-save" type="button">3. Kết nối</button></div><small id="dolphin-gemini-note" class="dolphin-connect-note">Khóa chỉ giữ trong phiên trình duyệt này; không ghi vào GitHub.</small>';
+ box.innerHTML='<div class="dolphin-connect-head"><div><strong>Dolphin AI V7 · Kết nối</strong><small id="dolphin-gemini-status">Đang kiểm tra kết nối…</small></div><button id="dolphin-gemini-disconnect" class="dolphin-disconnect" type="button">Ngắt</button></div><div class="dolphin-mode-switch" aria-label="Chế độ AI"><button type="button" data-dolphin-mode="normal">⚡ Nhanh & tiết kiệm<small>Flash-Lite</small></button><button type="button" data-dolphin-mode="deep">✦ Phân tích sâu<small>Flash</small></button></div><div id="dolphin-gemini-guide" class="dolphin-connect-guide"><p><b>3 bước để bật AI:</b> lấy khóa miễn phí từ Google AI Studio, sao chép rồi kết nối.</p><div><a id="dolphin-gemini-get-key" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">1. Lấy khóa miễn phí ↗</a><button id="dolphin-gemini-paste" type="button">2. Dán khóa</button></div></div><div id="dolphin-gemini-form" class="dolphin-key-form"><input id="dolphin-gemini-key" type="password" autocomplete="off" spellcheck="false" placeholder="Dán khóa Gemini của Google"><button id="dolphin-gemini-save" type="button">3. Kết nối</button></div><small id="dolphin-gemini-note" class="dolphin-connect-note">Khóa chỉ giữ trong phiên trình duyệt này; không ghi vào GitHub.</small>';
  const prompts=drawer.querySelector('.research-ai-prompts');drawer.insertBefore(box,prompts||drawer.firstChild);
  document.querySelectorAll('[data-dolphin-mode]').forEach(b=>b.addEventListener('click',()=>setAIMode(b.dataset.dolphinMode)));
  $('dolphin-gemini-save')?.addEventListener('click',connectGeminiFromUI);
@@ -1042,31 +1130,57 @@ function mountGeminiUI(){
  setAIMode(state.mode,false);renderGeminiStatus();
 }
 function renderGeminiStatus(message=''){
- const secret=sessionSecret(),ready=Boolean(secret&&state.geminiReady),card=$('dolphin-gemini-connect'),status=$('dolphin-gemini-status'),form=$('dolphin-gemini-form'),guide=$('dolphin-gemini-guide'),disconnect=$('dolphin-gemini-disconnect'),note=$('dolphin-gemini-note');
- card?.classList.toggle('connected',ready);
- if(status)status.textContent=message||(ready?('Gemini phản hồi OK · '+(state.model||'model khả dụng')):(secret?'Key đã lưu nhưng Gemini chưa xác nhận generateContent.':'Chưa bật Gemini · làm 3 bước bên dưới'));
- if(form)form.hidden=Boolean(secret);if(guide)guide.hidden=Boolean(secret);if(disconnect)disconnect.hidden=!secret;
- if(note)note.textContent=ready?((state.model||'Gemini')+' · '+modeLabel()+' · dữ liệu tài chính lấy từ FinQuery.'):(secret?'Dolphin chỉ báo kết nối khi probe generateContent thực sự thành công.':'Khóa chỉ giữ trong phiên trình duyệt này; không ghi vào GitHub.');
+ const secret=sessionSecret(),ready=Boolean(secret&&state.geminiReady),server=state.serverReady===true,
+  card=$('dolphin-gemini-connect'),status=$('dolphin-gemini-status'),form=$('dolphin-gemini-form'),
+  guide=$('dolphin-gemini-guide'),disconnect=$('dolphin-gemini-disconnect'),note=$('dolphin-gemini-note');
+ card?.classList.toggle('connected',server||ready);
+ card?.classList.toggle('server-connected',server);
+ if(status)status.textContent=message||(server?'FinQuery AI Gateway đã cấu hình · '+modeLabel():
+  ready?'Gemini cá nhân đã xác thực · '+(state.model||'Flash'):
+  state.serverByok?(secret?'Máy chủ Dolphin V7 · Gemini bằng khóa cá nhân':'Máy chủ Dolphin V7 sẵn sàng · kết nối Gemini cá nhân'):
+  state.serverError?('Máy chủ AI chưa sẵn sàng · '+state.serverError):
+  secret?'Gemini cá nhân cần kiểm tra lại.':'Dùng Gemini cá nhân khi máy chủ chưa sẵn sàng.');
+ if(form)form.hidden=server||Boolean(secret);
+ if(guide)guide.hidden=server||Boolean(secret);
+ if(disconnect)disconnect.hidden=server||!secret;
+ if(note)note.textContent=server?'Dữ liệu FinQuery được xử lý qua API đã xác thực. Không cần nhập khóa AI.':
+  ready?'Gemini qua máy chủ FinQuery · '+modeLabel()+' · khóa không lưu trên server.':
+  'Khi dùng Gemini cá nhân, khóa được gửi bằng HTTPS đến máy chủ FinQuery cho yêu cầu đó, không lưu ở server.';
  document.querySelectorAll('[data-dolphin-mode]').forEach(b=>b.classList.toggle('active',b.dataset.dolphinMode===state.mode));
+}
+async function probeServerGemini(secret){
+ if(!state.serverByok)throw Error('Máy chủ BYOK chưa khả dụng.');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14000);
+ try{
+  const res=await fetch(DOLPHIN_SERVER_ENDPOINT,{
+   method:'POST',credentials:'same-origin',cache:'no-store',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({probe:true,geminiApiKey:secret}),signal:controller.signal
+  });
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok||result.ok!==true)throw Error(result.error||'Máy chủ không xác nhận được khóa Gemini.');
+  state.model=String(result.model||'Gemini Flash');state.geminiReady=true;state.lastGeminiError='';
+  return state.model;
+ }finally{clearTimeout(timer);}
 }
 async function connectGeminiFromUI(){
  const input=$('dolphin-gemini-key'),button=$('dolphin-gemini-save'),secret=String(input?.value||'').trim();if(!secret)return;
  if(button)button.disabled=true;renderGeminiStatus('Đang test generateContent thật với Google Gemini…');
- try{rememberSession(secret);const model=await validateGemini(secret);if(input)input.value='';renderGeminiStatus('Gemini phản hồi OK · '+model);}
+ try{rememberSession(secret);const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);if(input)input.value='';renderGeminiStatus(state.serverByok?'Đã xác nhận khóa và danh sách model · '+model:'Gemini phản hồi OK · '+model);}
  catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);if(Number(error?.status)===401)forgetSession();if(input)input.value='';renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
  finally{if(button)button.disabled=false;}
 }
 async function refreshGeminiSession(){
  mountGeminiUI();const secret=sessionSecret();if(!secret)return;
  renderGeminiStatus('Đang kiểm tra lại generateContent…');
- try{const model=await validateGemini(secret);renderGeminiStatus('Gemini phản hồi OK · '+model);}
+ try{const model=state.serverByok?await probeServerGemini(secret):await validateGemini(secret);renderGeminiStatus(state.serverByok?'Gemini đã xác nhận danh sách model · '+model:'Gemini phản hồi OK · '+model);}
  catch(error){state.geminiReady=false;state.lastGeminiError=String(error?.message||error);renderGeminiStatus('Không thể generateContent · '+state.lastGeminiError);}
 }
 function ensureGlobalAILayer(){
  const body=document.body;if(!body)return;
  for(const id of ['ai-backdrop','research-ai','ai-fab']){const el=$(id);if(el&&el.parentElement!==body)body.append(el);}
 }
-function openDrawer(){ensureGlobalAILayer();const drawer=$('research-ai'),fab=$('ai-fab'),backdrop=$('ai-backdrop');if(!drawer)return false;if(backdrop)backdrop.hidden=false;drawer.hidden=false;requestAnimationFrame(()=>{backdrop?.classList.add('open');drawer.classList.add('open');});document.body.classList.add('dolphin-modal-open');mountGeminiUI();if(fab){fab.setAttribute('aria-expanded','true');fab.hidden=true;}setTimeout(()=>$('research-ai-question')?.focus(),100);return true;}
+function openDrawer(){ensureGlobalAILayer();const drawer=$('research-ai'),fab=$('ai-fab'),backdrop=$('ai-backdrop');if(!drawer)return false;if(backdrop)backdrop.hidden=false;drawer.hidden=false;requestAnimationFrame(()=>{backdrop?.classList.add('open');drawer.classList.add('open');});document.body.classList.add('dolphin-modal-open');mountGeminiUI();void refreshServerStatus();if(fab){fab.setAttribute('aria-expanded','true');fab.hidden=true;}setTimeout(()=>$('research-ai-question')?.focus(),100);return true;}
 function closeDrawer(){const drawer=$('research-ai'),fab=$('ai-fab'),backdrop=$('ai-backdrop');if(!drawer)return;drawer.classList.remove('open');backdrop?.classList.remove('open');document.body.classList.remove('dolphin-modal-open');setTimeout(()=>{drawer.hidden=true;if(backdrop)backdrop.hidden=true;},160);if(fab){fab.setAttribute('aria-expanded','false');fab.hidden=false;}}
 async function ask(question,preferredMode=null){
  const q=String(question||'').trim();if(!q||state.busy)return;
@@ -1085,13 +1199,13 @@ async function ask(question,preferredMode=null){
   state.history.push({role:'user',content:q},{role:'assistant',content:String(payload.answer).slice(0,2400)});state.history=state.history.slice(-8);renderGeminiStatus();
  }catch(error){
   waiting?.remove();if(error?.name==='AbortError'&&!deadlineExpired){addAnalysis({html:'<div class="analysis-empty">Đã dừng phân tích.</div>'});return;}
-  const local=analyze(q),noKey=error?.code==='NO_GEMINI_KEY',transient=error?.code==='GEMINI_TRANSIENT_EXHAUSTED'||transientGemini(error?.status),detail=String(error?.message||'').slice(0,320);
-  local.html='<div class="analysis-empty">'+(noKey?'Chưa kết nối trợ lý.':'Không nhận được phản hồi. Đang sử dụng dữ liệu có sẵn.')+'</div>'+local.html;addAnalysis(local);
+  const local=analyze(q),noKey=(error?.code==='NO_GEMINI_KEY'||error?.code==='AI_NOT_CONNECTED'||error?.code==='AI_GATEWAY_NOT_CONFIGURED'||error?.code==='AI_BACKEND_NEEDS_PERSONAL_KEY'),transient=error?.code==='GEMINI_TRANSIENT_EXHAUSTED'||transientGemini(error?.status),detail=String(error?.message||'').slice(0,320);
+  local.html='<div class="analysis-empty"><strong>Phân tích nội bộ FinQuery · không phải phản hồi AI.</strong><p>'+(noKey?'Dolphin AI chưa kết nối.':'Kết nối AI bị gián đoạn; hiển thị dữ liệu được xử lý cục bộ.')+'</p></div>'+local.html;addAnalysis(local);
   if(error?.message&&!noKey){if(!transient)state.geminiReady=false;state.lastGeminiError=detail;renderGeminiStatus(transient?'Kết nối đang bận.':'Chưa kết nối được.');}
  }finally{if(deadlineId!==null)clearTimeout(deadlineId);state.busy=false;state.currentController=null;if(send){send.disabled=false;send.textContent='Phân tích';delete send.dataset.busy;}}
 }
 function sync(symbol){const next=symbol||'';if(state.symbol&&next&&next!==state.symbol)state.history=[];state.symbol=next;const title=$('research-ai-title'),fab=$('ai-fab');if(title)title.textContent=`Phân tích chuyên sâu · ${state.symbol||'VN100'}`;if(fab)fab.dataset.symbol=state.symbol||'VN100';}
-window.FinQueryAI={version:DOLPHIN_VERSION,sync,ask,analyze,open:openDrawer,close:closeDrawer,ensureGlobalLayer:ensureGlobalAILayer,connect:connectGeminiFromUI,disconnect:()=>{forgetSession();renderGeminiStatus();},setMode:setAIMode,geminiStatus:()=>({keyStored:Boolean(sessionSecret()),connected:Boolean(sessionSecret()&&state.geminiReady),mode:state.mode,model:state.model||null,error:state.lastGeminiError||null})};
+window.FinQueryAI={version:DOLPHIN_VERSION,sync,ask,analyze,open:openDrawer,close:closeDrawer,ensureGlobalLayer:ensureGlobalAILayer,connect:connectGeminiFromUI,disconnect:()=>{forgetSession();renderGeminiStatus();},setMode:setAIMode,geminiStatus:()=>({keyStored:Boolean(sessionSecret()),connected:state.serverReady===true||Boolean(sessionSecret()&&state.geminiReady),serverReady:state.serverReady,serverByok:state.serverByok,serverModel:state.serverModel||null,mode:state.mode,model:state.serverReady?state.serverModel:state.model||null,error:state.serverError||state.lastGeminiError||null})};
 const form=$('research-ai-form'),input=$('research-ai-question'),sendButton=$('research-ai-send');
 form?.addEventListener('submit',e=>{e.preventDefault();if(state.busy){state.currentController?.abort();return;}const q=input.value.trim();if(q){input.value='';input.style.height='';ask(q);}});
 input?.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px';});
@@ -1099,5 +1213,5 @@ input?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.in
 document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.aiPrompt||'',b.dataset.aiMode||null)));
 $('ai-fab')?.addEventListener('click',()=>{if($('research-ai')?.hidden)openDrawer();else closeDrawer();});$('ai-close')?.addEventListener('click',closeDrawer);$('ai-backdrop')?.addEventListener('click',closeDrawer);document.querySelector('a[href="#research-ai"]')?.addEventListener('click',e=>{e.preventDefault();openDrawer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('research-ai')?.hidden)closeDrawer();});
-restoreAIMode();sync(window.FinancialMarket?.context?.().symbol||new URLSearchParams(location.search).get('symbol')||'MBB');ensureGlobalAILayer();mountGeminiUI();void refreshGeminiSession();
+restoreAIMode();sync(window.FinancialMarket?.context?.().symbol||new URLSearchParams(location.search).get('symbol')||'MBB');ensureGlobalAILayer();mountGeminiUI();void refreshServerStatus().then(ready=>{if(!ready&&sessionSecret())void refreshGeminiSession();});
 })();

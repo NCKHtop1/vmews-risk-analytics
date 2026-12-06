@@ -174,3 +174,18 @@ test('Health endpoint fails closed if credentials are not yet configured',async(
     process.env.FINQUERY_SESSION_PEPPER=previous;
   }
 });
+
+
+test('Dolphin API never performs inference for anonymous users or foreign origins',async()=>{
+ const anon=await send('api/ai/dolphin','POST',{question:'REE',context:{scope:'financial-report',symbol:'REE'}});
+ assert.equal(anon.statusCode,401);
+ const signed=await send('api/auth/google','POST',{credential:jwt('qa-dolphin-identity','dolphin-qa@example.com')});
+ assert.equal(signed.statusCode,200);
+ const external=await send('api/ai/dolphin','POST',{question:'REE',context:{scope:'financial-report',symbol:'REE'}},
+  cookie(signed),'https://other.example');
+ assert.equal(external.statusCode,403);
+ const noKey=await send('api/ai/dolphin','POST',{question:'REE',context:{scope:'financial-report',symbol:'REE'}},
+  cookie(signed));
+ assert.equal(noKey.statusCode,503);
+ assert.equal(noKey.json().error,'AI_BACKEND_NEEDS_PERSONAL_KEY');
+});

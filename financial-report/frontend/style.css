@@ -27,3 +27,19 @@ button.term-info-button.term-info-inline{width:14px!important;height:14px!import
  .header nav{gap:15px}
  .brand-copy small{display:none}
 }
+
+
+/* Dolphin V7 — source labels remain visible and mobile layout stays contained. */
+.dolphin-connect-card.server-connected{background:linear-gradient(125deg,#f6fafb,#f5f9ff);border-color:#b9dcd3}
+.dolphin-connect-card.server-connected .dolphin-connect-head strong{color:#186355}
+.dolphin-evidence-tag{display:inline-flex;vertical-align:baseline;align-items:center;margin:0 2px;
+ padding:1px 5px;border:1px solid #d5e2f2;border-radius:5px;background:#f0f5fb;
+ color:#476284;font-size:9px;font-weight:700;letter-spacing:.01em;line-height:1.45;
+ white-space:nowrap;max-width:100%}
+.research-ai.ai-drawer .analysis-narrative{overflow-wrap:anywhere;min-width:0}
+.research-ai.ai-drawer .analysis-narrative p{max-width:100%}
+.research-ai.ai-drawer .analysis-block>small{display:block;overflow-wrap:anywhere;line-height:1.6}
+@media(max-width:600px){
+ .dolphin-connect-card.server-connected{margin:10px 10px 0}
+ .dolphin-evidence-tag{font-size:8px}
+}

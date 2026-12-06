@@ -27,6 +27,8 @@ jobs:
       - name: Syntax checks
         run: |
           node --check finquery-access/api/index.js
+          node --check finquery-access/dolphin-gateway.js
+          node --check finquery-access/tests/dolphin-gateway.test.cjs
           node --check finquery-access/login.js
           node --check finquery-access/user-workspace.js
           node --check finquery-access/tests/workspace.test.cjs
