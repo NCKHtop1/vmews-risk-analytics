@@ -100,3 +100,50 @@ test('convergence module is loaded before disclosure UI in all frontend release 
  assert.match(ui,/confluenceSummary\(symbol,events\)/);
  assert.match(ui,/finquery:market-bundle/);
 });
+
+test('real ownership UI emits glowing banner only for confirmed current alignment',()=>{
+ const vm=require('node:vm');
+ const ownerSource=fs.readFileSync(path.join(ROOT,'frontend/ownership-intelligence.js'),'utf8');
+ function renderDisclosure(sourceRows,reportedEvents){
+  class Clock extends Date{
+   constructor(...args){if(args.length)super(...args);else super(now);}
+   static now(){return now;}
+  }
+  const host={innerHTML:''},ticker={value:'FPT',addEventListener(){}};
+  const document={
+   getElementById:id=>id==='market-ownership-content'?host:id==='ticker'?ticker:null,
+   addEventListener(){}
+  };
+  const window={FinOwnershipConvergence:C,
+   FinMarketData:{currentBundle:()=>({strategy:sourceRows})},
+   addEventListener(){}
+  };
+  const ctx=vm.createContext({window,document,Date:Clock,Math,Object,Intl,URL,
+   AbortSignal,console,fetch:async()=>({ok:false,status:503}),
+   setTimeout,clearTimeout});
+  vm.runInContext(ownerSource,ctx,{timeout:1500});
+  window.FinOwnership.setData({schemaVersion:1,checkedAt:'2026-12-06T09:00:00+07:00',
+   events:reportedEvents});
+  return host.innerHTML;
+ }
+ const fresh=renderDisclosure(snapshot(),[event('executed_buy')]);
+ assert.match(fresh,/owner-confluence-highlight/);
+ assert.match(fresh,/Hội tụ mua rất mạnh/);
+ assert.match(fresh,/4\/4 nhóm/);
+ const registered=renderDisclosure(snapshot(),[event('registered_buy')]);
+ assert.doesNotMatch(registered,/owner-confluence-highlight/);
+ assert.match(registered,/Chưa có giao dịch nội bộ đã thực hiện/);
+ const old=row({barDate:'2026-12-02',sourceTime:'2026-12-02T11:29:00+07:00'});
+ const stale=renderDisclosure(snapshot(old,{sourceTime:old.sourceTime}),[event('executed_buy')]);
+ assert.doesNotMatch(stale,/owner-confluence-highlight/);
+ assert.match(stale,/Không phát tín hiệu mua\/bán/);
+});
+test('glow respects reduced-motion and mobile signal card fits without extra table columns',()=>{
+ const css=fs.readFileSync(path.join(ROOT,'frontend/market.css'),'utf8');
+ assert.match(css,/\.owner-confluence-strong-positive/);
+ assert.match(css,/\.owner-confluence-strong-negative/);
+ assert.match(css,/@media\(prefers-reduced-motion:no-preference\)/);
+ assert.match(css,/@media\(max-width:640px\)/);
+ const ui=fs.readFileSync(path.join(ROOT,'frontend/ownership-intelligence.js'),'utf8');
+ assert.ok(ui.indexOf("host.innerHTML=head+summary+counts+table+confluenceSummary")>=0);
+});
