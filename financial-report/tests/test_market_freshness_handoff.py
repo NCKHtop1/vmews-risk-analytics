@@ -67,7 +67,9 @@ class PriceHandoffTests(unittest.TestCase):
     def test_ui_does_not_claim_no_trade_when_stale(self):
         text = (ROOT / "financial-report/frontend/market.js").read_text()
         self.assertIn("Giá chưa được cập nhật", text)
-        self.assertIn("Tin tức chậm cập nhật", text)
+        # Compact UI copy must still visibly distinguish stale news from current data.
+        self.assertIn("newsStale(data)?'Chậm cập nhật · '", text)
+        self.assertIn("ageMinutes(brief.checkedAt)>20?'Chậm cập nhật · '", text)
         self.assertNotIn("Chưa có giao dịch mới", text)
 
 
