@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 function scanner(){
  const sandbox={
   console,Date,Intl,
-  document:{getElementById:()=>null,addEventListener(){},hidden:false},
+  document:{documentElement:{dataset:{hosting:'vercel'}},getElementById:()=>null,addEventListener(){},hidden:false},
   sessionStorage:{getItem:()=>null,setItem(){}},
   setInterval(){return 1;},setTimeout(){return 1;},clearTimeout(){},
   location:{href:'https://finquery.info.vn/financial-report/',pathname:'/financial-report/'},
