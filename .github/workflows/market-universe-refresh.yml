@@ -16,6 +16,7 @@ on:
     paths:
       - '.github/workflows/market-universe-refresh.yml'
       - 'financial-report/scripts/build_hose_universe.py'
+      - 'financial-report/scripts/refresh_market.py'
   schedule:
     - cron: '15 10 * * 1-5'
     - cron: '45 10 * * 1-5'
