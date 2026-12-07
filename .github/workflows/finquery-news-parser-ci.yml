@@ -86,11 +86,13 @@ jobs:
               'news-daily-brief.json',
               'news-viewpoint-sentiment.json',
               'Bản tin 24h',
-              'Góc nhìn thị trường',
               'function renderNewsIntelligenceSummary()',
           ]
           missing=[x for x in required if x not in page]
           assert not missing,('standalone News bundle is stale/incomplete',missing)
+          forbidden=['Phân tích chuyên gia:', 'Thảo luận cộng đồng:', 'news-viewpoint-card', 'news-brief-kpis']
+          present=[x for x in forbidden if x in page]
+          assert not present,('standalone News bundle contains removed UI copy',present)
           print('NEWS BUNDLE CONTRACT PASS',len(page),required)
           PY
       - name: Verify News-to-Pages handoff contract
