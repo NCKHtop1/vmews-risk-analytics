@@ -77,9 +77,9 @@ function render(){
    '<td>'+safe(evidence)+'</td>'+gap+'</tr>';
  }).join('');
  $('advisor-results').innerHTML='<div class="portfolio-table-wrap"><table class="portfolio-table advisor-table"><thead><tr><th>Mã</th><th>Tỷ trọng mô hình</th><th>Biến động năm</th><th>Điều kiện khớp</th><th>Chênh với thực tế</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-  '<p class="advisor-note">Chênh lệch được tính theo tỷ trọng, không phải lệnh mua/bán. Biến động năm là số đo lịch sử, không phải mức lỗ tối đa.</p>';
+  '<p class="advisor-note">Chênh lệch tỷ trọng · Biến động năm theo dữ liệu lịch sử.</p>';
  $('advisor-evidence').textContent=evidence;
- status('Bản nghiên cứu theo phiên '+data.asOf+' · Không phải xác suất sinh lời hoặc khuyến nghị cá nhân hóa.');
+ status('Dữ liệu phiên '+data.asOf);
 }
 async function load(force=false){
  if(state.busy)return;
