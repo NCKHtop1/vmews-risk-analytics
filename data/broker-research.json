@@ -1,8 +1,22 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-04T13:44:02+00:00",
+  "updatedAt": "2026-12-07T08:32:20+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "KBSV-ACB-2026-12-07-e5e57c88",
+      "symbol": "ACB",
+      "broker": "KBSV",
+      "brokerName": "KBSV",
+      "publishedAt": "2026-12-07",
+      "title": "ACB: Khuyến nghị MUA với giá mục tiêu 25,150 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/acb-khuyen-nghi-mua-voi-gia-muc-tieu-25-150-dong-co-phieu-rpid6424.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 25150,
+      "summary": "KBSV có báo cáo ACB ngày 07/12/2026 với khuyến nghị MUA, giá mục tiêu 25.150 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
     {
       "id": "VNDIRECT-SAB-2026-12-04-d6704470",
       "symbol": "SAB",
@@ -16,6 +30,60 @@
       "recommendation": "MUA",
       "targetPrice": 54600,
       "summary": "VNDIRECT có báo cáo SAB ngày 04/12/2026 với khuyến nghị MUA, giá mục tiêu 54.600 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "KIS-BWE-2026-12-04-d0e4acb5",
+      "symbol": "BWE",
+      "broker": "KIS",
+      "brokerName": "KIS",
+      "publishedAt": "2026-12-04",
+      "title": "BWE: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/bwe-bao-cao-cap-nhat-kqkd-q3-2026-rpid6426.html",
+      "dataProvider": "24HMONEY",
+      "summary": "KIS có báo cáo BWE ngày 04/12/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "KAFI-CTG-2026-12-04-ba6f8c98",
+      "symbol": "CTG",
+      "broker": "KAFI",
+      "brokerName": "KAFI",
+      "publishedAt": "2026-12-04",
+      "title": "CTG: Khuyến nghị KHẢ QUAN với giá mục tiêu 44,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/ctg-khuyen-nghi-kha-quan-voi-gia-muc-tieu-44-500-dong-co-phieu-rpid6425.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 44500,
+      "summary": "KAFI có báo cáo CTG ngày 04/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 44.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "CTS-HHV-2026-12-04-972328dd",
+      "symbol": "HHV",
+      "broker": "CTS",
+      "brokerName": "VietinbankSC",
+      "publishedAt": "2026-12-04",
+      "title": "HHV: Khuyến nghị MUA với giá mục tiêu 11,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hhv-khuyen-nghi-mua-voi-gia-muc-tieu-11-500-dong-co-phieu-rpid6427.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 11500,
+      "summary": "CTS có báo cáo HHV ngày 04/12/2026 với khuyến nghị MUA, giá mục tiêu 11.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "BSC-VHC-2026-12-04-45faacae",
+      "symbol": "VHC",
+      "broker": "BSC",
+      "brokerName": "BSC",
+      "publishedAt": "2026-12-04",
+      "title": "VHC: Khuyến nghị MUA với giá mục tiêu 58,100 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vhc-khuyen-nghi-mua-voi-gia-muc-tieu-58-100-dong-co-phieu-rpid6428.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 58100,
+      "summary": "BSC có báo cáo VHC ngày 04/12/2026 với khuyến nghị MUA, giá mục tiêu 58.100 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VNDIRECT-VNM-2026-12-03-042e3bab",
