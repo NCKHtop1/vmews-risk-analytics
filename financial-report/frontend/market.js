@@ -274,16 +274,11 @@ function inferredTopics(r){const s=(r.title||'').toLocaleLowerCase('vi-VN'),t=[]
 function renderNewsIntelligenceSummary(){
  const root=$('news-intelligence-summary');
  if(!root)return;
- const brief=state.news?.dailyBrief,viewpoint=state.news?.viewpointSentiment;
+ const brief=state.news?.dailyBrief;
  const sections=[];
  if(brief?.status==='ok'&&Array.isArray(brief.topStories)){
   const rows=brief.topStories.filter(r=>safeURL(r.url)).slice(0,3).map(r=>'<a href="'+esc(safeURL(r.url))+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.title)+'</span><small>'+esc(newsTimeLabel(r))+'</small></a>').join('');
-  sections.push('<section class="news-brief-card" aria-label="Bản tin 24h"><div class="news-summary-head"><b>Bản tin 24h</b><span>'+(ageMinutes(brief.checkedAt)>20?'Tin tức chậm cập nhật · ':'Cập nhật ')+esc(date(brief.checkedAt))+'</span></div><div class="news-brief-kpis"><span>Tổng hợp <b>'+Number(brief.storyCount||0)+'</b> câu chuyện</span><span><b>'+Number(brief.highPriorityCount||0)+'</b> đáng chú ý</span></div><div class="news-brief-list">'+(rows||'<p class="news-summary-empty">Chưa có bài tổng hợp hợp lệ.</p>')+'</div></section>');
- }
- if(viewpoint?.status==='ok'&&viewpoint.separatedFromBreaking===true){
-  const expert=viewpoint.expert||{},community=viewpoint.community||{};
-  const summary='Phân tích chuyên gia: '+Number(expert.total||0)+' bài · Thảo luận cộng đồng: '+Number(community.total||0)+' bài';
-  sections.push('<section class="news-viewpoint-card" aria-label="Góc nhìn thị trường"><div class="news-summary-head"><b>Góc nhìn thị trường</b><span>Cập nhật '+esc(date(viewpoint.checkedAt))+'</span></div><p class="news-summary-empty">'+esc(summary)+' · Đây là ý kiến và nội dung cộng đồng, không phải tin tức đã xác minh hoặc tín hiệu mua bán.</p></section>');
+  if(rows)sections.push('<section class="news-brief-card" aria-label="Bản tin 24h"><div class="news-summary-head"><b>Bản tin 24h</b><span>'+(ageMinutes(brief.checkedAt)>20?'Chậm cập nhật · ':'Cập nhật ')+esc(date(brief.checkedAt))+'</span></div><div class="news-brief-list">'+rows+'</div></section>');
  }
  root.innerHTML=sections.join('');
 }
@@ -294,7 +289,7 @@ function news(){
  else rows=items.filter(r=>matchesNewsMode(r,state.newsMode));
  rows.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  $('news-title').textContent=state.newsMode==='company'?'Tin doanh nghiệp · '+state.symbol:(NEWS_LABELS[state.newsMode]||'Tin kinh tế mới nhất');syncNewsTabs();renderBreakingTicker();
- $('news-status').textContent=data?(newsStale(data)?'Tin tức chậm cập nhật · Kiểm tra ':'Kiểm tra ')+date(data.checkedAt)+' · '+rows.length+' bài phù hợp'+(data.status==='retained'?' · Đang dùng tin đã lưu':''):'Chưa tải được tin tức.';
+ $('news-status').textContent=data?(newsStale(data)?'Chậm cập nhật · ':'Cập nhật ')+date(data.checkedAt)+(data.status==='retained'?' · Dữ liệu lưu':''):'Chưa tải được tin tức.';
  renderNewsIntelligenceSummary();
  const limit=state.newsMode==='company'?50:80;
  $('news-list').innerHTML=rows.slice(0,limit).map(r=>{const url=safeURL(r.url),origin=newsOrigin(r),badge=isSBVNews(r)?'NHNN':origin==='global'?'QUỐC TẾ':state.newsMode==='company'?'DOANH NGHIỆP':'VIỆT NAM';return url?'<article class="news-item"><p><b class="news-origin-badge">'+badge+'</b> <span>· '+esc(newsTimeLabel(r))+'</span></p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+' <span aria-hidden="true">↗</span></a></article>':'';}).join('')||(state.newsMode==='company'?'<p class="market-empty">Chưa có tin doanh nghiệp '+esc(state.symbol)+' đủ mức liên quan hiện tại.</p>':'<p class="market-empty">Chưa tìm thấy tin phù hợp trong 30 ngày gần đây.</p>');
