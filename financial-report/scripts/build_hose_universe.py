@@ -97,6 +97,7 @@ def build_universe(
     current_hose: set[str],
     histories: dict[str, list[dict[str, Any]]],
     dashboard: dict[str, Any] | None = None,
+    live_quote_members: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     dashboard = dashboard or {}
     core_by_symbol = {
@@ -166,7 +167,26 @@ def build_universe(
         }
 
     candidate_liquid.sort(key=lambda item: (-item[0], item[1]))
-    liquid_symbols = {symbol for _, symbol in candidate_liquid[:MAX_LIQUID_EXTRA]}
+    # A member of the verified quote roster may hover just below the 20-session
+    # turnover gate within the same published session. Retain it with a clearly
+    # labelled 5% hysteresis buffer so quotes, scanner and risk share one roster.
+    # Never retain a stale quote, unsupported symbol or an illiquid candidate.
+    quote_day = str((live_quote_members or {}).get('day') or '')
+    session_members = {str(x).upper() for x in (live_quote_members or {}).get('symbols') or []} if quote_day == as_of else set()
+    quote_held = {
+        sym for sym in session_members
+        if sym not in core_symbols and sym in prepared and prepared[sym]['fresh']
+        and prepared[sym]['dataSufficient']
+        and prepared[sym]['medianTurnover20'] >= MIN_MEDIAN_TURNOVER_20 * 0.95
+    }
+    if len(quote_held) > MAX_LIQUID_EXTRA:
+        raise ValueError('Verified live quote roster exceeds the liquid tier cap')
+    liquid_symbols = set(quote_held)
+    for _, sym in candidate_liquid:
+        if len(liquid_symbols) >= MAX_LIQUID_EXTRA:
+            break
+        liquid_symbols.add(sym)
+    passed_liquid_gate = {symbol for _, symbol in candidate_liquid}
 
     public_symbols: dict[str, dict[str, Any]] = {}
     discovery_technical: dict[str, dict[str, Any]] = {}
@@ -202,7 +222,8 @@ def build_universe(
             "liveMarketEligible": live_market_eligible,
             "scannerEligible": scanner_eligible,
             "forecastEligible": forecast_eligible,
-            "liquidityGatePassed": symbol in liquid_symbols,
+            "liquidityGatePassed": symbol in passed_liquid_gate,
+            "quoteRosterHeld": symbol in quote_held and symbol not in passed_liquid_gate,
         }
 
         if tier == "LIQUID":
@@ -235,6 +256,7 @@ def build_universe(
         "scannerEligible": len(scanner_symbols),
         "forecastEligible": len(forecast_eligible_symbols),
         "discoveryTechnical": len(discovery_technical),
+        "quoteRosterHeld": sum(row.get('quoteRosterHeld',False) for row in public_symbols.values()),
     }
     return {
         "version": "FINQUERY-HOSE-UNIVERSE-1.0",
@@ -251,6 +273,8 @@ def build_universe(
             "discoveryHistoryBarsMin": DISCOVERY_MIN_HISTORY,
             "discoveryActiveSessions20Min": DISCOVERY_MIN_ACTIVE_20,
             "promotion": "Dynamic from current HOSE membership and market-history liquidity/data gates; independent of forecast freshness.",
+            "quoteRosterHysteresisPct": 5,
+            "quoteRosterPolicy": "Retain active-session quoted liquid names within 5% of the turnover threshold; never overwrite stale prices or source timestamps.",
         },
         "counts": counts,
         "liveMarketSymbols": sorted(live_market_symbols),
@@ -261,7 +285,7 @@ def build_universe(
     }
 
 
-def load_inputs() -> tuple[list[dict[str, Any]], set[str], dict[str, list[dict[str, Any]]], dict[str, Any]]:
+def load_inputs() -> tuple[list[dict[str, Any]], set[str], dict[str, list[dict[str, Any]]], dict[str, Any], dict[str, Any]]:
     core = json.loads((FINANCIAL / "data" / "companies.json").read_text(encoding="utf-8"))
     dashboard_path = REPO / "data" / "forecast-dashboard-v12.json"
     dashboard = json.loads(dashboard_path.read_text(encoding="utf-8")) if dashboard_path.exists() else {}
@@ -276,6 +300,7 @@ def load_inputs() -> tuple[list[dict[str, Any]], set[str], dict[str, list[dict[s
     }
     market_dir_raw = os.environ.get("FINQUERY_MARKET_DIR")
     market_dir = Path(market_dir_raw) if market_dir_raw else None
+    live_quote_members: dict[str, Any] = {}
     if market_dir and market_dir.exists():
         read_json = {}
         universe_path = market_dir / "universe.json"
@@ -286,6 +311,25 @@ def load_inputs() -> tuple[list[dict[str, Any]], set[str], dict[str, list[dict[s
                 if published_symbols:
                     current_hose = {str(x).upper() for x in published_symbols}
             except (OSError, ValueError, TypeError):
+                pass
+        # Read only verified current-session quote members; old/retained quotes
+        # never become a reason to keep a stock in the live tier.
+        quote_path = market_dir / 'quotes.json'
+        if quote_path.exists():
+            try:
+                bundle = json.loads(quote_path.read_text(encoding='utf-8'))
+                stamp = str(bundle.get('latestSourceTime') or '')
+                quoted_day = datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(VN_TZ).date().isoformat()
+                members = [
+                    str(sym).upper() for sym, quote in (bundle.get('quotes') or {}).items()
+                    if isinstance(quote,dict) and quote.get('status') == 'ok'
+                    and number(quote.get('price')) is not None and number(quote.get('price')) > 0
+                    and quote.get('sourceTime')
+                    and datetime.fromisoformat(str(quote['sourceTime']).replace('Z','+00:00')).astimezone(VN_TZ).date().isoformat() == quoted_day
+                ]
+                if members:
+                    live_quote_members = {'day': quoted_day, 'symbols': members}
+            except (OSError, ValueError, TypeError, OverflowError):
                 pass
         history_dir = market_dir / "history"
         if history_dir.exists():
@@ -300,12 +344,12 @@ def load_inputs() -> tuple[list[dict[str, Any]], set[str], dict[str, list[dict[s
                         histories[symbol] = bars
                 except (OSError, ValueError, TypeError):
                     continue
-    return core, current_hose, histories, dashboard
+    return core, current_hose, histories, dashboard, live_quote_members
 
 
 def main() -> None:
-    core, current_hose, histories, dashboard = load_inputs()
-    universe = build_universe(core, current_hose, histories, dashboard)
+    core, current_hose, histories, dashboard, live_quote_members = load_inputs()
+    universe = build_universe(core, current_hose, histories, dashboard, live_quote_members)
     output = Path(os.environ.get("FINQUERY_UNIVERSE_OUTPUT", str(DEFAULT_OUTPUT)))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
