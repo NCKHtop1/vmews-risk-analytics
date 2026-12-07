@@ -170,6 +170,14 @@ class NewsIntelligenceTests(unittest.TestCase):
         self.assertNotIn('Cộng đồng tranh luận FPT',titles)
         self.assertEqual(brief['topSymbols'][0]['symbol'],'FPT')
 
+    def test_ecb_machine_release_is_not_top_news(self):
+        current=datetime(2026,10,8,4,30,tzinfo=timezone.utc)
+        bad={'title':'Compounded_EURO-SHORT-TERM-RATE_Indicators_MSG','url':'https://mid.ecb.europa.eu/rel/id.xml','source':'ECB','publishedAt':'2026-10-08T04:00:00+00:00','newsPriority':99,'sourcePriority':100,'storyId':'bad'}
+        good={'title':'ECB announces monetary policy decisions','url':'https://www.ecb.europa.eu/press/pr/date/2026/html/test.html','source':'ECB','publishedAt':'2026-10-08T03:00:00+00:00','newsPriority':80,'sourcePriority':100,'storyId':'good','topics':['rates'],'contentType':'official'}
+        self.assertTrue(ni.is_operational_release(bad))
+        self.assertFalse(ni.is_operational_release(good))
+        self.assertEqual([x['title'] for x in ni.build_daily_brief([bad,good],current)['topStories']],[good['title']])
+
     def test_daily_brief_excludes_low_signal_operational_notices(self):
         current=datetime(2026,10,8,4,30,tzinfo=timezone.utc)
         rows=[

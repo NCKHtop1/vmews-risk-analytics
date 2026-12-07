@@ -14,6 +14,15 @@ class NewsParserTests(unittest.TestCase):
     def setUp(self):
         self.current=datetime(2026,10,7,7,0,tzinfo=timezone.utc)
 
+    def test_ecb_machine_rss_is_filtered_but_press_rss_is_kept(self):
+        mid='https://mid.ecb.europa.eu/rss/mid.xml'
+        data='''<rss><channel><item><title>Compounded_EURO-SHORT-TERM-RATE_Indicators_MSG</title><link>https://mid.ecb.europa.eu/rel/id.xml</link><pubDate>Wed, 07 Oct 2026 06:00:00 GMT</pubDate></item><item><title>Liquidity Management Publication</title><link>https://mid.ecb.europa.eu/rel/liquidity.xml</link><pubDate>Wed, 07 Oct 2026 06:00:00 GMT</pubDate></item></channel></rss>'''
+        self.assertEqual(m.parse_feed(data,'ECB',mid,[],self.current),[])
+        policy='''<rss><channel><item><title>ECB announces monetary policy decisions</title><link>https://www.ecb.europa.eu/press/pr/date/2026/html/test.html</link><pubDate>Wed, 07 Oct 2026 06:00:00 GMT</pubDate></item></channel></rss>'''
+        rows=m.parse_feed(policy,'ECB','https://www.ecb.europa.eu/rss/press.html',[],self.current)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['officialSource'],'ECB')
+
     def test_luatvietnam_absolute_and_relative_timestamps(self):
         dt,basis,precision=m._luatvietnam_datetime('6 phút trước',self.current)
         self.assertEqual(dt.isoformat(),'2026-10-07T06:54:00+00:00')

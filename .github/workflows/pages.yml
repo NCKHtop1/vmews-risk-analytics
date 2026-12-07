@@ -68,6 +68,8 @@ jobs:
           node --test financial-report/tests/alpha_radar.test.cjs
           node --test financial-report/tests/vi_ui_copy.test.cjs
           node --test financial-report/tests/source_free_ui.test.cjs
+          node --test financial-report/tests/technical_scanner_freshness.test.cjs
+          node --test financial-report/tests/strategy_engine.test.cjs
           node --check financial-report/frontend/chart-engine.js
           node --check financial-report/frontend/workspace-tabs.js
           node --check financial-report/frontend/derivatives-market.js
@@ -109,6 +111,17 @@ jobs:
           echo "financial_sha=$(git -C _financial-data rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "insight_sha=$(git -C _insight-data rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "market_sha=$(git -C _market-data rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Rebuild HOSE universe from the exact published market history
+        # The separately scheduled universe writer may be delayed by GitHub Actions.
+        # Rebuild in the isolated Pages workspace so validated current quotes are
+        # not blocked by an older universe snapshot. Never fabricate dates.
+        env:
+          FINQUERY_MARKET_DIR: _market-data/market
+          FINQUERY_UNIVERSE_OUTPUT: _market-data/market/universe.json
+        run: |
+          python financial-report/scripts/build_hose_universe.py
+          python -m unittest discover -s financial-report/tests -p 'test_universe.py'
+          python -m unittest discover -s financial-report/tests -p 'test_price_scanner_coverage.py'
       - name: Rebuild Technical Scanner from the published market snapshot
         run: python financial-report/scripts/refresh_market.py --output _market-data/market --mode scanner
       - name: Bootstrap Technical Scanner evidence from completed EOD history

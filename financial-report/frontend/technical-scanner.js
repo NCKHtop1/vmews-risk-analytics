@@ -16,6 +16,25 @@ function showGate(){
 function signalIds(row){return new Set((row.signals||[]).map(x=>x.id));}
 function matchesUniverse(row){return state.universeFilter==='all'||String(row.tier||'CORE').toUpperCase()===state.universeFilter;}
 function sourceLabel(row){return row.cadence==='EOD'?'Cuối ngày '+esc(row.barDate||'—'):time(row.sourceTime);}
+function snapshotDay(stamp){
+ const time=Date.parse(stamp||'');
+ return Number.isFinite(time)?new Date(time+7*3600000).toISOString().slice(0,10):'';
+}
+function signalIsCurrent(row){
+ if(!row||row.signalRecency==='historical')return false;
+ const day=String(row.barDate||''),reference=snapshotDay(state.marketSourceTime||state.data?.sourceTime);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!reference)return false;
+ const first=Date.parse(day+'T00:00:00Z'),last=Date.parse(reference+'T00:00:00Z');
+ if(!Number.isFinite(first)||first>last||last-first>5*86400000)return false;
+ let sessions=0;
+ for(let stamp=first+86400000;stamp<=last;stamp+=86400000){
+  const weekDay=new Date(stamp).getUTCDay();
+  if(weekDay!==0&&weekDay!==6)sessions++;
+ }
+ return sessions<=1;
+}
+function currentMatches(){return(state.data?.matches||[]).filter(signalIsCurrent);}
+
 function matchesFilter(row){
  if(state.filter==='all')return true;
  const ids=signalIds(row);
@@ -29,11 +48,11 @@ function signalHTML(row){return(row.signals||[]).map(s=>'<span class="tech-tag t
 function symbolHTML(row){return row.tier==='DISCOVERY'?'<span class="tech-symbol tech-symbol-static">'+esc(row.symbol)+'</span>':'<button type="button" class="tech-symbol" data-tech-open="'+esc(row.symbol)+'">'+esc(row.symbol)+'</button>';}
 function rows(){
  const q=state.search.trim().toUpperCase();
- return(state.data?.matches||[]).filter(matchesUniverse).filter(matchesFilter).filter(row=>!q||row.symbol.includes(q)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.symbol.localeCompare(b.symbol));
+ return currentMatches().filter(matchesUniverse).filter(matchesFilter).filter(row=>!q||row.symbol.includes(q)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.symbol.localeCompare(b.symbol));
 }
 function renderSummary(){
  const data=state.data;if(!data)return;
- const all=(data.matches||[]).filter(matchesUniverse),count=id=>all.filter(r=>signalIds(r).has(id)).length;
+ const all=currentMatches().filter(matchesUniverse),count=id=>all.filter(r=>signalIds(r).has(id)).length;
  $('technical-scanner-summary').innerHTML=[
   ['Mã phù hợp',all.length],['MACD cắt ↑',count('macd_cross_up')],['MACD cắt ↓',count('macd_cross_down')],
   ['Sắp cắt ↑',count('macd_near_up')],['Sắp cắt ↓',count('macd_near_down')],
@@ -44,7 +63,7 @@ function render(){
  if(!state.data)return;
  renderSummary();
  const list=rows();
- const aligned=!state.marketSourceTime||String(state.marketSourceTime)===String(state.data.sourceTime),live=Number(state.data.liveCoverage||0),liveUniverse=Number(state.data.liveUniverse||0),discovery=Number(state.data.discoveryCoverage||0);$('technical-scanner-status').textContent='Cập nhật '+time(state.data.checkedAt)+' · Trong phiên '+fmt(live,0)+'/'+fmt(liveUniverse,0)+' · Nhóm mở rộng '+fmt(discovery,0)+' · tổng '+fmt(state.data.coverage,0)+'/'+fmt(state.data.universe,0)+' mã đủ dữ liệu · '+list.length+' mã theo bộ lọc.'+(aligned?'':' · Dữ liệu chưa đồng bộ.');
+ const aligned=!state.marketSourceTime||String(state.marketSourceTime)===String(state.data.sourceTime),live=Number(state.data.liveCoverage||0),liveUniverse=Number(state.data.liveUniverse||0),discovery=Number(state.data.discoveryCoverage||0),hiddenHistorical=(data.matches||[]).length-currentMatches().length;$('technical-scanner-status').textContent='Cập nhật '+time(state.data.checkedAt)+' · Trong phiên '+fmt(live,0)+'/'+fmt(liveUniverse,0)+' · Nhóm mở rộng '+fmt(discovery,0)+' · tổng '+fmt(state.data.coverage,0)+'/'+fmt(state.data.universe,0)+' mã đủ dữ liệu · '+list.length+' mã theo bộ lọc.'+(hiddenHistorical>0?' · '+hiddenHistorical+' tín hiệu lịch sử đã ẩn.':'')+(aligned?'':' · Dữ liệu chưa đồng bộ.');
  const body=$('technical-scanner-rows');
  body.innerHTML=list.map(row=>'<tr data-tech-symbol="'+esc(row.symbol)+'"><td>'+symbolHTML(row)+'<small class="universe-tier universe-tier-'+esc(String(row.tier||'CORE').toLowerCase())+'">'+esc(({CORE:'Nhóm chính',LIQUID:'Thanh khoản',DISCOVERY:'Mở rộng'})[row.tier]||'Nhóm chính')+' · '+esc(row.cadence==='EOD'?'CUỐI NGÀY':'TRONG PHIÊN')+'</small></td><td><span class="tech-bias '+esc(row.bias)+'">'+biasLabel(row.bias)+'</span><small>Rule priority '+fmt(row.priority,0)+'/100</small>'+evidenceHTML(row)+'</td><td>'+fmt(row.price,0)+'<small>'+(Number(row.changePct)>=0?'+':'')+fmt(row.changePct)+'%</small></td><td>'+fmt(row.macd,2)+'<small>Tín hiệu '+fmt(row.macdSignal,2)+'</small></td><td>'+fmt(row.macdHistogram,2)+'<small>'+fmt(row.macdSpreadPct,3)+'% giá</small></td><td>'+fmt(row.rsi14,1)+'</td><td>'+fmt(row.volumeRatio20,2)+'x<small>'+fmt(row.volume,0)+' cp</small></td><td><div class="tech-tags">'+signalHTML(row)+'</div></td><td>'+sourceLabel(row)+'</td></tr>').join('')||'<tr><td colspan="9"><div class="tech-empty">Chưa có mã phù hợp.</div></td></tr>';
 }
@@ -79,5 +98,5 @@ showGate();
 if(state.unlocked)setTimeout(load,0);
 setInterval(()=>{if(state.unlocked&&!document.hidden)load();},300000);
 document.addEventListener('visibilitychange',()=>{if(state.unlocked&&!document.hidden)load();});
-window.FinTechnicalScanner={open,refresh:load,setMarketSourceTime(value){const next=value||null,changed=String(next||'')!==String(state.marketSourceTime||'');state.marketSourceTime=next;if(changed)load();else if(state.data)render();},allContext(){return{unlocked:state.unlocked,checkedAt:state.data?.checkedAt||null,sourceTime:state.data?.sourceTime||null,symbols:state.unlocked?(state.data?.symbols||{}):{},evidence:state.evidence||null};},context(){if(!state.unlocked||!state.data)return null;const symbol=String(document.getElementById('ticker')?.value||'').trim().toUpperCase(),selected=state.data.symbols?.[symbol]||null,aligned=selected?.cadence==='EOD'?false:(!state.marketSourceTime||String(state.marketSourceTime)===String(state.data.sourceTime));return{checkedAt:state.data.checkedAt,sourceTime:state.data.sourceTime,rules:state.data.rules,current:aligned?(state.data.symbols?.[symbol]||null):null,retainedCurrent:!aligned?(state.data.symbols?.[symbol]||null):null,evidence:selected?evidenceFor(selected):null,matches:aligned?(state.data.matches||[]).filter(x=>x.cadence!=='EOD').slice(0,30):[],aligned,liveCoverage:state.data.liveCoverage,discoveryCoverage:state.data.discoveryCoverage};}};
+window.FinTechnicalScanner={open,refresh:load,_test:{snapshotDay,signalIsCurrent,currentMatches},setMarketSourceTime(value){const next=value||null,changed=String(next||'')!==String(state.marketSourceTime||'');state.marketSourceTime=next;if(changed)load();else if(state.data)render();},allContext(){return{unlocked:state.unlocked,checkedAt:state.data?.checkedAt||null,sourceTime:state.data?.sourceTime||null,symbols:state.unlocked?(state.data?.symbols||{}):{},evidence:state.evidence||null};},context(){if(!state.unlocked||!state.data)return null;const symbol=String(document.getElementById('ticker')?.value||'').trim().toUpperCase(),selected=state.data.symbols?.[symbol]||null,aligned=selected?.cadence==='EOD'?false:(!state.marketSourceTime||String(state.marketSourceTime)===String(state.data.sourceTime));return{checkedAt:state.data.checkedAt,sourceTime:state.data.sourceTime,rules:state.data.rules,current:aligned?(state.data.symbols?.[symbol]||null):null,retainedCurrent:!aligned?(state.data.symbols?.[symbol]||null):null,evidence:selected?evidenceFor(selected):null,matches:aligned?(state.data.matches||[]).filter(x=>x.cadence!=='EOD').slice(0,30):[],aligned,liveCoverage:state.data.liveCoverage,discoveryCoverage:state.data.discoveryCoverage};}};
 })();

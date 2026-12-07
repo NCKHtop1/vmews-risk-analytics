@@ -54,6 +54,45 @@ class PriceScannerCoverageTests(unittest.TestCase):
             self.assertEqual(scanner['symbols']['FPT']['cadence'],'LIVE_15M')
             self.assertEqual(len(matches),1)
 
+    def test_historical_discovery_is_kept_for_research_not_current_matches(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out=pathlib.Path(folder)
+            universe={
+                'scannerSymbols':['FPT','AAA','BBB'],
+                'symbols':{
+                    'FPT':{'scannerEligible':True,'tier':'CORE'},
+                    'AAA':{'scannerEligible':True,'tier':'DISCOVERY'},
+                    'BBB':{'scannerEligible':True,'tier':'DISCOVERY'},
+                },
+                'discoveryTechnical':{
+                    'AAA':{'barDate':'2026-08-18','matched':True,'priority':100},
+                    'BBB':{'barDate':'2026-12-04','matched':True,'priority':70},
+                },
+            }
+            old=market.technical_scan_symbol
+            try:
+                market.technical_scan_symbol=lambda *args: {
+                    'symbol':'FPT','barDate':'2026-12-07','matched':True,'priority':60,
+                    'sourceTime':'2026-12-07T07:45:00+00:00',
+                }
+                matches=market.build_technical_scanner(
+                    out,[{'symbol':'FPT','tier':'CORE'}],
+                    {'FPT':{'sourceTime':'2026-12-07T07:45:00+00:00'}},
+                    universe=universe)
+            finally:
+                market.technical_scan_symbol=old
+            result=market.read(out/'technical-signals.json',{})
+            self.assertEqual([x['symbol'] for x in matches],['BBB','FPT'])
+            self.assertEqual(result['historicalMatchCount'],1)
+            self.assertEqual(result['symbols']['AAA']['signalRecency'],'historical')
+            self.assertEqual(result['symbols']['BBB']['signalRecency'],'active')
+
+    def test_weekend_and_future_bars_are_handled_conservatively(self):
+        self.assertTrue(market._scanner_bar_recent('2026-12-04','2026-12-07'))
+        self.assertFalse(market._scanner_bar_recent('2026-12-03','2026-12-07'))
+        self.assertFalse(market._scanner_bar_recent('2026-12-08','2026-12-07'))
+        self.assertFalse(market._scanner_bar_recent('2026-10-07','2026-12-07'))
+
     def test_discovery_not_trusted_without_scanner_membership(self):
         with tempfile.TemporaryDirectory() as folder:
             out=pathlib.Path(folder)

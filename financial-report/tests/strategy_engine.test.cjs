@@ -41,3 +41,15 @@ test('Strategy Intelligence keeps an explicitly selected supported ticker across
  assert.equal(app.context().selected,'KDC','Unsupported/delisted ticker should safely fall back to a ranked symbol');
 });
 
+
+test('Custom strategy excludes stale Discovery signals even if they match conditions',()=>{
+ const p={join:'OR',scope:'ALL',conditions:[{left:'rsi14',op:'gte',rightType:'value',rightValue:50}]};
+ const base=row().current;
+ const snapshot={sourceTime:'2026-12-07T07:45:00Z',symbols:{
+  AAA:row({symbol:'AAA',tier:'DISCOVERY',cadence:'EOD',barDate:'2026-08-18'}),
+  BBB:row({symbol:'BBB',tier:'CORE',cadence:'LIVE_15M',barDate:'2026-12-07'}),
+  CCC:row({symbol:'CCC',tier:'DISCOVERY',cadence:'EOD',barDate:'2026-12-04'}),
+ }};
+ assert.deepEqual(E.scan(snapshot,p).map(x=>x.symbol),['BBB','CCC']);
+ assert.equal(E.recentEod(snapshot.symbols.AAA,snapshot.sourceTime),false);
+});

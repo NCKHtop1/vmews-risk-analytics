@@ -170,6 +170,24 @@ def compact(value):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', html.unescape(str(value or '')))).strip()
 
 
+# ECB MID distributes machine-readable operational releases, not editorial news.
+OPERATIONAL_HEADLINE_RE = re.compile(
+    r'^(?:compounded[_\s-]*euro[_\s-]*short[_\s-]*term[_\s-]*rate.*|'
+    r'liquidity[_\s-]*management[_\s-]*publication|'
+    r'(?:t2s|target2|tips)[_\s-]+(?:is[_\s-]+)?operating[_\s-]+normally|'
+    r'(?:service|system)[_\s-]*status(?:[_\s-].*)?|'
+    r'technical[_\s-]*notice(?:[_\s-].*)?)$', re.I
+)
+
+
+def is_operational_release(row):
+    """Exclude technical feed releases without excluding legitimate monetary policy."""
+    row = row or {}
+    title = compact(row.get('title'))
+    url = str(row.get('url') or row.get('canonicalUrl') or '')
+    return (urlsplit(url).hostname or '').lower() == 'mid.ecb.europa.eu' or bool(OPERATIONAL_HEADLINE_RE.search(title))
+
+
 def token_set(value):
     text = fold(TITLE_NOISE.sub('', compact(value)))
     tokens = re.findall(r'[a-z0-9]{2,}', text)
@@ -911,7 +929,7 @@ def build_daily_brief(rows, current=None, hours=24):
         stamp=_parse_news_time(row.get('publishedAt'))
         if stamp is None or stamp<floor or stamp>current+timedelta(minutes=10):
             continue
-        if BRIEF_LOW_SIGNAL_RE.search(compact(row.get('title') or '')):
+        if BRIEF_LOW_SIGNAL_RE.search(compact(row.get('title') or '')) or is_operational_release(row):
             continue
         eligible.append(row)
 

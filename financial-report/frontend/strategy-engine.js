@@ -103,10 +103,23 @@ function evaluateCondition(row,c){
  return false;
 }
 function evaluateStrategy(row,strategy){if(!scopeMatches(row,strategy?.scope||'ALL'))return false;const cs=(strategy?.conditions||[]).filter(c=>MAP[c.left]);if(!cs.length)return false;return String(strategy?.join||'AND').toUpperCase()==='OR'?cs.some(c=>evaluateCondition(row,c)):cs.every(c=>evaluateCondition(row,c));}
-function scan(snapshot,strategy){const rows=Object.values(snapshot?.symbols||{}).filter(r=>evaluateStrategy(r,strategy));return rows.sort((a,b)=>{const ta={CORE:0,LIQUID:1,DISCOVERY:2},x=(ta[a.tier]??3)-(ta[b.tier]??3);return x||String(a.symbol).localeCompare(String(b.symbol));});}
+function recentEod(row,sourceTime){
+ if(String(row?.cadence||'').toUpperCase()!=='EOD')return true;
+ if(row?.signalRecency==='historical')return false;
+ const time=Date.parse(sourceTime||''),bar=Date.parse(String(row?.barDate||'')+'T00:00:00Z');
+ if(!Number.isFinite(time)||!Number.isFinite(bar))return false;
+ const reference=Date.parse(new Date(time+7*3600000).toISOString().slice(0,10)+'T00:00:00Z');
+ if(bar>reference||reference-bar>5*86400000)return false;
+ let sessions=0;
+ for(let t=bar+86400000;t<=reference;t+=86400000){
+  const dow=new Date(t).getUTCDay();if(dow!==0&&dow!==6)sessions++;
+ }
+ return sessions<=1;
+}
+function scan(snapshot,strategy){const rows=Object.values(snapshot?.symbols||{}).filter(r=>recentEod(r,snapshot?.sourceTime)).filter(r=>evaluateStrategy(r,strategy));return rows.sort((a,b)=>{const ta={CORE:0,LIQUID:1,DISCOVERY:2},x=(ta[a.tier]??3)-(ta[b.tier]??3);return x||String(a.symbol).localeCompare(String(b.symbol));});}
 function label(id){return MAP[id]?.label||id;}
 function opLabel(id){return OPS.find(x=>x.id===id)?.label||id;}
 function describe(c){if(!c)return'';const right=c.op==='rising'||c.op==='falling'?'':c.rightType==='indicator'?label(c.rightIndicator):String(c.rightValue);return(label(c.left)+' '+opLabel(c.op)+' '+right).trim();}
-const api={CATALOG,MAP,OPS,PRESETS,condition,normalizeCondition,evaluateCondition,evaluateStrategy,scan,label,opLabel,describe,scopeMatches};
+const api={CATALOG,MAP,OPS,PRESETS,condition,normalizeCondition,evaluateCondition,evaluateStrategy,scan,label,opLabel,describe,scopeMatches,recentEod};
 root.FinStrategyEngine=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
