@@ -59,6 +59,26 @@ class UniverseBuilderTests(unittest.TestCase):
         self.assertEqual(result['symbols']['DDD']['tier'],'DISCOVERY')
         self.assertEqual(result['symbols']['EEE']['tier'],'DISCOVERY')
 
+    def test_quote_roster_hysteresis_retains_only_current_borderline_liquid_member(self):
+        core=[{'symbol':'AAA','name':'Core A','exchange':'HOSE'}]
+        current=bars(50000,500000)
+        border=bars(50000,195000)  # 9.75bn, 2.5% below the 10bn gate
+        low=bars(50000,170000)  # 8.5bn, too illiquid for the buffer
+        history={'AAA':current,'PET':border,'BAD':low}
+        fallback={'asOf':'2026-09-29','symbols':{},'charts':{}}
+        baseline=u.build_universe(core,set(history),history,fallback)
+        self.assertEqual(baseline['symbols']['PET']['tier'],'DISCOVERY')
+        retained=u.build_universe(core,set(history),history,fallback,
+            {'day':'2026-09-29','symbols':['AAA','PET','BAD']})
+        self.assertEqual(retained['symbols']['PET']['tier'],'LIQUID')
+        self.assertFalse(retained['symbols']['PET']['liquidityGatePassed'])
+        self.assertTrue(retained['symbols']['PET']['quoteRosterHeld'])
+        self.assertEqual(retained['counts']['quoteRosterHeld'],1)
+        self.assertEqual(retained['symbols']['BAD']['tier'],'DISCOVERY')
+        expired=u.build_universe(core,set(history),history,fallback,
+            {'day':'2026-09-28','symbols':['PET']})
+        self.assertEqual(expired['symbols']['PET']['tier'],'DISCOVERY')
+
     def test_liquid_extra_cap_is_deterministic(self):
         old=u.MAX_LIQUID_EXTRA
         try:
