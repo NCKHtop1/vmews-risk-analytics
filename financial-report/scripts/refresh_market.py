@@ -1197,7 +1197,7 @@ def build_technical_scanner(out, companies, quotes, universe=None):
         'liveUniverse': len(companies),
         'matchCount': len(matches), 'historicalMatchCount': historical_match_count, 'refreshEveryMinutes': 5,
         'rules': TECHNICAL_SCANNER_RULES,
-        'disclaimer': 'Technical conditions are screening signals, not trade instructions. Current matches exclude historical EOD/quote bars; historical records remain separately in symbols.',
+        'disclaimer': 'Technical conditions are screening signals, not trade instructions. Core/Liquid uses the evolving current-session daily candle; expired EOD matches are excluded while historical records remain separately in symbols.',
         'matches': matches, 'symbols': symbols,
     })
     return matches
