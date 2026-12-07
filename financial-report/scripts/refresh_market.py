@@ -73,7 +73,7 @@ FEEDS = [('VnExpress', 'https://vnexpress.net/rss/kinh-doanh.rss'),
          ('Vietnam Policy Watch', VI_POLICY_DISCOVERY_URL),
          ('Vietnam Disclosure Watch', VI_DISCLOSURE_DISCOVERY_URL),
          ('Federal Reserve', 'https://www.federalreserve.gov/feeds/press_all.xml'),
-         ('ECB', 'https://mid.ecb.europa.eu/rss/mid.xml'),
+         ('ECB', 'https://www.ecb.europa.eu/rss/press.html'),
          ('Global Central Banks', 'https://news.google.com/rss/search?q=(Federal+Reserve+OR+Fed+OR+FOMC+OR+ECB+OR+BOJ+OR+PBOC)+when:1d&hl=en-US&gl=US&ceid=US:en'),
          ('Global Markets', 'https://news.google.com/rss/search?q=(gold+OR+oil+OR+Brent+OR+WTI+OR+Treasury+OR+dollar+OR+stocks)+markets+when:1d&hl=en-US&gl=US&ceid=US:en'),
          ('Global Risk', 'https://news.google.com/rss/search?q=(war+OR+sanctions+OR+geopolitical+OR+crisis+OR+default)+markets+when:1d&hl=en-US&gl=US&ceid=US:en')]
@@ -91,7 +91,7 @@ FEED_TOPICS = {
     VI_POLICY_DISCOVERY_URL: {'vietnam','macro','finance','banking','rates','central_bank','sbv'},
     VI_DISCLOSURE_DISCOVERY_URL: {'vietnam','company','stocks','market'},
     'https://www.federalreserve.gov/feeds/press_all.xml': {'global','macro','rates','central_bank'},
-    'https://mid.ecb.europa.eu/rss/mid.xml': {'global','macro','rates','central_bank'},
+    'https://www.ecb.europa.eu/rss/press.html': {'global','macro','rates','central_bank'},
     'https://news.google.com/rss/search?q=(Federal+Reserve+OR+Fed+OR+FOMC+OR+ECB+OR+BOJ+OR+PBOC)+when:1d&hl=en-US&gl=US&ceid=US:en': {'global','macro','rates','central_bank'},
     'https://news.google.com/rss/search?q=(gold+OR+oil+OR+Brent+OR+WTI+OR+Treasury+OR+dollar+OR+stocks)+markets+when:1d&hl=en-US&gl=US&ceid=US:en': {'global','market','finance'},
     'https://news.google.com/rss/search?q=(war+OR+sanctions+OR+geopolitical+OR+crisis+OR+default)+markets+when:1d&hl=en-US&gl=US&ceid=US:en': {'global','market','macro'},
@@ -2186,6 +2186,8 @@ def parse_feed(raw, publisher, feed_url, companies, current):
         official_host_ok = (publisher == 'Federal Reserve' and (link.hostname or '').endswith('federalreserve.gov')) or (publisher == 'ECB' and (link.hostname or '').endswith('ecb.europa.eu'))
         if link.scheme not in ('http', 'https') or (link.hostname != domain and not official_host_ok) or not title:
             continue
+        if ni.is_operational_release({'title': title, 'url': link.geturl(), 'source': publisher}):
+            continue
         try:
             dt = parsedate_to_datetime(item.findtext('pubDate'))
             dt = dt.replace(tzinfo=dt.tzinfo or VN).astimezone(timezone.utc)
@@ -3164,7 +3166,7 @@ def news(out, companies):
     retained = [
         _sanitize_retained_news_row(row)
         for row in previous.get('items', [])
-        if _retain_news_row(row, current)
+        if _retain_news_row(row, current) and not ni.is_operational_release(row)
     ]
     normalized = [ni.enrich_row(row, companies, ALIASES) for row in nit.attach_collector_receipts(rows, retained, current)]
     for row in normalized:
@@ -3174,7 +3176,8 @@ def news(out, companies):
     # indefinitely just because it was accepted by an earlier parser version.
     normalized = [
         row for row in normalized
-        if str(row.get('source') or '').casefold()!='24hmoney' or row.get('financialRelevance') is not False
+        if not ni.is_operational_release(row)
+        and (str(row.get('source') or '').casefold()!='24hmoney' or row.get('financialRelevance') is not False)
     ]
     items = _unique_news(normalized)[:2500]
     items, story_rows = ni.cluster_stories(items)
