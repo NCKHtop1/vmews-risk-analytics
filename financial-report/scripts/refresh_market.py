@@ -1107,11 +1107,33 @@ def technical_scan_symbol(symbol, bars, quote=None, previous=None):
     }
 
 
+def _scanner_bar_recent(bar_day, snapshot_day):
+    """Allow the current bar or one previous weekday; never promote old EOD signals.
+
+    Holiday gaps are intentionally conservative until a verified exchange calendar
+    is available. Historical rows are retained in 'symbols' for inspection.
+    """
+    if not bar_day or not snapshot_day:
+        return False
+    try:
+        observed = datetime.fromisoformat(str(bar_day)[:10]).date()
+        reference = datetime.fromisoformat(str(snapshot_day)[:10]).date()
+    except (ValueError, TypeError):
+        return False
+    days = (reference - observed).days
+    if days < 0 or days > 5:
+        return False
+    return sum((observed + timedelta(days=offset)).weekday() < 5
+               for offset in range(1, days + 1)) <= 1
+
+
 def build_technical_scanner(out, companies, quotes, universe=None):
     path = out / 'technical-signals.json'
     old = read(path, {'symbols': {}})
     previous_symbols = old.get('symbols') or {}
     symbols, matches = {}, []
+    historical_match_count = 0
+    snapshot_day = source_day(newest_source_time(quotes))
     for company in companies:
         symbol = company['symbol']
         bars = read(out / 'history' / (symbol + '.json'), {}).get('bars') or []
@@ -1120,9 +1142,13 @@ def build_technical_scanner(out, companies, quotes, universe=None):
             continue
         row['tier'] = company.get('tier') or 'CORE'
         row['cadence'] = 'LIVE_15M'
+        current = _scanner_bar_recent(row.get('barDate'), snapshot_day)
+        row['signalRecency'] = 'active' if current else 'historical'
         symbols[symbol] = row
-        if row['matched']:
+        if row['matched'] and current:
             matches.append(row)
+        elif row['matched']:
+            historical_match_count += 1
 
     # Discovery stays fail-closed for live price/forecast decisions, but its
     # validated EOD technical snapshot remains searchable in the scanner.
@@ -1146,9 +1172,13 @@ def build_technical_scanner(out, companies, quotes, universe=None):
             if not meta.get('scannerEligible'):
                 continue
             row = {**source, 'symbol': symbol, 'tier': 'DISCOVERY', 'cadence': 'EOD'}
+            current = _scanner_bar_recent(row.get('barDate'), snapshot_day)
+            row['signalRecency'] = 'active' if current else 'historical'
             symbols[symbol] = row
-            if row.get('matched'):
+            if row.get('matched') and current:
                 matches.append(row)
+            elif row.get('matched'):
+                historical_match_count += 1
 
     matches.sort(key=lambda row: (-row.get('priority', 0), row['symbol']))
     stamp = now()
@@ -1165,9 +1195,9 @@ def build_technical_scanner(out, companies, quotes, universe=None):
         'liveCoverage': live_coverage,
         'discoveryCoverage': discovery_coverage,
         'liveUniverse': len(companies),
-        'matchCount': len(matches), 'refreshEveryMinutes': 5,
+        'matchCount': len(matches), 'historicalMatchCount': historical_match_count, 'refreshEveryMinutes': 5,
         'rules': TECHNICAL_SCANNER_RULES,
-        'disclaimer': 'Technical conditions are screening signals, not trade instructions. Core/Liquid uses the evolving current-session daily candle; Discovery is EOD-only until promotion.',
+        'disclaimer': 'Technical conditions are screening signals, not trade instructions. Current matches exclude historical EOD/quote bars; historical records remain separately in symbols.',
         'matches': matches, 'symbols': symbols,
     })
     return matches
