@@ -1,8 +1,60 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T23:53:27+00:00",
+  "updatedAt": "2026-12-08T11:01:06+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "DSC-VCG-2026-12-08-3ece70b0",
+      "symbol": "VCG",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-08",
+      "title": "VCG: Khuyến nghị THEO DÕI với giá mục tiêu 16,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vcg-khuyen-nghi-theo-doi-voi-gia-muc-tieu-16-000-dong-co-phieu-rpid6430.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 16000,
+      "summary": "DSC có báo cáo VCG ngày 08/12/2026 với giá mục tiêu 16.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "DSC-CMG-2026-12-08-c57f6604",
+      "symbol": "CMG",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-08",
+      "title": "CMG: Khuyến nghị THEO DÕI với giá mục tiêu 17,900 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/cmg-khuyen-nghi-theo-doi-voi-gia-muc-tieu-17-900-dong-co-phieu-rpid6432.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 17900,
+      "summary": "DSC có báo cáo CMG ngày 08/12/2026 với giá mục tiêu 17.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "BSC-MBB-2026-12-08-0613dd96",
+      "symbol": "MBB",
+      "broker": "BSC",
+      "brokerName": "BSC",
+      "publishedAt": "2026-12-08",
+      "title": "MBB: Khuyến nghị MUA với giá mục tiêu 24,600 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-mua-voi-gia-muc-tieu-24-600-dong-co-phieu-rpid6433.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 24600,
+      "summary": "BSC có báo cáo MBB ngày 08/12/2026 với khuyến nghị MUA, giá mục tiêu 24.600 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VIKKIBANKS-BVH-2026-12-07-8346a0d1",
+      "symbol": "BVH",
+      "broker": "VIKKIBANKS",
+      "brokerName": "VikkiBankS",
+      "publishedAt": "2026-12-07",
+      "title": "BVH: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/bvh-bao-cao-cap-nhat-kqkd-q3-2026-rpid6435.html",
+      "dataProvider": "24HMONEY",
+      "summary": "VIKKIBANKS có báo cáo BVH ngày 07/12/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
     {
       "id": "KBSV-ACB-2026-12-07-e5e57c88",
       "symbol": "ACB",
@@ -16,6 +68,20 @@
       "recommendation": "MUA",
       "targetPrice": 25150,
       "summary": "KBSV có báo cáo ACB ngày 07/12/2026 với khuyến nghị MUA, giá mục tiêu 25.150 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "DSC-VCB-2026-12-07-bbc5fc76",
+      "symbol": "VCB",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-07",
+      "title": "VCB: Khuyến nghị MUA với giá mục tiêu 64,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vcb-khuyen-nghi-mua-voi-gia-muc-tieu-64-000-dong-co-phieu-rpid6436.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 64000,
+      "summary": "DSC có báo cáo VCB ngày 07/12/2026 với khuyến nghị MUA, giá mục tiêu 64.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VNDIRECT-SAB-2026-12-04-d6704470",
@@ -15092,9 +15158,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-30-800-dong-co-phieu-rpid5507.html",
       "dataProvider": "24HMONEY",
+      "summary": "VDSC có báo cáo HPG ngày 15/06/2026 với khuyến nghị MUA, giá mục tiêu 30.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 30800,
-      "summary": "VDSC có báo cáo HPG ngày 15/06/2026 với khuyến nghị MUA, giá mục tiêu 30.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+      "targetPrice": 30800
     },
     {
       "id": "VCBS-CTD-2026-06-15-6d7c4b75",
