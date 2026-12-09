@@ -1,20 +1,20 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-08T22:04:44.193741+00:00",
+  "generatedAt": "2026-12-09T10:13:08.499529+00:00",
   "method": "Immutable completed-EOD prequential test-then-score.",
   "summary": {
     "3": {
       "matureOrigins": 67,
       "nPredictions": 21309,
-      "alphaIC": -0.04021362544684855,
-      "directionHitRate": 0.5108100643489252,
+      "alphaIC": -0.040364264476956145,
+      "directionHitRate": 0.5104005266714589,
       "evidenceState": "MATURE"
     },
     "5": {
-      "matureOrigins": 65,
-      "nPredictions": 20630,
-      "alphaIC": 0.022874062788304086,
-      "directionHitRate": 0.5207360534437488,
+      "matureOrigins": 66,
+      "nPredictions": 20953,
+      "alphaIC": 0.022229379849582537,
+      "directionHitRate": 0.5209101863196087,
       "evidenceState": "MATURE"
     }
   },
@@ -1118,9 +1118,9 @@
         },
         "5": {
           "n": 333,
-          "marketReturn": -0.007380107297622534,
-          "alphaIC": 0.0003237303925754835,
-          "directionHitRate": 0.5495495495495496
+          "marketReturn": -0.014815085785140587,
+          "alphaIC": -0.012068673497436509,
+          "directionHitRate": 0.5585585585585585
         }
       }
     },
@@ -1134,8 +1134,10 @@
           "directionHitRate": 0.4507462686567164
         },
         "5": {
-          "n": 0,
-          "state": "IMMATURE"
+          "n": 323,
+          "marketReturn": -0.009756174945364685,
+          "alphaIC": -0.0072826072773064,
+          "directionHitRate": 0.5232198142414861
         }
       }
     },
@@ -1144,9 +1146,9 @@
       "horizons": {
         "3": {
           "n": 328,
-          "marketReturn": -0.0016934999333397711,
-          "alphaIC": 0.04220989607290379,
-          "directionHitRate": 0.4817073170731707
+          "marketReturn": -0.00999192992137295,
+          "alphaIC": 0.03211708105569458,
+          "directionHitRate": 0.45426829268292684
         },
         "5": {
           "n": 0,
@@ -1169,6 +1171,19 @@
     },
     {
       "asOf": "2026-12-08",
+      "horizons": {
+        "3": {
+          "n": 0,
+          "state": "IMMATURE"
+        },
+        "5": {
+          "n": 0,
+          "state": "IMMATURE"
+        }
+      }
+    },
+    {
+      "asOf": "2026-12-09",
       "horizons": {
         "3": {
           "n": 0,
