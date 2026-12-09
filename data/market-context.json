@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-12-08T18:36:32.556492+00:00",
+  "generatedAt": "2026-12-09T11:31:44.578981+00:00",
   "market": {
-    "score": 38.21553464066602,
+    "score": 45.5234994000182,
     "available": true,
-    "technical": 31.870053293332347,
+    "technical": 34.13871702566903,
     "analog20": {
-      "score": 50.0,
-      "rate": 0.15,
-      "threshold": -0.13270450243783066,
+      "score": 66.66666666666667,
+      "rate": 0.2,
+      "threshold": -0.13269328772714653,
       "matches": 40,
       "available": true,
       "examples": [
         {
           "date": "2026-07-20",
-          "similarity": 0.7301754356308613,
+          "similarity": 0.7381877483240196,
           "forwardDrawdown": -0.04300519070655029,
           "event": false
         },
         {
           "date": "2024-11-18",
-          "similarity": 0.7282013558551538,
+          "similarity": 0.7281471159934205,
           "forwardDrawdown": 0.01913536804582483,
           "event": false
         },
         {
-          "date": "2024-11-15",
-          "similarity": 0.7210230389035526,
-          "forwardDrawdown": -0.0011898793141014163,
-          "event": false
-        },
-        {
           "date": "2024-08-05",
-          "similarity": 0.7115197755315316,
+          "similarity": 0.7271348812518335,
           "forwardDrawdown": 0.01704445101338603,
           "event": false
         },
         {
           "date": "2022-09-23",
-          "similarity": 0.710231056784743,
+          "similarity": 0.7185233561388074,
           "forwardDrawdown": -0.16378566276463968,
           "event": true
+        },
+        {
+          "date": "2024-11-15",
+          "similarity": 0.7130853450792791,
+          "forwardDrawdown": -0.0011898793141014163,
+          "event": false
         }
       ]
     },
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "ticker": "0P0000HY8X.VN",
-    "rows": 1566,
+    "rows": 1567,
     "source": "Yahoo Finance",
     "provider": "query1.finance.yahoo.com",
     "audit": [
@@ -53,7 +53,7 @@
         "source": "Yahoo Finance",
         "provider": "query1.finance.yahoo.com",
         "symbol": "0P0000HY8X.VN",
-        "rows": 1566,
+        "rows": 1567,
         "ok": true
       }
     ]
