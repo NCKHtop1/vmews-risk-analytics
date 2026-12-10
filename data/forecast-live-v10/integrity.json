@@ -1,14 +1,14 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-09T10:13:08.502828+00:00",
+  "generatedAt": "2026-12-10T01:04:25.292512+00:00",
   "status": "PASS",
   "asOf": "2026-12-09",
-  "archiveStatus": "CREATED",
+  "archiveStatus": "REVISION_DETECTED_PRESERVED_FIRST_ARCHIVE",
   "universeRequested": 388,
   "currentResolvedSymbols": 386,
-  "currentAlignedSymbols": 344,
+  "currentAlignedSymbols": 377,
   "currentSourceCounts": {
-    "YAHOO_PRIMARY": 344
+    "YAHOO_PRIMARY": 377
   },
   "archivedSymbols": 344,
   "archivedSourceCounts": {
