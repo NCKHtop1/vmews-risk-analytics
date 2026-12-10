@@ -1,8 +1,21 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T11:41:10+00:00",
+  "updatedAt": "2026-12-10T14:35:22+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "MBS-VHM-2026-12-10-b98f4d88",
+      "symbol": "VHM",
+      "broker": "MBS",
+      "brokerName": "MB Securities",
+      "publishedAt": "2026-12-10",
+      "title": "VHM – BCPT – Triển vọng dài hạn tích cực nhờ mô hình TOD",
+      "currency": "VND",
+      "sourceUrl": "https://www.mbs.com.vn/vhm-bcpt-trien-vong-dai-han-tich-cuc-nho-mo-hinh-tod/",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 70000,
+      "summary": "MBS công bố báo cáo ngày 10/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 70.000 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
     {
       "id": "VNDIRECT-PVD-2026-12-09-1bc58f5d",
       "symbol": "PVD",
@@ -58,6 +71,20 @@
       "recommendation": "MUA",
       "targetPrice": 14300,
       "summary": "CTS có báo cáo TCH ngày 09/12/2026 với khuyến nghị MUA, giá mục tiêu 14.300 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "CTS-KBC-2026-12-09-57b2cfbb",
+      "symbol": "KBC",
+      "broker": "CTS",
+      "brokerName": "VietinbankSC",
+      "publishedAt": "2026-12-09",
+      "title": "KBC: Khuyến nghị MUA với giá mục tiêu 29,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/kbc-khuyen-nghi-mua-voi-gia-muc-tieu-29-000-dong-co-phieu-rpid6439.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 29000,
+      "summary": "CTS có báo cáo KBC ngày 09/12/2026 với khuyến nghị MUA, giá mục tiêu 29.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "DSC-VCG-2026-12-08-3ece70b0",
@@ -6627,9 +6654,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-kha-quan-voi-gia-muc-tieu-25-200-dong-co-phieu-rpid6030.html",
       "dataProvider": "24HMONEY",
-      "summary": "SSI có báo cáo MBB ngày 16/09/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 25.200 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "KHẢ QUAN",
-      "targetPrice": 25200
+      "targetPrice": 25200,
+      "summary": "SSI có báo cáo MBB ngày 16/09/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 25.200 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "SSI-MBB-2026-09-16-0e65c68f",
@@ -8487,9 +8514,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-26-900-dong-co-phieu-rpid5939.html",
       "dataProvider": "24HMONEY",
-      "summary": "DSC có báo cáo HPG ngày 27/08/2026 với khuyến nghị MUA, giá mục tiêu 26.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 26900
+      "targetPrice": 26900,
+      "summary": "DSC có báo cáo HPG ngày 27/08/2026 với khuyến nghị MUA, giá mục tiêu 26.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "DSC-HPG-2026-08-27-482aa102",
@@ -8650,9 +8677,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-kha-quan-voi-gia-muc-tieu-27-700-dong-co-phieu-rpid5925.html",
       "dataProvider": "24HMONEY",
-      "summary": "KAFI có báo cáo MBB ngày 26/08/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 27.700 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "KHẢ QUAN",
-      "targetPrice": 27700
+      "targetPrice": 27700,
+      "summary": "KAFI có báo cáo MBB ngày 26/08/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 27.700 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "KAFI-MBB-2026-08-26-eca7c79a",
@@ -8788,9 +8815,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-25-000-dong-co-phieu-rpid5930.html",
       "dataProvider": "24HMONEY",
-      "summary": "CTS có báo cáo HPG ngày 26/08/2026 với khuyến nghị MUA, giá mục tiêu 25.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 25000
+      "targetPrice": 25000,
+      "summary": "CTS có báo cáo HPG ngày 26/08/2026 với khuyến nghị MUA, giá mục tiêu 25.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "CTS-HPG-2026-08-26-06a69cb5",
@@ -8936,9 +8963,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-mua-voi-gia-muc-tieu-23-500-dong-co-phieu-rpid5916.html",
       "dataProvider": "24HMONEY",
-      "summary": "DSC có báo cáo MBB ngày 25/08/2026 với khuyến nghị MUA, giá mục tiêu 23.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 23500
+      "targetPrice": 23500,
+      "summary": "DSC có báo cáo MBB ngày 25/08/2026 với khuyến nghị MUA, giá mục tiêu 23.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "DSC-MBB-2026-08-25-0855f10a",
@@ -9254,9 +9281,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-35-900-dong-co-phieu-rpid5887.html",
       "dataProvider": "24HMONEY",
-      "summary": "SSV có báo cáo HPG ngày 21/08/2026 với khuyến nghị MUA, giá mục tiêu 35.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 35900
+      "targetPrice": 35900,
+      "summary": "SSV có báo cáo HPG ngày 21/08/2026 với khuyến nghị MUA, giá mục tiêu 35.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "SSV-HPG-2026-08-21-515b13c9",
@@ -9324,9 +9351,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-mua-voi-gia-muc-tieu-25-000-dong-co-phieu-rpid5891.html",
       "dataProvider": "24HMONEY",
-      "summary": "NHSV có báo cáo MBB ngày 21/08/2026 với khuyến nghị MUA, giá mục tiêu 25.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 25000
+      "targetPrice": 25000,
+      "summary": "NHSV có báo cáo MBB ngày 21/08/2026 với khuyến nghị MUA, giá mục tiêu 25.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "NHSV-MBB-2026-08-21-ae27256a",
@@ -9552,9 +9579,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-32-700-dong-co-phieu-rpid5875.html",
       "dataProvider": "24HMONEY",
-      "summary": "BSC có báo cáo HPG ngày 20/08/2026 với khuyến nghị MUA, giá mục tiêu 32.700 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 32700
+      "targetPrice": 32700,
+      "summary": "BSC có báo cáo HPG ngày 20/08/2026 với khuyến nghị MUA, giá mục tiêu 32.700 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "BSC-HPG-2026-08-20-3841a693",
@@ -11730,9 +11757,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-33-800-dong-co-phieu-rpid5752.html",
       "dataProvider": "24HMONEY",
-      "summary": "ACBS có báo cáo HPG ngày 06/08/2026 với khuyến nghị MUA, giá mục tiêu 33.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 33800
+      "targetPrice": 33800,
+      "summary": "ACBS có báo cáo HPG ngày 06/08/2026 với khuyến nghị MUA, giá mục tiêu 33.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "SSV-MWG-2026-08-05-595ba5c8",
@@ -13773,9 +13800,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mbb-khuyen-nghi-mua-voi-gia-muc-tieu-28-000-dong-co-phieu-rpid5611.html",
       "dataProvider": "24HMONEY",
-      "summary": "EVS có báo cáo MBB ngày 06/07/2026 với khuyến nghị MUA, giá mục tiêu 28.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 28000
+      "targetPrice": 28000,
+      "summary": "EVS có báo cáo MBB ngày 06/07/2026 với khuyến nghị MUA, giá mục tiêu 28.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "EVS-MBB-2026-07-06-6691759b",
@@ -14061,9 +14088,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-kha-quan-voi-gia-muc-tieu-30-782-dong-co-phieu-rpid5604.html",
       "dataProvider": "24HMONEY",
-      "summary": "KAFI có báo cáo HPG ngày 01/07/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 30.782 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "KHẢ QUAN",
-      "targetPrice": 30782
+      "targetPrice": 30782,
+      "summary": "KAFI có báo cáo HPG ngày 01/07/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 30.782 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VNDIRECT-POW-2026-06-30-37a69f6e",
