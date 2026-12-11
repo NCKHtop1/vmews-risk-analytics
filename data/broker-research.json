@@ -1,8 +1,44 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T14:35:22+00:00",
+  "updatedAt": "2026-12-11T15:22:35+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "VIX-VIX-2026-12-11-176cd35a",
+      "symbol": "VIX",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-12-11",
+      "title": "PVS – Cập nhật kết quả kinh doanh Q3/2026 Kính gửi quý khách hàng, Công ty Cổ phần Chứng khoán VIX xin gửi báo cáo “PVS – Cập nhật kết quả kinh doanh Q3/2026”. TÓM TẮT: Chúng tôi đánh... XEM CHI TIẾT",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo VIX ngày 11/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "VIX-VIX-2026-12-11-176cd35a",
+      "symbol": "VIX",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-12-11",
+      "title": "DRI – Triển vọng Tích cực khi giá cao su vẫn đang tăng cao Kính gửi quý khách hàng, Công ty Cổ phần Chứng khoán VIX xin gửi báo cáo triển vọng cổ phiếu “DRI – Triển vọng Tích cực khi giá cao... XEM CHI TIẾT",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo VIX ngày 11/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "MBS-VHM-2026-12-10-1d321763",
+      "symbol": "VHM",
+      "broker": "MBS",
+      "brokerName": "MBS",
+      "publishedAt": "2026-12-10",
+      "title": "VHM: Khuyến nghị KHẢ QUAN với giá mục tiêu 70,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vhm-khuyen-nghi-kha-quan-voi-gia-muc-tieu-70-000-dong-co-phieu-rpid6449.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 70000,
+      "summary": "MBS có báo cáo VHM ngày 10/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 70.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
     {
       "id": "MBS-VHM-2026-12-10-b98f4d88",
       "symbol": "VHM",
@@ -15,6 +51,20 @@
       "recommendation": "KHẢ QUAN",
       "targetPrice": 70000,
       "summary": "MBS công bố báo cáo ngày 10/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 70.000 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "KBSV-GMD-2026-12-10-9cf0e00c",
+      "symbol": "GMD",
+      "broker": "KBSV",
+      "brokerName": "KBSV",
+      "publishedAt": "2026-12-10",
+      "title": "GMD: Khuyến nghị MUA với giá mục tiêu 57,400 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/gmd-khuyen-nghi-mua-voi-gia-muc-tieu-57-400-dong-co-phieu-rpid6450.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 57400,
+      "summary": "KBSV có báo cáo GMD ngày 10/12/2026 với khuyến nghị MUA, giá mục tiêu 57.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VNDIRECT-PVD-2026-12-09-1bc58f5d",
@@ -2072,6 +2122,17 @@
       "recommendation": "MUA",
       "targetPrice": 30400,
       "summary": "ACBS có báo cáo HPG ngày 10/11/2026 với khuyến nghị MUA, giá mục tiêu 30.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VIX-VIX-2026-11-09-176cd35a",
+      "symbol": "VIX",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-11-09",
+      "title": "PHP – Cập nhật kết quả kinh doanh Q3/2026 Kính gửi quý khách hàng, Công ty Cổ phần Chứng khoán VIX xin gửi báo cáo cập nhật “PHP – Cập nhật kết quả kinh doanh Q3/2026”. TÓM TẮT:... XEM CHI TIẾT 1 / 6 1 2 3 ... » » jQuery",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo VIX ngày 09/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "VIX-VIX-2026-11-09-176cd35a",
