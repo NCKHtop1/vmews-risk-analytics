@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-08",
   "publishedAt": "2026-10-23T18:18:00+07:00",
-  "lastCheckedAt": "2026-12-11T03:39:33+00:00",
+  "lastCheckedAt": "2026-12-12T03:30:44+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -299,6 +299,7 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
+    "ON ValueError: Latest ON observation did not match independent source",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
@@ -369,7 +370,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -389,15 +390,15 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.969
+          "value": 3.968
         },
         {
           "tenor": "5Y",
-          "value": 4.221
+          "value": 4.219
         },
         {
           "tenor": "7Y",
-          "value": 4.295
+          "value": 4.289
         },
         {
           "tenor": "10Y",
