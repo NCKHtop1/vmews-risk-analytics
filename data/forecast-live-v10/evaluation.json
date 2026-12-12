@@ -1,13 +1,13 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-11T14:05:00.757291+00:00",
+  "generatedAt": "2026-12-12T03:34:47.802500+00:00",
   "method": "Immutable completed-EOD prequential test-then-score.",
   "summary": {
     "3": {
       "matureOrigins": 69,
-      "nPredictions": 21955,
-      "alphaIC": -0.037146073684934486,
-      "directionHitRate": 0.5109111608734628,
+      "nPredictions": 21964,
+      "alphaIC": -0.03715459526679301,
+      "directionHitRate": 0.5108148888053348,
       "evidenceState": "MATURE"
     },
     "5": {
@@ -1177,10 +1177,10 @@
       "asOf": "2026-12-08",
       "horizons": {
         "3": {
-          "n": 322,
-          "marketReturn": 0.002103947669687394,
-          "alphaIC": 0.08824345737377712,
-          "directionHitRate": 0.577639751552795
+          "n": 331,
+          "marketReturn": 0.0019782400121057205,
+          "alphaIC": 0.08765546822553855,
+          "directionHitRate": 0.5709969788519638
         },
         "5": {
           "n": 0,
