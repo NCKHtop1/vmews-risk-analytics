@@ -1,19 +1,19 @@
 {
-  "checkedAt": "2026-12-12T17:28:27.067697+00:00",
+  "checkedAt": "2026-12-15T11:51:05.739277+00:00",
   "status": "ok",
   "companies": 100,
   "banks": 18,
   "coreUniverse": 100,
   "companiesWithMetrics": 29,
-  "sourcesOk": 172,
-  "sourcesTotal": 193,
+  "sourcesOk": 170,
+  "sourcesTotal": 185,
   "documents": 355,
   "metrics": 418,
   "canonicalMetrics": 165,
   "externalAssessments": 17,
-  "mode": "history",
-  "documentsProcessedThisRun": 6,
-  "backlogRemaining": 0,
-  "recentBacklog": 8,
-  "historicalBacklog": 6
+  "mode": "recent",
+  "documentsProcessedThisRun": 4,
+  "backlogRemaining": 6,
+  "recentBacklog": 10,
+  "historicalBacklog": 2
 }
