@@ -1,8 +1,89 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T14:28:55+00:00",
+  "updatedAt": "2026-12-16T11:48:21+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "ACBS-PVT-2026-12-16-180b4b2f",
+      "symbol": "PVT",
+      "broker": "ACBS",
+      "brokerName": "ACB Securities",
+      "publishedAt": "2026-12-16",
+      "title": "Khuyến nghị gần nhất PVT",
+      "currency": "VND",
+      "sourceUrl": "https://acbs.com.vn/bao-cao",
+      "recommendation": "MUA",
+      "targetPrice": 28800,
+      "summary": "ACBS có báo cáo PVT ngày 16/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "VIETCAP-PVT-2026-12-15-dae990bb",
+      "symbol": "PVT",
+      "broker": "VIETCAP",
+      "brokerName": "Vietcap",
+      "publishedAt": "2026-12-15",
+      "title": "PVT: Khuyến nghị MUA với giá mục tiêu 29,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/pvt-khuyen-nghi-mua-voi-gia-muc-tieu-29-000-dong-co-phieu-rpid6452.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 29000,
+      "summary": "VIETCAP có báo cáo PVT ngày 15/12/2026 với khuyến nghị MUA, giá mục tiêu 29.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "MBS-PC1-2026-12-15-5548b664",
+      "symbol": "PC1",
+      "broker": "MBS",
+      "brokerName": "MBS",
+      "publishedAt": "2026-12-15",
+      "title": "PC1: Khuyến nghị KHẢ QUAN với giá mục tiêu 21,900 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/pc1-khuyen-nghi-kha-quan-voi-gia-muc-tieu-21-900-dong-co-phieu-rpid6454.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 21900,
+      "summary": "MBS có báo cáo PC1 ngày 15/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 21.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "MBS-PC1-2026-12-15-a82ca997",
+      "symbol": "PC1",
+      "broker": "MBS",
+      "brokerName": "MB Securities",
+      "publishedAt": "2026-12-15",
+      "title": "PC1 – BCPT – Vượt qua giai đoạn khó khăn",
+      "currency": "VND",
+      "sourceUrl": "https://www.mbs.com.vn/pc1-bcpt-vuot-qua-giai-doan-kho-khan/",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 21900,
+      "summary": "MBS công bố báo cáo ngày 15/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 21.900 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "KBSV-TCB-2026-12-15-9a599fcf",
+      "symbol": "TCB",
+      "broker": "KBSV",
+      "brokerName": "KBSV",
+      "publishedAt": "2026-12-15",
+      "title": "TCB: Khuyến nghị MUA với giá mục tiêu 26,650 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/tcb-khuyen-nghi-mua-voi-gia-muc-tieu-26-650-dong-co-phieu-rpid6456.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 26650,
+      "summary": "KBSV có báo cáo TCB ngày 15/12/2026 với khuyến nghị MUA, giá mục tiêu 26.650 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "DSC-BAF-2026-12-15-e13f2a65",
+      "symbol": "BAF",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-15",
+      "title": "BAF: Khuyến nghị THEO DÕI với giá mục tiêu 34,300 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/baf-khuyen-nghi-theo-doi-voi-gia-muc-tieu-34-300-dong-co-phieu-rpid6458.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 34300,
+      "summary": "DSC có báo cáo BAF ngày 15/12/2026 với giá mục tiêu 34.300 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
     {
       "id": "VIX-VIX-2026-12-11-176cd35a",
       "symbol": "VIX",
@@ -24,6 +105,28 @@
       "currency": "VND",
       "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
       "summary": "VIX có báo cáo VIX ngày 11/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VGC-2026-12-10-001b1c7b",
+      "symbol": "VGC",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-10",
+      "title": "Cập nhật sự kiện lớn Báo cáo sự kiện: FDI 11 tháng 2026 và cổ phiếu khu công nghiệp KBC VGC IDC BCM SZC #BĐS KCN #FDI tăng mạnh #Giá thuê tăng #Quỹ đất #Dòng tiền âm Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VGC ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-DXG-2026-12-10-001b1c7b",
+      "symbol": "DXG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-10",
+      "title": "Khác Vay nợ ngành Bất động sản Nhà ở – Q3/2026 VHM PDR TCH VPI NVL KSF HDC DIG KDH DXG NLG AGG TAL CEO #BĐS dân cư #Dư nợ tăng mạnh #Chi phí nợ tăng #Lãi vay vốn hoá #Tồn kho tăng mạnh Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo DXG ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "MBS-VHM-2026-12-10-1d321763",
@@ -81,6 +184,18 @@
       "summary": "VNDIRECT có báo cáo PVD ngày 09/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 22.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
+      "id": "TCBS-DXG-2026-12-09-001b1c7b",
+      "symbol": "DXG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-09",
+      "title": "Cập nhật sự kiện lớn Ba luật bất động sản 2026: Ít điểm mới, siết kỷ luật triển khai VHM KDH NLG DXG TCH HDC NVL PDR DIG VGC BCM DXS #BĐS dân cư #Luật BĐS sửa đổi #Kỷ luật triển khai #Nhà ở xã hội #Người mua nước ngoài X",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo DXG ngày 09/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "MIRAE-BID-2026-12-09-0b9c6db5",
       "symbol": "BID",
       "broker": "MIRAE",
@@ -135,6 +250,17 @@
       "recommendation": "MUA",
       "targetPrice": 29000,
       "summary": "CTS có báo cáo KBC ngày 09/12/2026 với khuyến nghị MUA, giá mục tiêu 29.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-PVT-2026-12-08-001b1c7b",
+      "symbol": "PVT",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-08",
+      "title": "Khác Hạn ngạch OPEC+ và cổ phiếu dầu khí: phản ứng ngắn, khác nhau giữa các mã PVD PVS BSR GAS OIL PVT PLX #Dầu khí #Hạn ngạch OPEC #Cắt giảm sản lượng #Phản ứng ngắn hạn #Cổ phiếu phân hoá Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo PVT ngày 08/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "DSC-VCG-2026-12-08-3ece70b0",
