@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-12-17T05:58:05.531008+00:00",
+  "generatedAt": "2026-12-17T13:12:39.562515+00:00",
   "market": {
-    "score": 13.952420945178694,
+    "score": 15.1629969270936,
     "available": true,
-    "technical": 21.465262992582606,
+    "technical": 23.327687580143998,
     "analog20": {
       "score": 0.0,
       "rate": 0.0,
-      "threshold": -0.13264842888440995,
+      "threshold": -0.13263721417372581,
       "matches": 40,
       "available": true,
       "examples": [
         {
           "date": "2023-03-21",
-          "similarity": 0.7701713982599888,
+          "similarity": 0.7513747697551716,
           "forwardDrawdown": 0.007855239512267298,
           "event": false
         },
         {
           "date": "2023-12-18",
-          "similarity": 0.759780181203267,
+          "similarity": 0.7339762102206793,
           "forwardDrawdown": 0.009662278621227482,
           "event": false
         },
         {
-          "date": "2023-03-20",
-          "similarity": 0.7438675828047487,
-          "forwardDrawdown": 0.009119419751385083,
-          "event": false
-        },
-        {
           "date": "2023-03-14",
-          "similarity": 0.7359385044399016,
+          "similarity": 0.7260668770691615,
           "forwardDrawdown": -0.016372981470516912,
           "event": false
         },
         {
+          "date": "2023-03-20",
+          "similarity": 0.7242364172187195,
+          "forwardDrawdown": 0.009119419751385083,
+          "event": false
+        },
+        {
           "date": "2023-03-22",
-          "similarity": 0.7348999836000049,
+          "similarity": 0.7125044810926198,
           "forwardDrawdown": 0.002277658742783961,
           "event": false
         }
       ]
     },
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "ticker": "0P0000HY8X.VN",
-    "rows": 1571,
+    "rows": 1572,
     "source": "Yahoo Finance",
     "provider": "query1.finance.yahoo.com",
     "audit": [
@@ -53,7 +53,7 @@
         "source": "Yahoo Finance",
         "provider": "query1.finance.yahoo.com",
         "symbol": "0P0000HY8X.VN",
-        "rows": 1571,
+        "rows": 1572,
         "ok": true
       }
     ]
