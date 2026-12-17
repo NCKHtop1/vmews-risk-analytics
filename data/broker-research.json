@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T11:48:21+00:00",
+  "updatedAt": "2026-12-17T06:06:05+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -118,6 +118,17 @@
       "summary": "TCBS có báo cáo VGC ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-PDR-2026-12-10-001b1c7b",
+      "symbol": "PDR",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-10",
+      "title": "Khác Vay nợ ngành Bất động sản Nhà ở – Q3/2026 VHM PDR TCH VPI NVL KSF HDC DIG KDH DXG NLG AGG TAL CEO #BĐS dân cư #Dư nợ tăng mạnh #Chi phí nợ tăng #Lãi vay vốn hoá #Tồn kho tăng mạnh Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo PDR ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "TCBS-DXG-2026-12-10-001b1c7b",
       "symbol": "DXG",
       "broker": "TCBS",
@@ -127,6 +138,17 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo DXG ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-BCM-2026-12-10-001b1c7b",
+      "symbol": "BCM",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-10",
+      "title": "Cập nhật sự kiện lớn Báo cáo sự kiện: FDI 11 tháng 2026 và cổ phiếu khu công nghiệp KBC VGC IDC BCM SZC #BĐS KCN #FDI tăng mạnh #Giá thuê tăng #Quỹ đất #Dòng tiền âm Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo BCM ngày 10/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "MBS-VHM-2026-12-10-1d321763",
@@ -196,6 +218,18 @@
       "summary": "TCBS có báo cáo DXG ngày 09/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-BCM-2026-12-09-001b1c7b",
+      "symbol": "BCM",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-09",
+      "title": "Cập nhật sự kiện lớn Ba luật bất động sản 2026: Ít điểm mới, siết kỷ luật triển khai VHM KDH NLG DXG TCH HDC NVL PDR DIG VGC BCM DXS #BĐS dân cư #Luật BĐS sửa đổi #Kỷ luật triển khai #Nhà ở xã hội #Người mua nước ngoài X",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo BCM ngày 09/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "MIRAE-BID-2026-12-09-0b9c6db5",
       "symbol": "BID",
       "broker": "MIRAE",
@@ -261,6 +295,17 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo PVT ngày 08/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-BSR-2026-12-08-001b1c7b",
+      "symbol": "BSR",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-08",
+      "title": "Khác Hạn ngạch OPEC+ và cổ phiếu dầu khí: phản ứng ngắn, khác nhau giữa các mã PVD PVS BSR GAS OIL PVT PLX #Dầu khí #Hạn ngạch OPEC #Cắt giảm sản lượng #Phản ứng ngắn hạn #Cổ phiếu phân hoá Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo BSR ngày 08/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "DSC-VCG-2026-12-08-3ece70b0",
