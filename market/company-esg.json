@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T22:28:07.039798+00:00",
+  "checkedAt": "2026-12-17T19:43:55.463868+00:00",
   "extractorVersion": 2,
   "sourceRegistryVersion": 15,
   "status": "ok",
@@ -14,7 +14,7 @@
     "ACB": {
       "symbol": "ACB",
       "name": "Asia Commercial Bank",
-      "checkedAt": "2026-12-16T22:27:40.021974+00:00",
+      "checkedAt": "2026-12-17T19:43:23.263653+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -494,7 +494,7 @@
     "ANV": {
       "symbol": "ANV",
       "name": "Công ty Cổ phần Nam Việt",
-      "checkedAt": "2026-12-16T22:27:40.022065+00:00",
+      "checkedAt": "2026-12-17T19:43:23.263785+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -525,7 +525,7 @@
     "BAF": {
       "symbol": "BAF",
       "name": "Công ty Cổ phần Nông nghiệp BAF Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.022071+00:00",
+      "checkedAt": "2026-12-17T19:43:23.263794+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -543,7 +543,7 @@
     "BCM": {
       "symbol": "BCM",
       "name": "Tập đoàn Đầu tư và Phát triển Công nghiệp Becamex - CTCP",
-      "checkedAt": "2026-12-16T22:27:40.022437+00:00",
+      "checkedAt": "2026-12-17T19:43:23.264416+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -745,7 +745,7 @@
     "BID": {
       "symbol": "BID",
       "name": "BIDV",
-      "checkedAt": "2026-12-16T22:27:40.022885+00:00",
+      "checkedAt": "2026-12-17T19:43:23.265179+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -937,7 +937,7 @@
     "BMP": {
       "symbol": "BMP",
       "name": "Công ty Cổ phần Nhựa Bình Minh",
-      "checkedAt": "2026-12-16T22:27:40.023182+00:00",
+      "checkedAt": "2026-12-17T19:43:23.265738+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -1091,7 +1091,7 @@
     "BSI": {
       "symbol": "BSI",
       "name": "Công ty Cổ phần Chứng khoán BIDV",
-      "checkedAt": "2026-12-16T22:27:40.023188+00:00",
+      "checkedAt": "2026-12-17T19:43:23.265748+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -1109,7 +1109,7 @@
     "BSR": {
       "symbol": "BSR",
       "name": "Công ty Cổ phần - Tổng Công ty Lọc Hoá dầu Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.023191+00:00",
+      "checkedAt": "2026-12-17T19:43:23.265754+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -1127,7 +1127,7 @@
     "BVH": {
       "symbol": "BVH",
       "name": "Tập đoàn Bảo Việt",
-      "checkedAt": "2026-12-16T22:27:40.023534+00:00",
+      "checkedAt": "2026-12-17T19:43:23.266286+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -1182,7 +1182,7 @@
     "BWE": {
       "symbol": "BWE",
       "name": "Công ty Cổ phần - Tổng công ty Nước - Môi trường Bình Dương",
-      "checkedAt": "2026-12-16T22:27:40.023539+00:00",
+      "checkedAt": "2026-12-17T19:43:23.266294+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -1200,7 +1200,7 @@
     "CII": {
       "symbol": "CII",
       "name": "Công ty Cổ phần Đầu tư Hạ tầng Kỹ thuật Thành phố Hồ Chí Minh",
-      "checkedAt": "2026-12-16T22:27:40.023542+00:00",
+      "checkedAt": "2026-12-17T19:43:23.266300+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -1218,7 +1218,7 @@
     "CMG": {
       "symbol": "CMG",
       "name": "Công ty Cổ phần Tập đoàn Công nghệ CMC",
-      "checkedAt": "2026-12-16T22:27:40.023914+00:00",
+      "checkedAt": "2026-12-17T19:43:23.266946+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -1287,7 +1287,7 @@
     "CTD": {
       "symbol": "CTD",
       "name": "Công ty Cổ phần Xây dựng Coteccons",
-      "checkedAt": "2026-12-16T22:27:40.028224+00:00",
+      "checkedAt": "2026-12-17T19:43:23.273978+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -2195,7 +2195,7 @@
     "CTG": {
       "symbol": "CTG",
       "name": "VietinBank",
-      "checkedAt": "2026-12-16T22:27:40.028784+00:00",
+      "checkedAt": "2026-12-17T19:43:23.274868+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -2238,7 +2238,7 @@
         {
           "id": "5d5bdad6bb1dc0347c18",
           "url": "https://investor.vietinbank.vn/vi/annualreports.aspx",
-          "title": "Báo cáo thường niên",
+          "title": "Báo cáo thường niên Báo cáo thường niên",
           "sourcePage": "https://investor.vietinbank.vn/vi/w/bao-cao-phat-trien-ben-vung-2024",
           "year": null,
           "type": "sustainability_report",
@@ -2646,7 +2646,7 @@
     "CTR": {
       "symbol": "CTR",
       "name": "Tổng Công ty Cổ phần Công trình Viettel",
-      "checkedAt": "2026-12-16T22:27:40.029182+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275556+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -2859,7 +2859,7 @@
     "CTS": {
       "symbol": "CTS",
       "name": "Công ty Cổ phần Chứng khoán Vietinbank",
-      "checkedAt": "2026-12-16T22:27:40.029187+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275565+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -2877,7 +2877,7 @@
     "DBC": {
       "symbol": "DBC",
       "name": "Công ty Cổ phần Tập đoàn Dabaco Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.029191+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275571+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -2895,7 +2895,7 @@
     "DCM": {
       "symbol": "DCM",
       "name": "Công ty Cổ phần - Tổng Công ty Phân bón Dầu Khí Cà Mau",
-      "checkedAt": "2026-12-16T22:27:40.029194+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275575+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -2913,7 +2913,7 @@
     "DGW": {
       "symbol": "DGW",
       "name": "Công ty Cổ phần Thế Giới Số",
-      "checkedAt": "2026-12-16T22:27:40.029197+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275580+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -2931,7 +2931,7 @@
     "DIG": {
       "symbol": "DIG",
       "name": "Tổng Công ty Cổ phần Đầu tư Phát triển Xây dựng",
-      "checkedAt": "2026-12-16T22:27:40.029200+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275584+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -2949,7 +2949,7 @@
     "DPM": {
       "symbol": "DPM",
       "name": "Tổng Công ty Phân bón và Hóa chất Dầu khí - Công ty Cổ phần",
-      "checkedAt": "2026-12-16T22:27:40.029412+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275909+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -2992,7 +2992,7 @@
     "DSE": {
       "symbol": "DSE",
       "name": "Công ty Cổ phần Chứng khoán DNSE",
-      "checkedAt": "2026-12-16T22:27:40.029416+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275916+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3010,7 +3010,7 @@
     "DXG": {
       "symbol": "DXG",
       "name": "Công ty Cổ phần Bluemarq Group",
-      "checkedAt": "2026-12-16T22:27:40.029420+00:00",
+      "checkedAt": "2026-12-17T19:43:23.275921+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3028,7 +3028,7 @@
     "EIB": {
       "symbol": "EIB",
       "name": "Eximbank",
-      "checkedAt": "2026-12-16T22:27:40.029922+00:00",
+      "checkedAt": "2026-12-17T19:43:23.276791+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -3211,7 +3211,7 @@
     "EVF": {
       "symbol": "EVF",
       "name": "Công ty Tài chính Tổng hợp Cổ phần Điện Lực",
-      "checkedAt": "2026-12-16T22:27:40.029927+00:00",
+      "checkedAt": "2026-12-17T19:43:23.276800+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3229,7 +3229,7 @@
     "FPT": {
       "symbol": "FPT",
       "name": "FPT Corporation",
-      "checkedAt": "2026-12-16T22:27:40.031138+00:00",
+      "checkedAt": "2026-12-17T19:43:23.278984+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -3244,6 +3244,18 @@
           "contentHash": "6565eaa6175a2520d2983480e6e7587ff1cb028bd2b6dc3ca57fb700455e852e",
           "processedAt": "2026-10-29T07:47:29.481641+00:00",
           "textLength": 218919
+        },
+        {
+          "id": "f2e9176fb69063fd96b9",
+          "url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/april/esg-report-2025.pdf",
+          "title": "esg-report-2025.pdf",
+          "sourcePage": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/april/esg-report-2025.pdf",
+          "year": 2025,
+          "type": "sustainability_report",
+          "failedAttempts": 1,
+          "lastError": "HTTP Error 404: Not Found",
+          "lastAttemptAt": "2026-12-17T19:43:28.562724+00:00",
+          "retryAfter": "2026-12-18T19:43:28.562744+00:00"
         },
         {
           "id": "70ec4c901e7771cc9e47",
@@ -3630,7 +3642,7 @@
         }
       ],
       "coverage": {
-        "documents": 12,
+        "documents": 13,
         "processedDocuments": 12,
         "metrics": 12,
         "canonicalMetrics": 4,
@@ -3640,7 +3652,7 @@
     "FRT": {
       "symbol": "FRT",
       "name": "Công ty Cổ phần Bán lẻ Kỹ thuật số FPT",
-      "checkedAt": "2026-12-16T22:27:40.031482+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279545+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -3732,7 +3744,7 @@
     "FTS": {
       "symbol": "FTS",
       "name": "Công ty Cổ phần Chứng khoán FPT",
-      "checkedAt": "2026-12-16T22:27:40.031488+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279553+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3750,7 +3762,7 @@
     "GAS": {
       "symbol": "GAS",
       "name": "PV GAS",
-      "checkedAt": "2026-12-16T22:27:40.031589+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279719+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -3781,7 +3793,7 @@
     "GEE": {
       "symbol": "GEE",
       "name": "Công ty Cổ phần Điện lực Gelex",
-      "checkedAt": "2026-12-16T22:27:40.031592+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279726+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3799,7 +3811,7 @@
     "GEX": {
       "symbol": "GEX",
       "name": "Công ty Cổ phần Tập đoàn Gelex",
-      "checkedAt": "2026-12-16T22:27:40.031596+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279731+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3817,7 +3829,7 @@
     "GMD": {
       "symbol": "GMD",
       "name": "Công ty Cổ phần Tập đoàn Gemadept",
-      "checkedAt": "2026-12-16T22:27:40.031599+00:00",
+      "checkedAt": "2026-12-17T19:43:23.279735+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3835,7 +3847,7 @@
     "GVR": {
       "symbol": "GVR",
       "name": "Tập đoàn Công nghiệp Cao su Việt Nam - Công ty Cổ phần",
-      "checkedAt": "2026-12-16T22:27:40.031772+00:00",
+      "checkedAt": "2026-12-17T19:43:23.280035+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -3894,7 +3906,7 @@
     "HAG": {
       "symbol": "HAG",
       "name": "Công ty Cổ phần Hoàng Anh Gia Lai",
-      "checkedAt": "2026-12-16T22:27:40.032471+00:00",
+      "checkedAt": "2026-12-17T19:43:23.281181+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -3961,7 +3973,7 @@
     "HCM": {
       "symbol": "HCM",
       "name": "Công ty Cổ phần Chứng khoán Thành phố Hồ Chí Minh",
-      "checkedAt": "2026-12-16T22:27:40.032476+00:00",
+      "checkedAt": "2026-12-17T19:43:23.281190+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -3979,7 +3991,7 @@
     "HDB": {
       "symbol": "HDB",
       "name": "HDBank",
-      "checkedAt": "2026-12-16T22:27:40.033429+00:00",
+      "checkedAt": "2026-12-17T19:43:23.282849+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -4134,7 +4146,7 @@
     "HDG": {
       "symbol": "HDG",
       "name": "Công ty Cổ phần Tập đoàn Hà Đô",
-      "checkedAt": "2026-12-16T22:27:40.033584+00:00",
+      "checkedAt": "2026-12-17T19:43:23.283123+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -4177,7 +4189,7 @@
     "HHV": {
       "symbol": "HHV",
       "name": "Công ty Cổ phần Đầu tư Hạ tầng Giao thông Đèo Cả",
-      "checkedAt": "2026-12-16T22:27:40.033588+00:00",
+      "checkedAt": "2026-12-17T19:43:23.283130+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -4195,7 +4207,7 @@
     "HPG": {
       "symbol": "HPG",
       "name": "Hoa Phat Group",
-      "checkedAt": "2026-12-16T22:27:40.035567+00:00",
+      "checkedAt": "2026-12-17T19:43:23.286621+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -4847,7 +4859,7 @@
     "HSG": {
       "symbol": "HSG",
       "name": "Công ty Cổ phần Tập đoàn Hoa Sen",
-      "checkedAt": "2026-12-16T22:27:40.035573+00:00",
+      "checkedAt": "2026-12-17T19:43:23.286631+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -4865,7 +4877,7 @@
     "HT1": {
       "symbol": "HT1",
       "name": "Công ty Cổ phần Xi măng VICEM Hà Tiên",
-      "checkedAt": "2026-12-16T22:27:40.035578+00:00",
+      "checkedAt": "2026-12-17T19:43:23.286636+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -4883,7 +4895,7 @@
     "KBC": {
       "symbol": "KBC",
       "name": "Tổng Công ty Phát triển Đô thị Kinh Bắc - CTCP",
-      "checkedAt": "2026-12-16T22:27:40.035775+00:00",
+      "checkedAt": "2026-12-17T19:43:23.286965+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -4926,7 +4938,7 @@
     "KDC": {
       "symbol": "KDC",
       "name": "Công ty Cổ phần Tập đoàn KIDO",
-      "checkedAt": "2026-12-16T22:27:40.035936+00:00",
+      "checkedAt": "2026-12-17T19:43:23.287239+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -4985,7 +4997,7 @@
     "KDH": {
       "symbol": "KDH",
       "name": "Công ty Cổ phần Đầu tư và Kinh doanh nhà Khang Điền",
-      "checkedAt": "2026-12-16T22:27:40.035941+00:00",
+      "checkedAt": "2026-12-17T19:43:23.287247+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -5003,7 +5015,7 @@
     "KOS": {
       "symbol": "KOS",
       "name": "Công ty Cổ phần KOSY",
-      "checkedAt": "2026-12-16T22:27:40.036109+00:00",
+      "checkedAt": "2026-12-17T19:43:23.287552+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -5046,7 +5058,7 @@
     "LPB": {
       "symbol": "LPB",
       "name": "LPBank",
-      "checkedAt": "2026-12-16T22:27:40.036668+00:00",
+      "checkedAt": "2026-12-17T19:43:23.288505+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -5182,7 +5194,7 @@
     "MBB": {
       "symbol": "MBB",
       "name": "MB Bank",
-      "checkedAt": "2026-12-16T22:27:40.037030+00:00",
+      "checkedAt": "2026-12-17T19:43:23.289146+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -5398,7 +5410,7 @@
     "MCH": {
       "symbol": "MCH",
       "name": "Công ty Cổ phần Hàng Tiêu Dùng MaSan",
-      "checkedAt": "2026-12-16T22:27:40.037421+00:00",
+      "checkedAt": "2026-12-17T19:43:23.289819+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -5455,7 +5467,7 @@
     "MSB": {
       "symbol": "MSB",
       "name": "MSB",
-      "checkedAt": "2026-12-16T22:27:40.039613+00:00",
+      "checkedAt": "2026-12-17T19:43:23.293524+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -5993,7 +6005,7 @@
     "MSN": {
       "symbol": "MSN",
       "name": "Công ty Cổ phần Tập đoàn Masan",
-      "checkedAt": "2026-12-16T22:27:40.039619+00:00",
+      "checkedAt": "2026-12-17T19:43:23.293535+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -6011,7 +6023,7 @@
     "MWG": {
       "symbol": "MWG",
       "name": "Mobile World Investment Corporation",
-      "checkedAt": "2026-12-16T22:27:40.039823+00:00",
+      "checkedAt": "2026-12-17T19:43:23.293879+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -6042,7 +6054,7 @@
     "NAB": {
       "symbol": "NAB",
       "name": "Nam A Bank",
-      "checkedAt": "2026-12-16T22:27:40.043130+00:00",
+      "checkedAt": "2026-12-17T19:43:23.299339+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -6095,16 +6107,16 @@
           "textLength": 10431
         },
         {
-          "id": "3513a04144dc75ee4ff0",
-          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260318---nab-2025-annual-report.pdf",
-          "title": "Báo cáo thường niên tiếng Anh năm 2025",
+          "id": "358356aafec4c64c0e15",
+          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260318---nab---bao-cao-thuong-nien-nam-2025.pdf",
+          "title": "Báo cáo thường niên năm 2025",
           "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
           "year": 2025,
           "type": "annual_report",
           "contentType": "pdf",
-          "contentHash": "46d86ec891f401807fa1802624a0bc89f053f6b9a25e4f6590f38022214c788e",
-          "processedAt": "2026-09-29T03:25:01.084606+00:00",
-          "textLength": 337
+          "contentHash": "7b0bf72658dd58d7207419079b321d302fef8e15480471410d4e14a41b67dab9",
+          "processedAt": "2026-09-29T03:25:01.578252+00:00",
+          "textLength": 336
         },
         {
           "id": "9905202effdd869504d3",
@@ -6143,16 +6155,16 @@
           "textLength": 245573
         },
         {
-          "id": "358356aafec4c64c0e15",
-          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260318---nab---bao-cao-thuong-nien-nam-2025.pdf",
-          "title": "20260318---nab---bao-cao-thuong-nien-nam-2025.pdf",
+          "id": "3513a04144dc75ee4ff0",
+          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260318---nab-2025-annual-report.pdf",
+          "title": "20260318---nab-2025-annual-report.pdf",
           "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
           "year": 2025,
           "type": "annual_report",
           "contentType": "pdf",
-          "contentHash": "7b0bf72658dd58d7207419079b321d302fef8e15480471410d4e14a41b67dab9",
-          "processedAt": "2026-09-29T03:25:01.578252+00:00",
-          "textLength": 336
+          "contentHash": "46d86ec891f401807fa1802624a0bc89f053f6b9a25e4f6590f38022214c788e",
+          "processedAt": "2026-09-29T03:25:01.084606+00:00",
+          "textLength": 337
         },
         {
           "id": "2290a0dd8e19254302c4",
@@ -6203,18 +6215,6 @@
           "textLength": 87023
         },
         {
-          "id": "9a75823f7a984b02ebf5",
-          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260119_esg-namabank-2024-en.pdf",
-          "title": "Báo cáo phát triển bền vững tiếng Anh năm 2024",
-          "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
-          "year": 2024,
-          "type": "sustainability_report",
-          "contentType": "pdf",
-          "contentHash": "da4b2b93920239f8a45454e5e39ed38367a881d63e434668b5bbce38ee713756",
-          "processedAt": "2026-09-29T03:24:53.506586+00:00",
-          "textLength": 190892
-        },
-        {
           "id": "fa5f1a67142c3668d602",
           "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/esg/20260127_esg-namabank-2024_vn_view.pdf",
           "title": "Báo cáo phát triển bền vững năm 2024",
@@ -6237,6 +6237,30 @@
           "contentHash": "878cc864d80b667fb012f0ba8f97aa719493ee1f3fb7848e199337bdc0a0d2ea",
           "processedAt": "2026-09-29T03:24:39.793958+00:00",
           "textLength": 213889
+        },
+        {
+          "id": "9a75823f7a984b02ebf5",
+          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao%20cao%20thuong%20nien/20260119_esg-namabank-2024-en.pdf",
+          "title": "20260119_esg-namabank-2024-en.pdf",
+          "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
+          "year": 2024,
+          "type": "annual_report",
+          "contentType": "pdf",
+          "contentHash": "da4b2b93920239f8a45454e5e39ed38367a881d63e434668b5bbce38ee713756",
+          "processedAt": "2026-09-29T03:24:53.506586+00:00",
+          "textLength": 190892
+        },
+        {
+          "id": "33e5a56cd74d6d5f8f61",
+          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao-cao-phat-trien-ben-vung-nam-2023.pdf",
+          "title": "bao-cao-phat-trien-ben-vung-nam-2023.pdf",
+          "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
+          "year": 2023,
+          "type": "sustainability_report",
+          "contentType": "pdf",
+          "contentHash": "b8d2e349ddccc88a6ab62a318e1cea8438a0689c6d1666d5c54a22052dae7efd",
+          "processedAt": "2026-09-29T03:25:05.799971+00:00",
+          "textLength": 262818
         },
         {
           "id": "672efd9d89b939b0cb7a",
@@ -6263,18 +6287,6 @@
           "textLength": 251546
         },
         {
-          "id": "33e5a56cd74d6d5f8f61",
-          "url": "https://www.namabank.com.vn/Data/Sites/1/media/nha-dau-tu/bao-cao-phat-trien-ben-vung-nam-2023.pdf",
-          "title": "Báo cáo phát triển bền vững năm 2023",
-          "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
-          "year": 2023,
-          "type": "sustainability_report",
-          "contentType": "pdf",
-          "contentHash": "b8d2e349ddccc88a6ab62a318e1cea8438a0689c6d1666d5c54a22052dae7efd",
-          "processedAt": "2026-09-29T03:25:05.799971+00:00",
-          "textLength": 262818
-        },
-        {
           "id": "656e569b13a9f118e6e9",
           "url": "https://www.namabank.com.vn/Data/Sites/1/userfiles/25/bctn_2022/b%C3%A1o-c%C3%A1o-th%C6%B0%E1%BB%9Dng-ni%C3%AAn-2022.pdf",
           "title": "Báo cáo thường niên năm 2022",
@@ -6289,7 +6301,7 @@
         {
           "id": "bf618c3dc088db37aaf4",
           "url": "https://www.namabank.com.vn/Data/Sites/1/userfiles/25/bctn-2021/bao-cao-thuong-nien-2021.pdf",
-          "title": "bao-cao-thuong-nien-2021.pdf",
+          "title": "Báo cáo thường niên năm 2021",
           "sourcePage": "https://www.namabank.com.vn/bao-cao-thuong-nien?pagenumber=1",
           "year": 2021,
           "type": "annual_report",
@@ -7082,7 +7094,7 @@
     "NKG": {
       "symbol": "NKG",
       "name": "Công ty Cổ phần Thép Nam Kim",
-      "checkedAt": "2026-12-16T22:27:40.043138+00:00",
+      "checkedAt": "2026-12-17T19:43:23.299354+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -7100,7 +7112,7 @@
     "NLG": {
       "symbol": "NLG",
       "name": "Công ty Cổ phần Đầu tư Nam Long",
-      "checkedAt": "2026-12-16T22:27:40.043142+00:00",
+      "checkedAt": "2026-12-17T19:43:23.299360+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -7118,7 +7130,7 @@
     "NT2": {
       "symbol": "NT2",
       "name": "Công ty Cổ phần Điện lực Dầu khí Nhơn Trạch 2",
-      "checkedAt": "2026-12-16T22:27:40.043454+00:00",
+      "checkedAt": "2026-12-17T19:43:23.299882+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -7161,7 +7173,7 @@
     "NVL": {
       "symbol": "NVL",
       "name": "Công ty Cổ phần Tập đoàn Đầu tư Địa ốc No Va",
-      "checkedAt": "2026-12-16T22:27:40.043459+00:00",
+      "checkedAt": "2026-12-17T19:43:23.299889+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -7179,7 +7191,7 @@
     "OCB": {
       "symbol": "OCB",
       "name": "OCB",
-      "checkedAt": "2026-12-16T22:27:40.046125+00:00",
+      "checkedAt": "2026-12-17T19:43:23.304614+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -8158,7 +8170,7 @@
     "PAN": {
       "symbol": "PAN",
       "name": "Công ty Cổ phần Tập đoàn PAN",
-      "checkedAt": "2026-12-16T22:27:40.046133+00:00",
+      "checkedAt": "2026-12-17T19:43:23.304626+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8176,7 +8188,7 @@
     "PC1": {
       "symbol": "PC1",
       "name": "Công ty Cổ phần Tập đoàn PC1",
-      "checkedAt": "2026-12-16T22:27:40.046463+00:00",
+      "checkedAt": "2026-12-17T19:43:23.305158+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -8219,7 +8231,7 @@
     "PDR": {
       "symbol": "PDR",
       "name": "Công ty Cổ phần Phát triển Bất động sản Phát Đạt",
-      "checkedAt": "2026-12-16T22:27:40.046469+00:00",
+      "checkedAt": "2026-12-17T19:43:23.305165+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8237,7 +8249,7 @@
     "PHR": {
       "symbol": "PHR",
       "name": "Công ty Cổ phần Cao su Phước Hòa",
-      "checkedAt": "2026-12-16T22:27:40.046473+00:00",
+      "checkedAt": "2026-12-17T19:43:23.305171+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8255,7 +8267,7 @@
     "PLX": {
       "symbol": "PLX",
       "name": "Tập đoàn Xăng dầu Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.047151+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306375+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -8428,7 +8440,7 @@
     "PNJ": {
       "symbol": "PNJ",
       "name": "Công ty Cổ phần Vàng bạc Đá quý Phú Nhuận",
-      "checkedAt": "2026-12-16T22:27:40.047156+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306388+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8446,7 +8458,7 @@
     "POW": {
       "symbol": "POW",
       "name": "Tổng Công ty Điện lực Dầu khí Việt Nam - CTCP",
-      "checkedAt": "2026-12-16T22:27:40.047317+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306652+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -8489,7 +8501,7 @@
     "PVD": {
       "symbol": "PVD",
       "name": "Tổng Công ty Cổ phần Khoan và Dịch vụ khoan Dầu khí",
-      "checkedAt": "2026-12-16T22:27:40.047322+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306659+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8507,7 +8519,7 @@
     "PVT": {
       "symbol": "PVT",
       "name": "Tổng Công ty Cổ phần Vận tải Dầu khí",
-      "checkedAt": "2026-12-16T22:27:40.047325+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306664+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8525,7 +8537,7 @@
     "REE": {
       "symbol": "REE",
       "name": "Công ty Cổ phần Cơ điện Lạnh",
-      "checkedAt": "2026-12-16T22:27:40.047327+00:00",
+      "checkedAt": "2026-12-17T19:43:23.306668+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8543,7 +8555,7 @@
     "SAB": {
       "symbol": "SAB",
       "name": "Tổng Công ty Cổ phần Bia - Rượu - Nước Giải khát Sài Gòn",
-      "checkedAt": "2026-12-16T22:27:40.047666+00:00",
+      "checkedAt": "2026-12-17T19:43:23.307223+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -8610,7 +8622,7 @@
     "SBT": {
       "symbol": "SBT",
       "name": "Công ty Cổ phần Thành Thành Công - Biên Hòa",
-      "checkedAt": "2026-12-16T22:27:40.047670+00:00",
+      "checkedAt": "2026-12-17T19:43:23.307230+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -8628,7 +8640,7 @@
     "SHB": {
       "symbol": "SHB",
       "name": "SHB",
-      "checkedAt": "2026-12-16T22:27:40.049555+00:00",
+      "checkedAt": "2026-12-17T19:43:23.310382+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -9717,7 +9729,7 @@
     "SIP": {
       "symbol": "SIP",
       "name": "Công ty Cổ phần Đầu tư Sài Gòn VRG",
-      "checkedAt": "2026-12-16T22:27:40.049849+00:00",
+      "checkedAt": "2026-12-17T19:43:23.310877+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -9760,7 +9772,7 @@
     "SJS": {
       "symbol": "SJS",
       "name": "Công ty Cổ phần SJ Group",
-      "checkedAt": "2026-12-16T22:27:40.050125+00:00",
+      "checkedAt": "2026-12-17T19:43:23.311355+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -9815,7 +9827,7 @@
     "SSB": {
       "symbol": "SSB",
       "name": "SeABank",
-      "checkedAt": "2026-12-16T22:27:40.051568+00:00",
+      "checkedAt": "2026-12-17T19:43:23.313785+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -9858,7 +9870,7 @@
         {
           "id": "26377bb1b058fa962fc1",
           "url": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-phat-trien-ben-vung-2025",
-          "title": "Sustainability Report 2025 23/07/2026",
+          "title": "Sustainability Report 2025 23/07/2026 Read more",
           "sourcePage": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-thuong-",
           "year": 2025,
           "type": "sustainability_report",
@@ -9870,7 +9882,7 @@
         {
           "id": "587f7420903b8f468d01",
           "url": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-thuong-nien-seabank-2025",
-          "title": "SeABank's Annual Report 2025 01/04/2026 Read more",
+          "title": "SeABank's Annual Report 2025 01/04/2026",
           "sourcePage": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-thuong-",
           "year": 2025,
           "type": "sustainability_report",
@@ -9918,7 +9930,7 @@
         {
           "id": "63a3abaf8b52f1a85e00",
           "url": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-phat-trien-ben-vung-2024",
-          "title": "Sustainability Report 2024 05/09/2025 Read more",
+          "title": "Sustainability Report 2024 05/09/2025",
           "sourcePage": "https://www.seabank.com.vn/en/nha-dau-tu/bao-cao-thuong-nien/bao-cao-thuong-nien-seabank-2025",
           "year": 2024,
           "type": "sustainability_report",
@@ -10612,7 +10624,7 @@
     "SSI": {
       "symbol": "SSI",
       "name": "Công ty Cổ phần Chứng khoán SSI",
-      "checkedAt": "2026-12-16T22:27:40.051574+00:00",
+      "checkedAt": "2026-12-17T19:43:23.313795+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -10630,7 +10642,7 @@
     "STB": {
       "symbol": "STB",
       "name": "Sacombank",
-      "checkedAt": "2026-12-16T22:27:40.052520+00:00",
+      "checkedAt": "2026-12-17T19:43:23.315521+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -10801,7 +10813,7 @@
     "TAL": {
       "symbol": "TAL",
       "name": "Công Ty Cổ Phần Đầu Tư Bất Động Sản Taseco",
-      "checkedAt": "2026-12-16T22:27:40.052525+00:00",
+      "checkedAt": "2026-12-17T19:43:23.315531+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -10819,7 +10831,7 @@
     "TCB": {
       "symbol": "TCB",
       "name": "Techcombank",
-      "checkedAt": "2026-12-16T22:27:40.053801+00:00",
+      "checkedAt": "2026-12-17T19:43:23.318240+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -10917,18 +10929,6 @@
           "textLength": 375765
         },
         {
-          "id": "b29212c4fc9f6ede5273",
-          "url": "https://techcombank.com/en/about-us/sustainability/solutions/sustainable-banking",
-          "title": "See all ESG solutions",
-          "sourcePage": "https://techcombank.com/en/about-us/sustainability",
-          "year": null,
-          "type": "esg_web_content",
-          "contentType": "html",
-          "contentHash": "06dee33a36240e3e942f88ec50450ece996c3fcb608e8cb5e49bceed598a0db2",
-          "processedAt": "2026-09-29T01:34:42.419679+00:00",
-          "textLength": 3469
-        },
-        {
           "id": "92a4cc6c630bcb4bdbd4",
           "url": "https://techcombank.com/en/about-us/sustainability/strategy",
           "title": "Our Strategy",
@@ -10939,6 +10939,18 @@
           "contentHash": "f0468fee44062f55383674dc3119b7f88f24b09e4481d984084ff8c5895441d4",
           "processedAt": "2026-09-29T01:34:42.044934+00:00",
           "textLength": 8288
+        },
+        {
+          "id": "b29212c4fc9f6ede5273",
+          "url": "https://techcombank.com/en/about-us/sustainability/solutions/sustainable-banking",
+          "title": "Our Solutions",
+          "sourcePage": "https://techcombank.com/en/about-us/sustainability",
+          "year": null,
+          "type": "esg_web_content",
+          "contentType": "html",
+          "contentHash": "06dee33a36240e3e942f88ec50450ece996c3fcb608e8cb5e49bceed598a0db2",
+          "processedAt": "2026-09-29T01:34:42.419679+00:00",
+          "textLength": 3469
         },
         {
           "id": "97d2416e207bace17546",
@@ -11349,7 +11361,7 @@
     "TCH": {
       "symbol": "TCH",
       "name": "Công ty Cổ phần Đầu tư Dịch vụ Tài chính Hoàng Huy",
-      "checkedAt": "2026-12-16T22:27:40.053808+00:00",
+      "checkedAt": "2026-12-17T19:43:23.318250+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -11367,7 +11379,7 @@
     "TCX": {
       "symbol": "TCX",
       "name": "Công ty Cổ phần Chứng khoán Kỹ Thương",
-      "checkedAt": "2026-12-16T22:27:40.053812+00:00",
+      "checkedAt": "2026-12-17T19:43:23.318256+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -11385,7 +11397,7 @@
     "TPB": {
       "symbol": "TPB",
       "name": "TPBank",
-      "checkedAt": "2026-12-16T22:27:40.054911+00:00",
+      "checkedAt": "2026-12-17T19:43:23.320170+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -11638,7 +11650,7 @@
     "VCB": {
       "symbol": "VCB",
       "name": "Vietcombank",
-      "checkedAt": "2026-12-16T22:27:40.055654+00:00",
+      "checkedAt": "2026-12-17T19:43:23.321477+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -12186,7 +12198,7 @@
     "VCG": {
       "symbol": "VCG",
       "name": "Tổng Công ty Cổ phần Xuất nhập khẩu và Xây dựng Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.055659+00:00",
+      "checkedAt": "2026-12-17T19:43:23.321490+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -12204,7 +12216,7 @@
     "VCI": {
       "symbol": "VCI",
       "name": "Công ty Cổ phần Chứng khoán Vietcap",
-      "checkedAt": "2026-12-16T22:27:40.055663+00:00",
+      "checkedAt": "2026-12-17T19:43:23.321496+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -12222,7 +12234,7 @@
     "VCK": {
       "symbol": "VCK",
       "name": "Công ty Cổ phần Chứng Khoán VPS",
-      "checkedAt": "2026-12-16T22:27:40.055667+00:00",
+      "checkedAt": "2026-12-17T19:43:23.321501+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -12240,7 +12252,7 @@
     "VGC": {
       "symbol": "VGC",
       "name": "Tổng Công ty Viglacera - Công ty Cổ phần",
-      "checkedAt": "2026-12-16T22:27:40.055861+00:00",
+      "checkedAt": "2026-12-17T19:43:23.321830+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -12283,7 +12295,7 @@
     "VHC": {
       "symbol": "VHC",
       "name": "Công ty Cổ phần Vĩnh Hoàn",
-      "checkedAt": "2026-12-16T22:27:40.056014+00:00",
+      "checkedAt": "2026-12-17T19:43:23.322103+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -12326,7 +12338,7 @@
     "VHM": {
       "symbol": "VHM",
       "name": "Công ty Cổ phần Vinhomes",
-      "checkedAt": "2026-12-16T22:27:40.056019+00:00",
+      "checkedAt": "2026-12-17T19:43:23.322111+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -12344,7 +12356,7 @@
     "VIB": {
       "symbol": "VIB",
       "name": "VIB",
-      "checkedAt": "2026-12-16T22:27:40.057022+00:00",
+      "checkedAt": "2026-12-17T19:43:23.323887+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -12458,7 +12470,7 @@
     "VIC": {
       "symbol": "VIC",
       "name": "Vingroup",
-      "checkedAt": "2026-12-16T22:27:40.058752+00:00",
+      "checkedAt": "2026-12-17T19:43:23.326878+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -13927,7 +13939,7 @@
     "VIX": {
       "symbol": "VIX",
       "name": "Công ty Cổ phần Chứng khoán VIX",
-      "checkedAt": "2026-12-16T22:27:40.058758+00:00",
+      "checkedAt": "2026-12-17T19:43:23.326889+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -13945,7 +13957,7 @@
     "VJC": {
       "symbol": "VJC",
       "name": "Công ty Cổ phần Hàng không Vietjet",
-      "checkedAt": "2026-12-16T22:27:40.059037+00:00",
+      "checkedAt": "2026-12-17T19:43:23.327384+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -13988,7 +14000,7 @@
     "VND": {
       "symbol": "VND",
       "name": "Công ty Cổ phần Chứng khoán VNDIRECT",
-      "checkedAt": "2026-12-16T22:27:40.059334+00:00",
+      "checkedAt": "2026-12-17T19:43:23.327887+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -14031,7 +14043,7 @@
     "VNM": {
       "symbol": "VNM",
       "name": "Vinamilk",
-      "checkedAt": "2026-12-16T22:27:40.061681+00:00",
+      "checkedAt": "2026-12-17T19:43:23.331063+00:00",
       "entityType": "company",
       "sourcePolicy": "curated-issuer+disclosure-index",
       "documents": [
@@ -14759,7 +14771,7 @@
     "VPB": {
       "symbol": "VPB",
       "name": "VPBank",
-      "checkedAt": "2026-12-16T22:27:40.061987+00:00",
+      "checkedAt": "2026-12-17T19:43:23.331612+00:00",
       "entityType": "bank",
       "sourcePolicy": "curated-bank+disclosure-index",
       "documents": [
@@ -15042,7 +15054,7 @@
     "VPI": {
       "symbol": "VPI",
       "name": "Công ty Cổ phần Phát triển Bất động sản Văn Phú",
-      "checkedAt": "2026-12-16T22:27:40.061994+00:00",
+      "checkedAt": "2026-12-17T19:43:23.331622+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -15060,7 +15072,7 @@
     "VPL": {
       "symbol": "VPL",
       "name": "Công ty Cổ phần Vinpearl",
-      "checkedAt": "2026-12-16T22:27:40.062320+00:00",
+      "checkedAt": "2026-12-17T19:43:23.332152+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -15257,7 +15269,7 @@
     "VPX": {
       "symbol": "VPX",
       "name": "Công ty Cổ phần Chứng khoán VPBank",
-      "checkedAt": "2026-12-16T22:27:40.062326+00:00",
+      "checkedAt": "2026-12-17T19:43:23.332160+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -15275,7 +15287,7 @@
     "VRE": {
       "symbol": "VRE",
       "name": "Công ty Cổ phần Vincom Retail",
-      "checkedAt": "2026-12-16T22:27:40.062624+00:00",
+      "checkedAt": "2026-12-17T19:43:23.332677+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [
@@ -15379,7 +15391,7 @@
     "VSC": {
       "symbol": "VSC",
       "name": "Công ty Cổ phần Container Việt Nam",
-      "checkedAt": "2026-12-16T22:27:40.062628+00:00",
+      "checkedAt": "2026-12-17T19:43:23.332685+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -15397,7 +15409,7 @@
     "VTP": {
       "symbol": "VTP",
       "name": "Tổng Công ty Cổ phần Bưu chính Viettel",
-      "checkedAt": "2026-12-16T22:27:40.062632+00:00",
+      "checkedAt": "2026-12-17T19:43:23.332690+00:00",
       "entityType": "company",
       "sourcePolicy": "disclosure-index",
       "documents": [],
@@ -15459,7 +15471,7 @@
     {
       "id": "c3ae1e1e5c89eec1b45b",
       "url": "https://www.wwf.sg/susba/wp-content/uploads/sites/5/2024/03/SUSBA-2023-Report-Final.pdf",
-      "title": "2023 Summary Report",
+      "title": "SUSBA-2023-Report-Final.pdf",
       "sourcePage": "https://www.wwf.sg/susba/reports/",
       "year": 2023,
       "type": "climate_disclosure",
@@ -15467,7 +15479,7 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "d2db7c424a6ef3338a26cb72086b66a6ad04cbe26630ca2a1a52952bcc263368",
-      "processedAt": "2026-12-16T07:16:41.321257+00:00",
+      "processedAt": "2026-12-17T19:43:41.835452+00:00",
       "textLength": 98218
     },
     {
@@ -15495,7 +15507,7 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "1087ec6f3ff900ba09ab25b687f5c8b5643c8a4784cb88a86e0290fc0ff80917",
-      "processedAt": "2026-12-16T07:16:36.893393+00:00",
+      "processedAt": "2026-12-16T22:27:53.291833+00:00",
       "textLength": 61879
     },
     {
@@ -15509,7 +15521,7 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "1087ec6f3ff900ba09ab25b687f5c8b5643c8a4784cb88a86e0290fc0ff80917",
-      "processedAt": "2026-12-16T22:27:53.291833+00:00",
+      "processedAt": "2026-12-17T19:43:33.593706+00:00",
       "textLength": 61879
     },
     {
@@ -15539,6 +15551,20 @@
       "contentHash": "26266fb705f0fe142702d4f5fb1d89284bb5be6a3648119074e673cc949bcd04",
       "processedAt": "2026-09-28T23:58:58.570532+00:00",
       "textLength": 34895
+    },
+    {
+      "id": "6a7e0d05d95a47e318e1",
+      "url": "https://www.wwf.sg/susba/wp-content/uploads/sites/5/2023/01/SUSBA-2021-FINAL.pdf",
+      "title": "SUSBA-2021-FINAL.pdf",
+      "sourcePage": "https://www.wwf.sg/susba/reports/",
+      "year": 2021,
+      "type": "susba",
+      "provider": "WWF SUSBA",
+      "externalKind": "bank_assessment",
+      "contentType": "pdf",
+      "contentHash": "d13a158220109f8ae074db8921c911842dd5c386b8bccba007d5c8483766c238",
+      "processedAt": "2026-12-17T19:43:35.532214+00:00",
+      "textLength": 69470
     },
     {
       "id": "75115a3050a133626083",
@@ -15579,20 +15605,6 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "d13a158220109f8ae074db8921c911842dd5c386b8bccba007d5c8483766c238",
-      "processedAt": "2026-12-16T07:16:38.562447+00:00",
-      "textLength": 69470
-    },
-    {
-      "id": "6a7e0d05d95a47e318e1",
-      "url": "https://www.wwf.sg/susba/wp-content/uploads/sites/5/2023/01/SUSBA-2021-FINAL.pdf",
-      "title": "2021 Summary Report",
-      "sourcePage": "https://www.wwf.sg/susba/reports/",
-      "year": 2021,
-      "type": "susba",
-      "provider": "WWF SUSBA",
-      "externalKind": "bank_assessment",
-      "contentType": "pdf",
-      "contentHash": "d13a158220109f8ae074db8921c911842dd5c386b8bccba007d5c8483766c238",
       "processedAt": "2026-12-16T22:28:00.266126+00:00",
       "textLength": 69470
     },
@@ -15609,20 +15621,6 @@
       "contentHash": "0c585eb7beb104bffac9414be6ee273ab3b757b0693cb5d55292ed0a4890e08f",
       "processedAt": "2026-12-16T07:17:10.132681+00:00",
       "textLength": 82015
-    },
-    {
-      "id": "1ba16d784121888b47f1",
-      "url": "https://www.wwf.sg/wp-content/uploads/2022/12/report-2019-compressed.pdf",
-      "title": "report-2019-compressed.pdf",
-      "sourcePage": "https://www.wwf.sg/susba/reports/",
-      "year": 2018,
-      "type": "esg_web_content",
-      "provider": "WWF SUSBA",
-      "externalKind": "bank_assessment",
-      "contentType": "pdf",
-      "contentHash": "1a9bc6752be7be9a2cf60d2053b68d956c2cd41c48a1ae981da2265732333305",
-      "processedAt": "2026-12-16T22:27:59.345632+00:00",
-      "textLength": 59978
     },
     {
       "id": "1ba16d784121888b47f1",
@@ -15649,7 +15647,7 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "70eb5195f4e8faeea609ac94531b2547740cfee1be547c7280d046ba35706e11",
-      "processedAt": "2026-12-16T07:17:13.197855+00:00",
+      "processedAt": "2026-12-16T22:28:06.071707+00:00",
       "textLength": 167687
     },
     {
@@ -15663,7 +15661,7 @@
       "externalKind": "bank_assessment",
       "contentType": "pdf",
       "contentHash": "70eb5195f4e8faeea609ac94531b2547740cfee1be547c7280d046ba35706e11",
-      "processedAt": "2026-12-16T22:28:06.071707+00:00",
+      "processedAt": "2026-12-17T19:43:53.955402+00:00",
       "textLength": 167687
     },
     {
@@ -15678,6 +15676,20 @@
       "contentType": "pdf",
       "contentHash": "950ff0da90cee4ccece587f82b729d943e04db3b43756ad9576d1a1abf09eb1a",
       "processedAt": "2026-12-16T07:17:06.654348+00:00",
+      "textLength": 239941
+    },
+    {
+      "id": "c6d164862c0327932c55",
+      "url": "https://www.wwf.sg/wp-content/uploads/2022/12/report-2017-compressed.pdf",
+      "title": "2017 Full Report",
+      "sourcePage": "https://www.wwf.sg/susba/reports/",
+      "year": 2017,
+      "type": "climate_disclosure",
+      "provider": "WWF SUSBA",
+      "externalKind": "bank_assessment",
+      "contentType": "pdf",
+      "contentHash": "950ff0da90cee4ccece587f82b729d943e04db3b43756ad9576d1a1abf09eb1a",
+      "processedAt": "2026-12-17T19:43:49.299985+00:00",
       "textLength": 239941
     },
     {
@@ -15840,7 +15852,7 @@
       "title": "Read Article: ESG Sector Spotlight: Energy Supply Disruptions Put Operational Risks in Focus",
       "sourcePage": "https://www.sustainalytics.com/corporate-solutions/sustainable-finance-and-lending/published-projects",
       "year": null,
-      "type": "climate_disclosure",
+      "type": "esg_web_content",
       "contentType": "html",
       "provider": "Morningstar Sustainalytics",
       "externalKind": "second_party_opinion",
@@ -16283,20 +16295,6 @@
       "textLength": 18137
     },
     {
-      "id": "effd09270109db0f70a4",
-      "url": "https://www.sustainalytics.com/solutions/climate",
-      "title": "Climate Overview",
-      "sourcePage": "https://www.sustainalytics.com/corporate-solutions/sustainable-finance-and-lending/published-projects",
-      "year": null,
-      "type": "climate_disclosure",
-      "contentType": "html",
-      "provider": "Morningstar Sustainalytics",
-      "externalKind": "second_party_opinion",
-      "contentHash": "dfacc2a312f2ff6fc29b777e3af77bd9579a81ee990e1b73a086237c8333c65b",
-      "processedAt": "2026-12-16T22:27:50.525085+00:00",
-      "textLength": 15475
-    },
-    {
       "id": "b9524879a618512c8388",
       "url": "https://www.spglobal.com/ratings/en/research/climate-finance",
       "title": "Climate Finance in Lower-Income Countries",
@@ -16309,6 +16307,20 @@
       "contentHash": "1f3b47529477703397c4fcb875911523bb891b7aac57d288513d7185c728a4e9",
       "processedAt": "2026-09-29T02:31:40.347756+00:00",
       "textLength": 19411
+    },
+    {
+      "id": "effd09270109db0f70a4",
+      "url": "https://www.sustainalytics.com/solutions/climate",
+      "title": "Climate",
+      "sourcePage": "https://www.sustainalytics.com/corporate-solutions/sustainable-finance-and-lending/published-projects",
+      "year": null,
+      "type": "esg_web_content",
+      "contentType": "html",
+      "provider": "Morningstar Sustainalytics",
+      "externalKind": "second_party_opinion",
+      "contentHash": "dfacc2a312f2ff6fc29b777e3af77bd9579a81ee990e1b73a086237c8333c65b",
+      "processedAt": "2026-12-16T22:27:50.525085+00:00",
+      "textLength": 15475
     },
     {
       "id": "df200cc89058aa8a2d0b",
@@ -16706,8 +16718,8 @@
     },
     {
       "url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/april/esg-report-2025.pdf",
-      "status": "error",
-      "error": "HTTP Error 404: Not Found",
+      "status": "ok",
+      "documents": 1,
       "symbol": "FPT"
     },
     {
@@ -16988,8 +17000,8 @@
     },
     {
       "url": "https://web.stockbiz.vn/News/2026/3/19/1865683/nab-bao-cao-thuong-nien-nam-2025.aspx",
-      "status": "ok",
-      "documents": 1,
+      "status": "error",
+      "error": "The read operation timed out",
       "symbol": "NAB"
     },
     {
@@ -17235,7 +17247,7 @@
     {
       "url": "https://techcombank.com/en/about-us/sustainability",
       "status": "ok",
-      "documents": 5,
+      "documents": 9,
       "symbol": "TCB"
     },
     {
@@ -17438,14 +17450,14 @@
     },
     {
       "url": "https://i04-eshop-vn.apps.vinamilk.tech/en/investor/reports/sustainability",
-      "status": "ok",
-      "documents": 14,
+      "status": "error",
+      "error": "The read operation timed out",
       "symbol": "VNM"
     },
     {
       "url": "https://i04-eshop-vn.apps.vinamilk.tech/en/sustainability/reports",
-      "status": "ok",
-      "documents": 12,
+      "status": "error",
+      "error": "The read operation timed out",
       "symbol": "VNM"
     },
     {
@@ -17571,13 +17583,13 @@
   ],
   "run": {
     "mode": "recent",
-    "documentsProcessed": 7,
-    "backlogBeforeRun": 39,
-    "activeBacklogBeforeRun": 10,
-    "backlogRemaining": 3,
-    "eligibleBacklog": 19,
-    "recentBacklog": 10,
-    "historicalBacklog": 3,
+    "documentsProcessed": 5,
+    "backlogBeforeRun": 38,
+    "activeBacklogBeforeRun": 4,
+    "backlogRemaining": 0,
+    "eligibleBacklog": 12,
+    "recentBacklog": 4,
+    "historicalBacklog": 2,
     "skippedBacklog": 6,
     "maxDocumentsPerRun": 24,
     "documentWorkers": 4
