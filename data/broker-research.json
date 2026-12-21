@@ -1,8 +1,20 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T12:59:55+00:00",
+  "updatedAt": "2026-12-21T05:53:38+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "MBS-ACB-2026-12-18-8fcdbd32",
+      "symbol": "ACB",
+      "broker": "MBS",
+      "brokerName": "MB Securities",
+      "publishedAt": "2026-12-18",
+      "title": "ACB – BCPT – Tăng trưởng thận trọng",
+      "currency": "VND",
+      "sourceUrl": "https://www.mbs.com.vn/acb-bcpt-than-trong/",
+      "recommendation": "KHẢ QUAN",
+      "summary": "MBS công bố báo cáo ngày 18/12/2026 với khuyến nghị KHẢ QUAN. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
     {
       "id": "KBSV-POW-2026-12-18-22927631",
       "symbol": "POW",
