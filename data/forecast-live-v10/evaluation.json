@@ -1,20 +1,20 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-18T16:26:37.572871+00:00",
+  "generatedAt": "2026-12-21T04:35:38.302080+00:00",
   "method": "Immutable completed-EOD prequential test-then-score.",
   "summary": {
     "3": {
-      "matureOrigins": 74,
-      "nPredictions": 23608,
-      "alphaIC": -0.02588296648096966,
-      "directionHitRate": 0.5147903498983497,
+      "matureOrigins": 75,
+      "nPredictions": 23909,
+      "alphaIC": -0.02468384532693096,
+      "directionHitRate": 0.5163046283416582,
       "evidenceState": "MATURE"
     },
     "5": {
-      "matureOrigins": 72,
-      "nPredictions": 22918,
-      "alphaIC": 0.028050528660346623,
-      "directionHitRate": 0.5242897373312226,
+      "matureOrigins": 73,
+      "nPredictions": 23226,
+      "alphaIC": 0.02910941414521625,
+      "directionHitRate": 0.5244826532590038,
       "evidenceState": "MATURE"
     }
   },
@@ -1236,10 +1236,10 @@
           "directionHitRate": 0.5340136054421769
         },
         "5": {
-          "n": 289,
-          "marketReturn": 0.0010015023370896004,
-          "alphaIC": 0.124831810686363,
-          "directionHitRate": 0.5813148788927336
+          "n": 294,
+          "marketReturn": 0.0,
+          "alphaIC": 0.12287698437717516,
+          "directionHitRate": 0.5850340136054422
         }
       }
     },
@@ -1253,8 +1253,10 @@
           "directionHitRate": 0.6023054755043228
         },
         "5": {
-          "n": 0,
-          "state": "IMMATURE"
+          "n": 303,
+          "marketReturn": -0.005491501993675121,
+          "alphaIC": 0.10730399536501702,
+          "directionHitRate": 0.5346534653465347
         }
       }
     },
@@ -1262,10 +1264,10 @@
       "asOf": "2026-12-15",
       "horizons": {
         "3": {
-          "n": 322,
+          "n": 336,
           "marketReturn": 0.0,
-          "alphaIC": 0.14528247020672422,
-          "directionHitRate": 0.5900621118012422
+          "alphaIC": 0.1338998296881311,
+          "directionHitRate": 0.5982142857142857
         },
         "5": {
           "n": 0,
@@ -1277,8 +1279,10 @@
       "asOf": "2026-12-16",
       "horizons": {
         "3": {
-          "n": 0,
-          "state": "IMMATURE"
+          "n": 287,
+          "marketReturn": -0.00961545869944198,
+          "alphaIC": 0.07543376059052585,
+          "directionHitRate": 0.6202090592334495
         },
         "5": {
           "n": 0,
@@ -1301,6 +1305,19 @@
     },
     {
       "asOf": "2026-12-18",
+      "horizons": {
+        "3": {
+          "n": 0,
+          "state": "IMMATURE"
+        },
+        "5": {
+          "n": 0,
+          "state": "IMMATURE"
+        }
+      }
+    },
+    {
+      "asOf": "2026-12-21",
       "horizons": {
         "3": {
           "n": 0,
