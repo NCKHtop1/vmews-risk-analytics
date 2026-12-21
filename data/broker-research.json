@@ -1,8 +1,42 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T05:53:38+00:00",
+  "updatedAt": "2026-12-21T15:45:56+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
+    {
+      "id": "TCBS-MWG-2027-01-01-001b1c7b",
+      "symbol": "MWG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2027-01-01",
+      "title": "TNG MSH TCM VHC ANV FMC MWG FRT MSN #Lương tối thiểu vùng #Áp lực chi phí #Thâm dụng lao động #Đơn giá gia công #Hỗ trợ sức mua Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo MWG ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-PVT-2026-12-18-001b1c7b",
+      "symbol": "PVT",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-18",
+      "title": "Khác Tấn công tàu dầu tại Trung Đông gia tăng, lọc dầu Nga còn một nửa công suất: cước tàu dầu phân hóa theo tuyến PVT PVP VTO PDV VIP #Vận tải #Cước tàu phân hóa #Địa chính trị #Lọc dầu Nga giảm #Tái ký định hạn Xem báo",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo PVT ngày 18/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-FRT-2026-12-18-001b1c7b",
+      "symbol": "FRT",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-18",
+      "title": "Cập nhật sự kiện lớn Báo cáo đánh giá tác động các luật sửa đổi và thông tư mới đến ngành dược IMP DHG DMC DBD TRA DHT FRT #Dược phẩm #Luật Dược sửa đổi #Thầu hàng trong nước #Tương đương sinh học #Nhà máy EU-GMP Xem báo",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo FRT ngày 18/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
     {
       "id": "MBS-ACB-2026-12-18-8fcdbd32",
       "symbol": "ACB",
@@ -53,6 +87,17 @@
       "currency": "VND",
       "sourceUrl": "https://www.vietcap.com.vn/trung-tam-phan-tich/ctr-tang-truong-nam-2027-duy-tri-vung-chac-nho-hop-dong-van-hanh-khai-thac-du-kien-duoc-gia-han-trong-giai-doan-2027-2029-ky-vong-tang-truong-hai-chu-so-o-tat-ca-cac-mang-bao-cao-dhcd-bat-thuong",
       "summary": "VIETCAP công bố báo cáo ngày 17/12/2026. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "TCBS-CTD-2026-12-17-001b1c7b",
+      "symbol": "CTD",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-17",
+      "title": "Cập nhật sự kiện lớn APEC 2027: cú hích cho Phú Quốc, chưa phải cho toàn nền kinh tế CTD VPL #APEC Phú Quốc #Đầu tư hạ tầng #Khách quốc tế tăng #Dư cung khách sạn #Tác động cục bộ Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo CTD ngày 17/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "SSV-PHR-2026-12-17-5ecccdba",
