@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T15:45:56+00:00",
+  "updatedAt": "2026-12-22T15:58:52+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -14,6 +14,71 @@
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "recommendation": "MUA",
       "summary": "TCBS có báo cáo MWG ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-FRT-2027-01-01-001b1c7b",
+      "symbol": "FRT",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2027-01-01",
+      "title": "TNG MSH TCM VHC ANV FMC MWG FRT MSN #Lương tối thiểu vùng #Áp lực chi phí #Thâm dụng lao động #Đơn giá gia công #Hỗ trợ sức mua Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo FRT ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "DSC-NKG-2026-12-22-270771a6",
+      "symbol": "NKG",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-22",
+      "title": "NKG: Khuyến nghị THEO DÕI với giá mục tiêu 11,700 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/nkg-khuyen-nghi-theo-doi-voi-gia-muc-tieu-11-700-dong-co-phieu-rpid6474.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 11700,
+      "summary": "DSC có báo cáo NKG ngày 22/12/2026 với giá mục tiêu 11.700 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "DSC-HSG-2026-12-22-276243cf",
+      "symbol": "HSG",
+      "broker": "DSC",
+      "brokerName": "DSC",
+      "publishedAt": "2026-12-22",
+      "title": "HSG: Khuyến nghị THEO DÕI với giá mục tiêu 10,105 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hsg-khuyen-nghi-theo-doi-voi-gia-muc-tieu-10-105-dong-co-phieu-rpid6475.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 10105,
+      "summary": "DSC có báo cáo HSG ngày 22/12/2026 với giá mục tiêu 10.105 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VFS-CTG-2026-12-21-8deb9b61",
+      "symbol": "CTG",
+      "broker": "VFS",
+      "brokerName": "VFS",
+      "publishedAt": "2026-12-21",
+      "title": "CTG: Khuyến nghị MUA với giá mục tiêu 40,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/ctg-khuyen-nghi-mua-voi-gia-muc-tieu-40-500-dong-co-phieu-rpid6476.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 40500,
+      "summary": "VFS có báo cáo CTG ngày 21/12/2026 với khuyến nghị MUA, giá mục tiêu 40.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VDSC-HDB-2026-12-21-cb5e9b78",
+      "symbol": "HDB",
+      "broker": "VDSC",
+      "brokerName": "VDSC",
+      "publishedAt": "2026-12-21",
+      "title": "HDB: Khuyến nghị TÍCH LŨY với giá mục tiêu 23,150 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hdb-khuyen-nghi-tich-luy-voi-gia-muc-tieu-23-150-dong-co-phieu-rpid6478.html",
+      "dataProvider": "24HMONEY",
+      "targetPrice": 23150,
+      "summary": "VDSC có báo cáo HDB ngày 21/12/2026 với giá mục tiêu 23.150 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "TCBS-PVT-2026-12-18-001b1c7b",
@@ -144,6 +209,18 @@
     {
       "id": "SHS-POW-2026-12-16-013d6ac5",
       "symbol": "POW",
+      "broker": "SHS",
+      "brokerName": "Saigon-Hanoi Securities",
+      "publishedAt": "2026-12-16",
+      "title": "15/12/2026 Bản tin thị trường ngày 16/12/2026: Áp lực nhóm vốn hóa lớn. VN-Index tiếp tục giảm điểm nhẹ DIỄN BIẾN CHIẾN LƯỢC THỊ TRƯỜNG Chịu ảnh hưởng từ diễn biến giảm điểm mạnh của thị trường chứng khoán thế giới. VN-Index tiếp tục có diễn biến kém tích cực trong phiên hôm nay. Đầu phiên VN-Index giảm về quanh 1.650 điểm và phục hồi nhẹ trở lại với thanh khoản giảm. Kết phiên VN-Index giảm 1,58 điểm (-0,10%) về mức 1.657,60 điểm, dưới kháng cự 1.700 điểm. VN30 giảm 11,23 điểm (-0,63%) về mức 1.757,91 điểm. Độ rộng trên HOSE phân hóa tích cực. Tăng điểm tốt ở nhóm hàng tiêu dùng PNJ (+7,0%), hóa chất CSV (+6,8%), điện, Gelex với GEE (+6,9%), POW (+2,4%), chứng khoán AAS (+12,0%)... Trong khi chịu áp lực điều chỉnh ở nhóm công nghệ sau giai đoạn tăng giá, bảo hiểm, thép ... Thanh khoản thị trường giảm, khối lượng giao dịch khớp lệnh trên HOSE tăng 11,8% so với phiên trước. Thị trường phân hóa khá tích cực, thanh khoản cải thiện ở nhóm vốn hóa trung bình nhỏ, chất lượng thị trường cải thiện. Khối ngoại bán ròng -588,7 tỷ đồng trên HOSE trong phiên hôm nay. T rên thị trường phái sinh, kỳ hạn 41I1GC000 kết phiên ở mức 1.754,0 điểm, giảm -0,90% so với phiên trước. C hênh lệch chuyển sang âm -3,91 điểm so với VN30. Các k ỳ hạn 41I1G1000, 41I1GH3000, 41I1H6000 chênh lệch từ -4,01 điểm đến -5,91 điểm. T ổng khối lượng hợp đồng giao dịch kỳ hạn 41I1GC000 giảm -5,3% so với phiên trước. Ưu tiên phòng ngừa rủi ro cho thị trường cơ sở. Xu hướng ngắn hạn 41I1GC000 tích lũy, kháng cự 1.770 điểm, hỗ trợ 1.740 điểm. Khối lượng mở OI kỳ hạn 41I1GC000 là 28.975, tăng nhẹ vị thế nắm giữ khi sắp đáo hạn trong phiên đến. Xu hướng ngắn hạn VN-Index vẫn biến động trong biên độ hẹp với hỗ trợ quanh 1.630 điểm. Vùng kháng cự 1.680 điểm - 1.700 điểm. Đây là vùng kháng cự mạnh tương ứng đường xu hướng giảm giá từ tháng 9/2026 đến nay của VN-Index. VN-Index vẫn chưa có động lực tích cực đến từ nhóm cổ phiếu vốn hóa lớn, để có thể vượt lên xu hướng giảm giá. Thị trường chung vẫn chịu áp lực bán ở vùng giá cao dưới ảnh hưởng kém tích cực của nhóm vốn hóa lớn. Tuy nhiên, nhiều cổ phiếu ở các nhóm ngành sau giai đoạn giảm giá mạnh đang phục hồi khá tốt, mở ra nhiều cơ hội sinh lợi ngắn hạn tốt. Nếu không tính đến nhóm VinGroup, vốn hóa phần còn lại của thị trường khoảng 279 tỷ USD, với mức P/E khoảng 8,9. Chúng tôi cho rằng, định giá hiện tại vẫn khá hấp dẫn, nhiều cổ phiếu đang ở dưới vùng giá trung bình 05, 10 năm. Ngắn hạn chất lượng thị trường đang cải thiện, nhà đầu tư có thể xem xét gia tăng tỉ trọng, dựa trên triển vọng tăng trưởng của nền kinh tế và doanh nghiệp.",
+      "currency": "VND",
+      "sourceUrl": "https://www.shs.com.vn/nhan-dinh-thi-truong/ban-tin-thi-truong-ngay-16122026-ap-luc-nhom-von-hoa-lon-vn-index-tiep-tuc-giam-diem-nhe",
+      "recommendation": "TRUNG LẬP",
+      "summary": "SHS công bố báo cáo ngày 16/12/2026 với khuyến nghị TRUNG LẬP. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "SHS-PNJ-2026-12-16-013d6ac5",
+      "symbol": "PNJ",
       "broker": "SHS",
       "brokerName": "Saigon-Hanoi Securities",
       "publishedAt": "2026-12-16",
@@ -285,6 +362,18 @@
       "recommendation": "MUA",
       "targetPrice": 29000,
       "summary": "VIETCAP có báo cáo PVT ngày 15/12/2026 với khuyến nghị MUA, giá mục tiêu 29.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "SHS-PNJ-2026-12-15-525310eb",
+      "symbol": "PNJ",
+      "broker": "SHS",
+      "brokerName": "Saigon-Hanoi Securities",
+      "publishedAt": "2026-12-15",
+      "title": "14/12/2026 Bản tin thị trường ngày 15/12/2026: Thanh khoản và chất lượng thị trường cải thiện DIỄN BIẾN CHIẾN LƯỢC THỊ TRƯỜNG Sau áp lực điều chỉnh cuối phiên trước. VN-Index tiếp tục chịu áp lực điều chỉnh về quanh 1.650 điểm trong phiên sáng nay với thanh khoản tăng. Thị trường sau đó phục hồi tốt trong phiên chiều với động lực tích cực đến từ nhóm cổ phiếu xuất khẩu, công nghệ. Kết phiên VN-Index vẫn giảm 2,84 điểm (-0,17%) lên mức 1.659,18 điểm, dưới kháng cự 1.700 điểm. VN30 tích cực hơn, tăng 3,74 điểm (+0,21%) lên mức 1.769,14 điểm. Độ rộng trên HOSE phân hóa tích cực. Tăng điểm tốt ở nhóm xuất khẩu như thủy sản ANV (+5,7%), nông nghiệp PAN (+6,9%), dệt may TNG (+6,1%), hàng tiêu dùng PNJ (+6,7%), công nghệ CMG (+6,8%)... Trong khi giảm điểm ở nhóm bất động sản, cao su thiên nhiên. Thanh khoản thị trường tăng khá tốt, khối lượng giao dịch khớp lệnh trên HOSE tăng nhẹ so với phiên trước. Thị trường phân hóa khá tích cực, chất lượng thị trường cải thiện. Khối ngoại mua ròng 122,9 tỷ đồng trên HOSE trong phiên hôm nay. T rên thị trường phái sinh, kỳ hạn 41I1GC000 kết phiên ở mức 1.770,0 điểm, tăng 0,07% so với phiên trước. C hênh lệch dương 0,86 điểm so với VN30. Các k ỳ hạn 41I1G1000, 41I1GH3000, 41I1H6000 chênh lệch từ 4,46 điểm đến -0,14 điểm. T ổng khối lượng hợp đồng giao dịch kỳ hạn 41I1GC000 tăng 9,5% so với phiên trước. Các trade tăng các vị thế đầu cơ trong phiên. Nghiên về VN30 tiếp tục hồi phục. Xu hướng ngắn hạn 41I1GC000 phục hồi, kháng cự 1.770 điểm, hỗ trợ 1.740 điểm. Khối lượng mở OI kỳ hạn 41I1GC000 là 28.969, giảm vị thế nắm giữ khi sắp đáo hạn trong 02 phiên đến. Xu hướng ngắn hạn VN-Index tích lũy trong biên độ hẹp với hỗ trợ quanh 1.630 điểm. Vùng kháng cự 1.680 điểm - 1.700 điểm. Đây là vùng kháng cự mạnh tương ứng đường xu hướng giảm giá từ tháng 9/2026 đến nay của VN-Index. Để vượt lên xu hướng giảm giá này, cần động lực tăng trưởng vượt trội của nhóm ngân hàng và VinGroup. Sau khi bắt đầu đàm phán từ tháng 4/2025. Rạng sáng 15/12/2026 (giờ Việt Nam), Tổng Bí thư, Chủ tịch nước Tô Lâm và Tổng thống Hoa Kỳ Donald Trump đã ký Tuyên bố chung về việc kết thúc đàm phán nội dung Hiệp định Thương mại đối ứng, công bằng và cân bằng Việt Nam-Hoa Kỳ (Hiệp định ART). Với thị trường chứng khoán, P/E của VN30 đang ở mức 10,4; tương đương thời điểm đáy tháng 4/2025, trong khi VN-Index có P/E 10,3; thấp hơn. Tổng vốn hóa toàn thị trường hiện tại khoảng 380 tỷ USD. Nếu không tính đến nhóm VinGroup, vốn hóa phần còn lại khoảng 279 tỷ USD. Chúng tôi cho rằng, định giá hiện tại khá hấp dẫn. Thanh khoản và chất lượng thị trường đang cải thiện. Nhà đầu tư có thể xem xét gia tăng tỉ trọng, dựa trên triển vọng tăng trưởng của nền kinh tế và doanh nghiệp.",
+      "currency": "VND",
+      "sourceUrl": "https://www.shs.com.vn/nhan-dinh-thi-truong/ban-tin-thi-truong-ngay-15122026-thanh-khoan-va-chat-luong-thi-truong-cai-thien",
+      "recommendation": "TRUNG LẬP",
+      "summary": "SHS công bố báo cáo ngày 15/12/2026 với khuyến nghị TRUNG LẬP. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
     },
     {
       "id": "SHS-PAN-2026-12-15-525310eb",
@@ -487,6 +576,18 @@
       "title": "09/12/2026 Bản tin thị trường ngày 10/12/2026: VN-Index kết thúc suy giảm, chuyển sang giai đoạn phục hồi DIỄN BIẾN CHIẾN LƯỢC THỊ TRƯỜNG Thị trường có phiên thứ 2 tăng điểm sau khi VN-Index phục hồi tốt quanh vùng hỗ trợ 1.630 điểm. Đầu phiên thị trường chịu áp lực điều chỉnh với thanh khoản ở mức rất thấp. Sau đó phục hồi tốt hơn trong phiên chiều với thanh khoản cải thiện, lực cầu giá lên cải thiện ở nhiều nhóm mã. Kết phiên VN-Index tăng nhẹ 0,05 điểm lên mức 1.672,03 điểm, dưới kháng cự 1.700 điểm. VN30 giảm nhẹ 0,18 điểm (-0,01%) về mức 1.772,89 điểm. Độ rộng trên HOSE phân hóa, cân bằng. Phục hồi tích cực ở nhóm thép với HSG (+6,7%), năng lượng - dầu khí PVS (+2,6%), nông nghiệp PAN (+6,8%)... sau giai đoạn giảm mạnh. Tăng điểm tích cực ở nhóm công nghệ, viễn thông, Viettel với CMG (+6,9%), CTR (+3,0%)... Trong khi chịu áp lực điều chỉnh ở nhóm chứng khoán sau phiên tăng điểm mạnh. Thanh khoản thị trường giảm, khối lượng giao dịch khớp lệnh trên HOSE giảm -34,5% so với phiên trước. Thể hiện thị trường phân hóa cao. Thị trường giao dịch tích cực ở nhóm công nghệ, VinGroup. Lực cầu ngắn hạn tăng, áp lực cung ngắn hạn giảm. Khối ngoại bán ròng nhẹ -60,0 tỷ đồng trên HOSE trong phiên hôm nay. T rên thị trường phái sinh, kỳ hạn 41I1GC000 kết phiên ở mức 1.770,0 điểm, không đổi so với phiên trước. C hênh lệch âm -2,89 điểm so với VN30. Các k ỳ hạn 41I1G1000, 41I1GH3000, 41I1H6000 chênh lệch âm mở rộng từ -1,49 điểm đến -7,39 điểm. T ổng khối lượng hợp đồng giao dịch kỳ hạn 41I1GC000 giảm -23,6% so với phiên trước. Các trade giảm các vị thế đầu cơ trong phiên. Ưu tiên phòng ngừa rủi ro cho thị trường cơ sở. Xu hướng ngắn hạn 41I1GC000 phục hồi, kháng cự 1.770 điểm, hỗ trợ 1.740 điểm. Khối lượng mở OI kỳ hạn 41I1GC000 là 32.426, giảm vị thế nắm giữ. Xu hướng ngắn hạn VN-Index sau giai đoạn suy giảm, đang chuyển sang giai đoạn phục hồi kiểm định lại vùng kháng cự mạnh quanh 1.700 điểm. Đây là vùng kháng cự mạnh của VN-Index, tương ứng đường xu hướng giảm giá từ tháng 9/2026 đến nay. Để có thể vượt lên xu hướng giảm giá này, cần động lực tăng trưởng vượt trội của nhóm ngân hàng và VinGroup với thanh khoản thị trường cải thiện tốt trở lại. Thị trường, VN-Index đang tạo vùng đáy ngắn hạn quanh 1.630 điểm với chất lượng thị trường cải thiện. Ngắn hạn khả năng sinh lợi cũng cải thiện tốt khi nhiều mã, nhóm mã sau giai đoạn giảm giá mạnh kéo dài đang phục hồi tốt. Có thể chọn lọc, gia tăng tỉ trọng đầu tư khi thị trường rung lắc, hoặc khi VN-Index vượt lên xu hướng giảm giá ngắn hạn. Ưu tiên vào các doanh nghiệp chất lượng tốt, duy trì tăng trưởng.",
       "currency": "VND",
       "sourceUrl": "https://www.shs.com.vn/nhan-dinh-thi-truong/ban-tin-thi-truong-ngay-10122026-vn-index-ket-thuc-suy-giam-chuyen-sang-giai-doan-phuc-hoi",
+      "recommendation": "TRUNG LẬP",
+      "summary": "SHS công bố báo cáo ngày 10/12/2026 với khuyến nghị TRUNG LẬP. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "SHS-BSR-2026-12-10-1286e522",
+      "symbol": "BSR",
+      "broker": "SHS",
+      "brokerName": "Saigon-Hanoi Securities",
+      "publishedAt": "2026-12-10",
+      "title": "10/12/2026 Bản tin thị trường tuần 07-11/12/2026: VN-Index biến động trong biên độ hẹp, thanh khoản cải thiện DIỄN BIẾN CHIẾN LƯỢC THỊ TRƯỜNG Thị trường có tuần thứ 2 liên tiếp phục hồi nhẹ, cân bằng. VN-Index giảm điểm đầu tuần và phục hồi tốt quanh vùng hỗ trợ 1.630 điểm với mức độ phân hóa cao, thanh khoản cải thiện. Kết tuần VN-Index tăng nhẹ 0,03% so với tuần trước, lên mức 1.660,10 điểm, dưới kháng cự 1.700 điểm. VN30 kết tuần giảm -0,62% về mức 1.755,96 điểm, dưới kháng cự tâm lý 1.800 điểm. Độ rộng thị trường trong tuần phân hóa, khá tiêu cực. Tăng điểm và ảnh hưởng tích cực lên chỉ số là nhóm VinGroup với VIC (+4,9%), công nghệ thông tin với CMG (+14,7%)... Trong khi chịu áp lực bán mạnh ở nhóm năng lượng dầu khí với BSR (-7,7%), PVD (-6,4%)... khi giá dầu thế giới giảm mạnh. Thanh khoản trong tuần tăng trở lại sau 04 tuần giảm liên tiếp, khối lượng giao dịch trên HOSE tăng 13,0% so với tuần trước. Khối ngoại tiếp tục bán ròng trong tuần này với giá trị -2.329 tỷ đồng trên HOSE, trong đó bán ròng mạnh MCH (-1.935 tỷ đồng). T rên thị trường phái sinh, kỳ hạn 41I1GC000 kết phiên ở mức 1.755,3 điểm, giảm -0,83% so với phiên trước. C hênh lệch âm -0,66 điểm so với VN30. Các k ỳ hạn 41I1G1000, 41I1GH3000, 41I1H6000 chênh lệch từ 0,04 điểm đến -2,96 điểm. T ổng khối lượng hợp đồng giao dịch kỳ hạn 41I1GC000 giảm nhẹ so với phiên trước. Các trade giảm các vị thế đầu cơ trong phiên. Ưu tiên phòng ngừa rủi ro cho thị trường cơ sở. Xu hướng ngắn hạn 41I1GC000 tích lũy, kháng cự 1.770 điểm, hỗ trợ 1.740 điểm. Khối lượng mở OI kỳ hạn 41I1GC000 là 32.426, giảm vị thế nắm giữ. Xu hướng ngắn hạn VN-Index vẫn chưa cải thiện tốt, tiếp tục chịu áp lực bán khi hướng đến vùng kháng cự 1.680 điểm- 1.700 điểm. Đây là vùng kháng cự mạnh của VN-Index, tương ứng đường xu hướng giảm giá từ tháng 9/2026 đến nay. Để có thể vượt lên xu hướng giảm giá này, cần động lực tăng trưởng vượt trội của nhóm ngân hàng và VinGroup với thanh khoản thị trường cải thiện tốt trở lại. Thị trường tuần qua chịu ảnh hưởng chi phối với thông tin kém tích cực là FED tăng lãi suất. Thị trường tài chính Mỹ chịu áp lực bán mạnh các nhà đầu tư chuyển hướng sang những tài sản trú ẩn an toàn như trái phiếu. Điều này cũng tác động kém tích cực lên thị trường trong nước, trong bối cảnh khối ngoại vẫn tiếp tục bán ròng mạnh. Trong tuần qua, chúng tôi cũng đã công bố Báo cáo chiến lược 2027, qua đó đánh giá chi tiết tình hình kinh tế vĩ mô, thị trường, nhóm ngành, doanh nghiệp và triển vọng 2027. Nhà đầu tư cân bằng danh mục, gia tăng tỉ trọng đầu tư nên xem xét khi VN-Index vượt lên xu hướng giảm giá từ tháng 09/2026 đến nay.",
+      "currency": "VND",
+      "sourceUrl": "https://www.shs.com.vn/nhan-dinh-thi-truong/ban-tin-thi-truong-tuan-07-11122026-vn-index-bien-dong-trong-bien-do-hep-thanh-khoan-cai-thien",
       "recommendation": "TRUNG LẬP",
       "summary": "SHS công bố báo cáo ngày 10/12/2026 với khuyến nghị TRUNG LẬP. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
     },
