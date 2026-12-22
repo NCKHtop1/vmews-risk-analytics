@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-21",
   "publishedAt": "2026-10-23T18:18:00+07:00",
-  "lastCheckedAt": "2026-12-21T19:52:24+00:00",
+  "lastCheckedAt": "2026-12-22T17:37:46+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -13,7 +13,7 @@
     "status": "secondary_source_crosschecked",
     "originAgency": "NHNN",
     "frequency": "business_daily",
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-21",
     "source": "https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang",
     "crossCheck": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248",
     "observations": [
@@ -216,6 +216,18 @@
       {
         "date": "2026-12-16",
         "value": 3.43
+      },
+      {
+        "date": "2026-12-17",
+        "value": 2.16
+      },
+      {
+        "date": "2026-12-18",
+        "value": 1.64
+      },
+      {
+        "date": "2026-12-21",
+        "value": 3.82
       }
     ]
   },
@@ -266,52 +278,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-22",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": -0.05
+        "value": -1.125
       },
       {
         "tenor": "ON",
-        "value": -0.192
+        "value": -1.125
       },
       {
         "tenor": "1W",
-        "value": -0.178
+        "value": -0.684
       },
       {
         "tenor": "2W",
-        "value": 3.781
+        "value": 3.597
       },
       {
         "tenor": "3W",
-        "value": 3.147
+        "value": 3.081
       },
       {
         "tenor": "1M",
-        "value": 2.763
+        "value": 2.8
       },
       {
         "tenor": "2M",
-        "value": 2.75
+        "value": 2.783
       },
       {
         "tenor": "3M",
-        "value": 2.667
+        "value": 2.653
       },
       {
         "tenor": "6M",
-        "value": 2.547
+        "value": 2.542
       },
       {
         "tenor": "9M",
-        "value": 2.537
+        "value": 2.542
       },
       {
         "tenor": "1Y",
-        "value": 2.537
+        "value": 2.542
       }
     ],
     "licenseStatus": "source_attributed",
@@ -323,14 +335,13 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
-    "ON HTTPError: HTTP Error 502: Bad Gateway",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -338,47 +349,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": -0.05
+          "value": -1.125
         },
         {
           "tenor": "ON",
-          "value": -0.192
+          "value": -1.125
         },
         {
           "tenor": "1W",
-          "value": -0.178
+          "value": -0.684
         },
         {
           "tenor": "2W",
-          "value": 3.781
+          "value": 3.597
         },
         {
           "tenor": "3W",
-          "value": 3.147
+          "value": 3.081
         },
         {
           "tenor": "1M",
-          "value": 2.763
+          "value": 2.8
         },
         {
           "tenor": "2M",
-          "value": 2.75
+          "value": 2.783
         },
         {
           "tenor": "3M",
-          "value": 2.667
+          "value": 2.653
         },
         {
           "tenor": "6M",
-          "value": 2.547
+          "value": 2.542
         },
         {
           "tenor": "9M",
-          "value": 2.537
+          "value": 2.542
         },
         {
           "tenor": "1Y",
-          "value": 2.537
+          "value": 2.542
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -394,7 +405,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -414,11 +425,11 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.972
+          "value": 3.971
         },
         {
           "tenor": "5Y",
-          "value": 4.227
+          "value": 4.225
         },
         {
           "tenor": "7Y",
@@ -426,7 +437,7 @@
         },
         {
           "tenor": "10Y",
-          "value": 4.37
+          "value": 4.375
         },
         {
           "tenor": "15Y",
