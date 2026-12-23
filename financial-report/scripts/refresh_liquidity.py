@@ -43,7 +43,7 @@ class ExtractText(HTMLParser):
         return " ".join(self.data)
 
 def fetch(url, timeout=12):
-    allowed = {ON_URL, ON_CROSS, *VBMA_URLS.values()}
+    allowed = {ON_URL, ON_CROSS, TERM_URL, TERM_CHECK, *VBMA_URLS.values()}
     if url not in allowed:
         raise ValueError("Not an approved feed")
     # VBMA export URLs in the original source script include a cache-busting
@@ -149,6 +149,102 @@ def cross_rates(html):
             record(day,value)
     return rates
 
+TERM_URL = 'https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391'
+TERM_CHECK = 'https://tygiachoden.com/lai-suat-lien-ngan-hang/'
+TERM_LABELS = {'1 tuần':'1W','2 tuần':'2W','1 tháng':'1M','3 tháng':'3M','6 tháng':'6M','9 tháng':'9M'}
+
+def term_tables(raw):
+    parsed=RateRows()
+    parsed.feed(raw.decode('utf-8-sig', errors='replace'))
+    for table in parsed.tables:
+        yield [[' '.join(''.join(c).casefold().split()) for c in cells] for cells in table]
+
+def add_term(out, code, day, cell, today):
+    if not code or not re.fullmatch(r'\d{1,2}(?:[.,]\d{1,4})?\s*%?',cell): return
+    try: dt=datetime.strptime(day.replace('/','-'),'%d-%m-%Y').date()
+    except ValueError: return
+    value=float(cell.rstrip('% ').replace(',','.'))
+    if dt>today or dt.weekday()>4 or (today-dt).days>365 or not 0<=value<=25: return
+    series=out.setdefault(code,{})
+    if series.setdefault(dt.isoformat(),value)!=value:
+        raise ValueError('Conflicting rates within '+code)
+
+def parse_term_matrix(raw,today):
+    out={}
+    for table in term_tables(raw):
+        days=[]
+        for row in table:
+            headers=[i for i,v in enumerate(row) if re.fullmatch(r'\d\d-\d\d-20\d\d',v)]
+            if headers:
+                days=[row[i] for i in headers] if headers==list(range(headers[0],headers[-1]+1)) else []
+                continue
+            if not days: continue
+            idx=next((i for i,v in enumerate(row) if v in TERM_LABELS),None)
+            if idx is None: continue
+            entries=row[idx+1:]
+            if len(entries)==len(days)+1 and not entries[-1]: entries.pop()
+            if len(entries)!=len(days): continue
+            for day,value in zip(days,entries):
+                add_term(out,TERM_LABELS[row[idx]],day,value,today)
+    if not out: raise ValueError('Missing dated interbank matrix')
+    return out
+
+def parse_term_check(raw,today):
+    out={}
+    txt=ExtractText();txt.feed(raw.decode('utf-8-sig',errors='replace'))
+    day=re.search(r'ngày áp dụng\s*:?\s*(\d\d/\d\d/20\d\d)',txt.text.casefold())
+    for table in term_tables(raw):
+        layout=None
+        for row in table:
+            if not row: continue
+            if row[0]=='kỳ hạn' and len(row)>1 and 'lãi suất' in row[1] and 'doanh số' in ' '.join(row):
+                layout='snapshot'
+            elif row[0]=='ngày áp dụng' and 'qua đêm' in row:
+                layout=row
+            elif layout=='snapshot' and day and len(row)>1:
+                add_term(out,TERM_LABELS.get(row[0]),day.group(1),row[1],today)
+            elif isinstance(layout,list) and len(layout)==len(row):
+                for name,value in zip(layout[1:],row[1:]):
+                    add_term(out,TERM_LABELS.get(name),row[0],value,today)
+    if not out: raise ValueError('Missing comparator for dated tenors')
+    return out
+
+def refresh_terms(updated, fetcher, today, issues):
+    series=updated.setdefault('interbankTerms',{})
+    for feed in series.values():
+        feed.update(checkState='retained',checkedAt=updated['lastCheckedAt'])
+    primary=parse_term_matrix(fetcher(TERM_URL),today)
+    check=parse_term_check(fetcher(TERM_CHECK),today)
+    for code in TERM_LABELS.values():
+        src,other=primary.get(code,{}),check.get(code,{})
+        matches={day for day in src if other.get(day)==src[day]}
+        old=series.get(code,{})
+        if not matches or max(matches)<old.get('asOf',''):
+            issues.append(code+' awaiting agreement by tenor and date')
+            continue
+        last=max(matches)
+        historical={p['date']:p['value'] for p in old.get('observations',[])}
+        verified=set(old.get('verifiedDates',[]))
+        # The long-tenor comparator only publishes a daily snapshot. Mark
+        # historical source-only points; never replace a checked value with one.
+        for day,value in src.items():
+            if day in matches:
+                historical[day]=value
+                verified.add(day)
+            elif day<last and day not in other and day not in historical:
+                historical[day]=value
+        kept=sorted(historical)[-1500:]
+        confirmed=last==max(max(src),max(other)) and (today-date.fromisoformat(last)).days<=4
+        if not confirmed: issues.append(code+' newest date not confirmed or delayed')
+        series[code]=dict(code='VND_'+code,unit='%/year',asOf=last,
+            source=TERM_URL,crossCheck=TERM_CHECK,originAgency='NHNN',
+            status='secondary_source_crosschecked',checkedAt=updated['lastCheckedAt'],
+            checkState='confirmed' if confirmed else 'retained',
+            observations=[dict(date=k,value=historical[k]) for k in kept],
+            verifiedDates=sorted(verified.intersection(kept)))
+        updated['asOf']=max(updated.get('asOf',''),last)
+
+
 def verify_crosscheck(html, point):
     return cross_rates(html).get(point['date'])==point['value']
 
@@ -198,6 +294,10 @@ def refresh(snapshot, fetcher=fetch, allow_swap_publication=False, clock=None):
         updated["interbank"]["checkState"]="retained"
         updated["interbank"]["checkedAt"]=updated["lastCheckedAt"]
         issues.append("ON "+type(exc).__name__+": "+str(exc)[:110])
+    try:
+        refresh_terms(updated,fetcher,today,issues)
+    except Exception as exc:
+        issues.append('VND tenors '+type(exc).__name__+': '+str(exc)[:100])
     # All four source curves are probed independently. A failure must never
     # erase the previous verified snapshot, and no source is relabelled.
     curves = updated.setdefault("vbmaCurves", {})
@@ -247,6 +347,7 @@ def main():
     pending.write_text(json.dumps(updated,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     pending.replace(path)
     print(json.dumps({"on":updated["interbank"]["asOf"],
+                      "tenors":{k:v["asOf"] for k,v in updated.get("interbankTerms",{}).items()},
                       "hnx":updated["derivatives"]["lastMonth"],
                       "swap":updated["vbmaSwap"]["status"],
                       "issues":updated["sourceIssues"]},ensure_ascii=False))

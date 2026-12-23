@@ -95,5 +95,21 @@ class LiquidityIngestionTests(unittest.TestCase):
         self.assertEqual(out['interbank']['asOf'],'2026-10-23')
         self.assertEqual(out['interbank']['checkState'],'retained')
 
+    def test_tenor_rows_ignore_on_and_missing_days(self):
+        html="""<table><tr><th>Chỉ tiêu</th><th>22-12-2026</th><th>21-12-2026</th></tr>
+        <tr><td>Qua đêm</td><td>2,79</td><td>3,82</td></tr>
+        <tr><td>1 Tháng</td><td>8,56</td><td></td></tr>
+        <tr><td>3 tháng</td><td></td><td>8,25</td></tr></table>""".encode()
+        self.assertEqual(ingest.parse_term_matrix(html,date(2026,12,23)),{'1M':{'2026-12-22':8.56},'3M':{'2026-12-21':8.25}})
+
+    def test_conflict_never_substitutes_another_term(self):
+        source="""<table><tr><th>Chỉ tiêu</th><th>22-12-2026</th></tr><tr><td>1 tháng</td><td>8,56</td></tr><tr><td>3 tháng</td><td>8,59</td></tr></table>""".encode()
+        check="""Ngày áp dụng 22/12/2026<table><tr><th>Kỳ hạn</th><th>Lãi suất</th><th>Doanh số</th></tr>
+        <tr><td>1 Tháng</td><td>8,59%</td><td>4250</td></tr><tr><td>3 Tháng</td><td>8,59%</td><td>3493</td></tr></table>""".encode()
+        data=dict(lastCheckedAt='2026-12-23T10:00:00Z')
+        ingest.refresh_terms(data,lambda url: source if url==ingest.TERM_URL else check,date(2026,12,23),[])
+        self.assertEqual(list(data['interbankTerms']),['3M'])
+        self.assertEqual(data['interbankTerms']['3M']['observations'][0]['value'],8.59)
+
 if __name__=="__main__":
     unittest.main()
