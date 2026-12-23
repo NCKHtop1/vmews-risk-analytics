@@ -180,37 +180,94 @@ function setupBatchExport(){
  #fq-batch-open{width:100%;padding:11px;margin-top:8px;background:#eff5ff;border:1px solid #cddffc;color:#1856ad;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}
  #fq-batch-open:hover{background:#deebff}
  #fq-batch-open:disabled{opacity:.55;cursor:default}
- #fq-batch{box-sizing:border-box;width:min(680px,95vw);max-height:92dvh;border:0;border-radius:18px;padding:0;color:#172b49;background:white;margin:auto;box-shadow:0 20px 80px #03183944;font-size:14px}
- #fq-batch::backdrop{background:#08193480}
+ #fq-batch{box-sizing:border-box;width:min(900px,96vw);max-height:94dvh;border:0;border-radius:20px;padding:0;color:#172b49;background:white;margin:auto;box-shadow:0 20px 80px #03183944;font-size:14px;line-height:1.45;overscroll-behavior:contain}
+ #fq-batch::backdrop{background:#10254583;backdrop-filter:blur(3px)}
+ #fq-batch :where(div,section,button,input,select,label){box-sizing:border-box}
  #fq-batch fieldset{border:0;padding:0;margin:0;min-width:0}
- #fq-batch header,#fq-batch footer,#fq-batch .fq-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
- #fq-batch header,#fq-batch footer{padding:14px 20px;background:#f6f9fe}
- #fq-batch h2{margin:0;font-size:19px;color:inherit}
- #fq-batch button{padding:7px 10px;color:#2054ac;background:#ebf2ff;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
- #fq-batch button:disabled{opacity:.5;cursor:default}
- #fq-batch .fq-body{padding:16px 20px;display:grid;gap:12px}
- #fq-batch input[type=search]{width:100%;padding:11px;border:1px solid #cedaea;border-radius:9px;background:white;color:inherit;font:inherit}
- #fq-batch .fq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;max-height:175px;overflow:auto;padding:2px}
- #fq-batch label{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #dfe6f0;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:inherit}
- #fq-batch label:has(:checked){border-color:#85aff8;background:#edf5ff;color:#104ea8}
- #fq-batch input[type=checkbox]{appearance:auto;display:block;position:static;opacity:1;width:16px;height:16px;margin:0;accent-color:#165dcc}
- #fq-batch .fq-actions{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
- #fq-batch #fq-save{background:#145aca;color:white;padding:11px 18px}
- #fq-batch small{display:block;color:#536882;font-size:12px;line-height:1.55}
- #fq-batch #fq-result{max-height:110px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;width:100%;font-size:13px}
+ #fq-batch header,#fq-batch footer,#fq-batch .fq-line,#fq-batch .fq-title,#fq-batch .fq-tools,#fq-batch .fq-group,#fq-batch .fq-picked,#fq-preview,#fq-batch .fq-actions{display:flex;align-items:center;gap:8px}
+ #fq-batch header,#fq-batch footer,#fq-batch .fq-line{justify-content:space-between;flex-wrap:wrap}
+ #fq-batch header,#fq-batch footer{padding:13px 21px;background:white}
+ #fq-batch header{position:sticky;top:0;z-index:2;border-bottom:1px solid #e3eaf3}
+ #fq-batch .fq-title svg{color:#215cf0;background:#ebf2ff;padding:8px;border-radius:11px;box-sizing:content-box}
+ #fq-batch h2{margin:0;font-size:18px;color:inherit;letter-spacing:-.35px}
+ #fq-batch button,#fq-batch select{padding:8px 11px;color:#2356bc;background:#eef4ff;border:0;border-radius:8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+ #fq-batch button:hover:not(:disabled){background:#dfeaff}
+ #fq-batch button:disabled{opacity:.56;cursor:default}
+ #fq-batch :focus-visible{outline:2px solid #3167ff;outline-offset:1px}
+ #fq-batch .fq-layout{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:215px minmax(0,1fr);height:clamp(255px,39dvh,410px)}
+ #fq-rail,#fq-symbols,#fq-periods{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3d0e2 transparent}
+ #fq-rail{background:#f6f8fc;border-right:1px solid #e6edf6;padding:10px}
+ #fq-batch #fq-rail button{display:flex;align-items:center;justify-content:space-between;background:transparent;color:#415673;width:100%;padding:8px;font-size:12px;text-align:left;white-space:normal;gap:4px}
+ #fq-batch #fq-rail button:hover{background:#edf1fa}
+ #fq-batch #fq-rail button[aria-pressed=true],#fq-batch #fq-total[aria-pressed=true]{color:#174ece;background:#e2ecff}
+ #fq-rail b{font-size:11px;font-variant-numeric:tabular-nums}
+ #fq-batch #fq-rail small{padding:12px 8px 5px;font-weight:700;letter-spacing:1px;font-size:10px;border-top:1px solid #dde5f2;margin-top:7px}
+ #fq-batch #fq-mobile{display:none}
+ #fq-batch .fq-main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px 18px 0;gap:8px}
+ #fq-batch .fq-tools{flex-shrink:0}
+ #fq-batch .fq-searchbox{display:flex;align-items:center;flex:1;min-width:0;border:1px solid #cdd8e8;border-radius:10px;color:#617898;padding:0 11px;gap:7px}
+ #fq-batch .fq-searchbox:focus-within{border-color:#386fff;box-shadow:0 0 0 3px #edf3ff}
+ #fq-batch #fq-search{width:100%;min-width:0;height:38px;background:white;color:#142944;border:0;outline:0;box-shadow:none;padding:0;font:inherit;font-size:13px}
+ #fq-batch #fq-all{min-height:39px}
+ #fq-symbols{flex:1;padding:0 5px 12px 2px}
+ #fq-batch .fq-group{padding:7px 0;font-size:13px}
+ #fq-batch .fq-group span{font-size:11px;color:#647995}
+ #fq-batch .fq-group button,#fq-batch #fq-clear{margin-left:auto;background:transparent;padding:5px 4px;color:#1f56ce}
+ #fq-batch .fq-codes,#fq-periods{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+ #fq-batch .fq-codes label,#fq-batch #fq-periods label,#fq-batch .fq-fields label{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid #dce4ef;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;color:#263e5d}
+ #fq-batch label:has(input[type=checkbox]:checked){background:#eff5ff;border-color:#9bb8ff!important;color:#144bbf!important}
+ #fq-batch label:has(input[type=checkbox]):hover{border-color:#658fff}
+ #fq-batch input[type=checkbox]{appearance:auto;display:block;position:static;opacity:1;width:15px;height:15px;margin:0;accent-color:#205af1}
+ #fq-batch .fq-picked{background:#f8faff;border-block:1px solid #e6edf6;padding:8px 20px;min-height:50px}
+ #fq-batch #fq-preview{min-width:0;overflow:auto;gap:5px}
+ #fq-batch #fq-preview button{padding:4px 8px;color:#1b488a;background:white;border:1px solid #dce5f2}
+ #fq-batch .fq-empty{display:grid;justify-items:center;gap:10px;padding:30px 0;color:#60728a}
+ #fq-batch #fq-price,#fq-batch #fq-fin{padding:13px 20px;gap:10px}
+ #fq-batch .fq-actions{flex-wrap:wrap;gap:6px}
+ #fq-batch .fq-actions button{background:#f1f4f9;color:#445973}
+ #fq-batch .fq-actions button[aria-pressed=true]{background:#235bed;color:white}
+ #fq-batch .fq-actions strong{margin-right:6px;font-size:13px}
+ #fq-batch .fq-dates label{padding:6px 10px;gap:1px;font-size:11px;cursor:pointer}
+ #fq-batch .fq-dates input,#fq-batch .fq-dates select{font-size:13px;font-weight:600;padding:2px 0}
+ #fq-periods{max-height:140px;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+ #fq-batch footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3eaf3;z-index:1}
+ #fq-batch #fq-save{background:#2059ea;color:white;font-size:14px;padding:11px 23px;border-radius:10px}
+ #fq-batch #fq-save:hover:not(:disabled){background:#1547ca}
+ #fq-batch #fq-count{font-size:13px}
+ #fq-batch small{display:block;color:#60728a;font-size:11px;line-height:1.5}
+ #fq-batch #fq-result{max-height:95px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;width:100%;font-size:13px}
  #fq-batch #fq-result:empty{display:none}
- #fq-batch footer{position:sticky;bottom:0;border-top:1px solid #dee7f3}
+ @media(max-width:680px){
+ #fq-batch{width:100vw;max-width:100vw;max-height:96dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
+ #fq-batch .fq-layout{grid-template-columns:minmax(0,1fr);height:clamp(290px,42dvh,380px)}
+ #fq-batch #fq-mobile{display:block;flex-shrink:0;width:100%;min-height:38px}
+ #fq-rail{display:none}
+ #fq-batch header,#fq-batch footer,#fq-batch .fq-picked,#fq-batch #fq-price,#fq-batch #fq-fin{padding:10px 12px}
+ #fq-batch .fq-main{padding:10px 12px 0}
+ #fq-batch #fq-search{font-size:16px}
+ #fq-batch .fq-codes{grid-template-columns:repeat(auto-fill,minmax(73px,1fr))}
+ #fq-batch .fq-codes label{padding:10px 6px;gap:5px}
+ #fq-batch .fq-actions strong{width:100%}
+ #fq-batch .fq-actions button{padding:8px}
+ #fq-batch .fq-dates label{flex:1 1 125px}
+ #fq-batch footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ }
  </style>
- <header><h2 id="fq-batch-title">Tải báo cáo tài chính</h2><button id="fq-close" aria-label="Đóng">✕</button></header>
+ <header><div class="fq-title"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><h2 id="fq-batch-title">Tải báo cáo tài chính</h2></div><button id="fq-close" aria-label="Đóng hoặc hủy tải">✕</button></header>
  <fieldset><div class="fq-body">
- <div class="fq-line"><strong id="fq-total"></strong><div class="fq-actions"><button id="fq-all">Chọn tất cả</button><button id="fq-clear">Bỏ chọn mã</button></div></div>
- <input id="fq-search" type="search" autofocus aria-label="Tìm mã hoặc tên công ty" placeholder="Tìm tên công ty hoặc nhập nhiều mã, ví dụ FPT, MBB">
- <div class="fq-grid" id="fq-symbols" role="group" aria-label="Mã cổ phiếu"></div>
+ <div class="fq-layout">
+ <div id="fq-rail" role="group" aria-label="Lọc theo ngành"></div>
+ <div class="fq-main">
+ <select id="fq-mobile" aria-label="Lọc theo ngành"></select>
+ <div class="fq-tools"><div class="fq-searchbox"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="fq-search" type="search" aria-label="Tìm mã, công ty hoặc ngành" placeholder="Tìm ngành, công ty hoặc nhập FPT, MBB"></div><button id="fq-all">Chọn tất cả</button></div>
+ <div id="fq-symbols" role="group" aria-label="Mã cổ phiếu"></div>
+ </div></div>
+ <div class="fq-picked"><button type="button" id="fq-total" title="Xem các mã đã chọn"></button><div id="fq-preview"></div><button id="fq-clear">Xóa tất cả</button></div>
  <div id="fq-price" hidden>
- <div class="fq-actions"><button id="fq-m1">1 tháng</button><button id="fq-m3">3 tháng</button><button id="fq-m6">6 tháng</button><button id="fq-m12">1 năm</button><button id="fq-m36">3 năm</button><button id="fq-m60">5 năm</button></div>
+ <div class="fq-actions"><strong>Khoảng thời gian</strong><button id="fq-m1">1 tháng</button><button id="fq-m3">3 tháng</button><button id="fq-m6">6 tháng</button><button id="fq-m12">1 năm</button><button id="fq-m36">3 năm</button><button id="fq-m60">5 năm</button></div>
  <div class="fq-dates"><label>Từ ngày<input type="date" id="fq-from"></label><label>Đến ngày<input type="date" id="fq-to"></label><label>Định dạng<select id="fq-format"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option></select></label></div>
- <div class="fq-actions"><label><input type="checkbox" checked id="fq-open">Mở cửa</label><label><input type="checkbox" checked id="fq-high">Cao nhất</label><label><input type="checkbox" checked id="fq-low">Thấp nhất</label><label><input type="checkbox" checked id="fq-close-price">Đóng cửa</label><label><input type="checkbox" checked id="fq-volume">Khối lượng</label></div>
- <small>Mỗi dòng là một phiên của một mã. Giá tính bằng đồng, khối lượng tính bằng cổ phiếu. Phiên hôm nay có thể chưa chốt. Chọn CSV nếu tải trên 60.000 dòng.</small>
+ <div class="fq-actions fq-fields"><strong>Dữ liệu</strong><label><input type="checkbox" checked id="fq-open">Mở cửa</label><label><input type="checkbox" checked id="fq-high">Cao nhất</label><label><input type="checkbox" checked id="fq-low">Thấp nhất</label><label><input type="checkbox" checked id="fq-close-price">Đóng cửa</label><label><input type="checkbox" checked id="fq-volume">Khối lượng</label></div>
+ <small>Giá theo đồng · Khối lượng theo cổ phiếu · Phiên hôm nay có thể chưa chốt. Trên 60.000 dòng, chọn CSV.</small>
  </div>
  <div id="fq-fin"><div class="fq-line"><strong>Kỳ báo cáo</strong><div class="fq-actions"><button id="fq-quarter">Theo quý</button><button id="fq-year">Theo năm</button><button id="fq-recent"></button><button id="fq-reset">Bỏ chọn kỳ</button></div></div>
  <div class="fq-grid" id="fq-periods" role="group" aria-label="Kỳ báo cáo"></div>
@@ -226,7 +283,11 @@ function setupBatchExport(){
  const columns=()=>fields.filter(k=>$(k==='close'?'fq-close-price':'fq-'+k).checked);
  const iso=d=>d.toISOString().slice(0,10);
  const today=()=>iso(new Date(Date.now()+7*3600000));
+ function highlightMonths(months){
+  for(const n of [1,3,6,12,36,60])$('fq-m'+n).setAttribute('aria-pressed',String(months===n));
+ }
  function range(months){
+  highlightMonths(months);
   const d=new Date(today()+'T00:00:00Z'),day=d.getUTCDate();
   to.value=to.max=from.max=today();
   d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);
@@ -241,14 +302,14 @@ function setupBatchExport(){
   companies=(list?.length?list:state.companies).filter(c=>/^[A-Z0-9]{3,10}$/.test(c.symbol));
   const code=$('market-symbol').textContent.trim();
   selected=new Set(companies.some(c=>c.symbol===code)?[code]:[]);
-  search.value='';
+  prepareList();
   if(!to.value)range(12);
   else from.max=to.max=today();
   symbols();dialog.showModal();dialog.scrollTop=0;
  }
  $('fq-top-open').onclick=$('fq-price-open').onclick=$('fq-board-open').onclick=openPrices;
  for(const n of [1,3,6,12,36,60])$('fq-m'+n).onclick=()=>range(n);
- $('fq-price').onchange=summary;
+ $('fq-price').onchange=e=>{if(e?.target===from||e?.target===to)highlightMonths(0);summary();};
  function priceSummary(){
   const reason=!from.value||!to.value?'Chọn đủ hai ngày.':from.value>to.value?'Ngày bắt đầu phải trước hoặc trùng ngày kết thúc.':to.value>today()?'Ngày kết thúc không được sau hôm nay.':!columns().length?'Chọn ít nhất một cột dữ liệu.':'';
   $('fq-count').textContent=selected.size+' mã · '+columns().length+' chỉ tiêu';
@@ -301,7 +362,6 @@ function setupBatchExport(){
   finally{job=null;dialog.querySelector('fieldset').disabled=false;$('fq-close').textContent='✕';save.disabled=false;}
  }
  function summary(){
-  $('fq-total').textContent='Đã chọn '+selected.size+' mã';
   if(pricing)return priceSummary();
   $('fq-count').textContent=selected.size+' mã · '+periods.size+' '+(mode==='year'?'năm':'quý');
   save.disabled=!selected.size||!periods.size;
@@ -311,14 +371,83 @@ function setupBatchExport(){
  function tick(value,title,checked){
   return '<label title="'+esc(title)+'"><input type="checkbox" value="'+esc(value)+'" '+(checked?'checked':'')+'>'+esc(label(value))+'</label>';
  }
- function symbols(){
-  const q=normCompanyLookup(search.value),tokens=q.split(' ');
-  visible=companies.filter(c=>!q||c.symbol.toLowerCase().includes(q)||tokens.includes(c.symbol.toLowerCase())||normCompanyLookup(c.name).includes(q));
-  $('fq-symbols').innerHTML=visible.map(c=>tick(c.symbol,c.name,selected.has(c.symbol))).join('')||'<small>Không tìm thấy mã.</small>';
-  $('fq-all').textContent=q?'Chọn '+visible.length+' kết quả':'Chọn tất cả';
-  $('fq-all').disabled=!visible.length;
-  summary();
+ let scope='all',groups=[],members=new Map(),lookup=new Map(),watched=new Set();
+ const rail=$('fq-rail'),mobile=$('fq-mobile'),grid=$('fq-symbols');
+ function prepareList(){
+  scope='all';search.value='';
+  watched=new Set(window.FinancialMarket?.exportWatch?.()||[]);
+  const byIndustry=new Map();
+  members=new Map();lookup=new Map();
+  for(const c of companies){
+   const group=window.FinancialMarket?.exportSector?.(c.symbol)||'Khác';
+   if(!byIndustry.has(group))byIndustry.set(group,[]);
+   byIndustry.get(group).push(c);
+   members.set(c.symbol,group);
+   lookup.set(c.symbol,normCompanyLookup([c.symbol,c.name,group].join(' ')));
+  }
+  const current=members.get([...selected][0]);
+  groups=[...byIndustry].sort(([a,x],[b,y])=>Number(b===current)-Number(a===current)||y.length-x.length||a.localeCompare(b,'vi'));
+  for(const [,rows] of groups)rows.sort((a,b)=>a.symbol.localeCompare(b.symbol));
+  rail.scrollTop=0;grid.scrollTop=0;
  }
+ function choices(){
+  const options=[['all','Tất cả mã',companies.length],['picked','Đã chọn',selected.size],['watch','Đang theo dõi',companies.filter(c=>watched.has(c.symbol)).length],...groups.map(([name,rows])=>[name,name,rows.length])];
+  const offset=rail.scrollTop,focus=rail.contains(document.activeElement);
+  rail.innerHTML=options.map(([key,name,count],i)=>{
+   const n=i<3?0:groups[i-3][1].filter(c=>selected.has(c.symbol)).length;
+   return (i===3?'<small>NHÓM NGÀNH</small>':'')+'<button type="button" data-group="'+esc(key)+'" aria-pressed="'+(key===scope)+'"><span>'+esc(name)+'</span><b>'+(n?n+'/':'')+count+'</b></button>';
+  }).join('');
+  rail.scrollTop=offset;
+  if(focus)rail.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  mobile.innerHTML=options.map(([key,name,count])=>'<option value="'+esc(key)+'">'+esc(name)+' ('+count+')</option>').join('');
+  mobile.value=scope;
+ }
+ function symbols(reset=false){
+  const q=normCompanyLookup(search.value),tokens=q.split(' ');
+  const asCodes=tokens.length>0&&tokens.every(x=>/^[a-z0-9]{3}$/.test(x))&&tokens.some(x=>members.has(x.toUpperCase()));
+  const aliases={bank:'ngan hang',nh:'ngan hang',bds:'bat dong san',ck:'chung khoan',kcn:'khu cong nghiep',cntt:'cong nghe'};
+  const query=aliases[q]||q;
+  const byGroup=groups.find(([name])=>normCompanyLookup(name)===query);
+  visible=companies.filter(c=>{
+   if(scope==='picked'&&!selected.has(c.symbol)||scope==='watch'&&!watched.has(c.symbol))return false;
+   if(!['all','picked','watch'].includes(scope)&&members.get(c.symbol)!==scope)return false;
+   if(byGroup)return members.get(c.symbol)===byGroup[0];
+   return asCodes?tokens.includes(c.symbol.toLowerCase()):query.split(' ').every(t=>lookup.get(c.symbol).includes(t));
+  });
+  const hits=new Set(visible.map(c=>c.symbol));
+  const old=grid.scrollTop;
+  grid.innerHTML=groups.map(([name,rows],i)=>{
+   const found=rows.filter(c=>hits.has(c.symbol));
+   if(!found.length)return '';
+   return '<section><div class="fq-group"><strong>'+esc(name)+'</strong><span>'+found.length+' mã</span><button type="button" data-pick="'+i+'">'+(found.every(c=>selected.has(c.symbol))?'Bỏ nhóm':'Chọn nhóm')+'</button></div><div class="fq-codes">'+found.map(c=>tick(c.symbol,c.name,selected.has(c.symbol))).join('')+'</div></section>';
+  }).join('')||'<div class="fq-empty">'+(q?'Không tìm thấy mã phù hợp.':scope==='picked'?'Chưa chọn mã nào.':scope==='watch'?'Chưa có mã theo dõi trong danh sách này.':'Chưa có dữ liệu.')+'<button type="button" data-back="all">Xem tất cả mã</button></div>';
+  grid.scrollTop=reset?0:old;
+  $('fq-all').textContent=(q||scope!=='all'?'Chọn '+visible.length+' mã':'Chọn tất cả');
+  $('fq-all').disabled=!visible.length||visible.every(c=>selected.has(c.symbol));
+  $('fq-clear').disabled=!selected.size;
+  $('fq-total').textContent='Đã chọn '+selected.size+' mã';
+  $('fq-total').setAttribute('aria-pressed',String(scope==='picked'));
+  $('fq-preview').innerHTML=[...selected].slice(0,5).map(code=>'<button type="button" data-remove="'+esc(code)+'" aria-label="Bỏ '+esc(code)+'">'+esc(code)+' ×</button>').join('')+(selected.size>5?'<button type="button" data-more="yes">+'+(selected.size-5)+'</button>':'');
+  choices();summary();
+ }
+ function filterBy(key){scope=key;if(key==='all'||key==='picked')rail.scrollTop=0;search.value='';symbols(true);}
+ rail.onclick=e=>{const b=e.target.closest('[data-group]');if(b)filterBy(b.dataset.group);};
+ mobile.onchange=()=>filterBy(mobile.value);
+ $('fq-total').onclick=()=>filterBy(scope==='picked'?'all':'picked');
+ $('fq-preview').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.more)return filterBy('picked');
+  selected.delete(b.dataset.remove);symbols();
+ };
+ grid.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.back)return filterBy('all');
+  const codes=visible.filter(c=>members.get(c.symbol)===groups[Number(b.dataset.pick)][0]).map(c=>c.symbol);
+  const remove=codes.every(k=>selected.has(k));
+  for(const k of codes)remove?selected.delete(k):selected.add(k);
+  symbols();
+  grid.querySelector('[data-pick="'+b.dataset.pick+'"]')?.focus({preventScroll:true});
+ };
  function dates(reset){
   const quarter=mode==='quarter',data=quarter?bundle.quarterly:bundle;
   const available=sorted((data?.sections||[]).filter(s=>reports.includes(s.id)).flatMap(s=>s.periods));
@@ -337,12 +466,13 @@ function setupBatchExport(){
   $('fq-fin').hidden=false;$('fq-price').hidden=true;
   bundle=state.bundle;fallback=state.fallback;companies=state.companies;
   mode=state.mode;reports=[...state.reports];selected=new Set([bundle.symbol]);periods=new Set(state.years);
-  search.value='';symbols();dates(false);dialog.showModal();dialog.scrollTop=0;
+  prepareList();symbols();dates(false);dialog.showModal();dialog.scrollTop=0;
  };
- search.oninput=symbols;
+ search.oninput=()=>symbols(true);
  $('fq-all').onclick=()=>{visible.forEach(c=>selected.add(c.symbol));symbols();};
  $('fq-clear').onclick=()=>{selected.clear();symbols();};
- $('fq-symbols').onchange=({target:t})=>{if(t.checked)selected.add(t.value);else selected.delete(t.value);summary();};
+ $('fq-symbols').onchange=({target:t})=>{if(t.checked)selected.add(t.value);else selected.delete(t.value);symbols();
+  grid.querySelector('input[value="'+t.value+'"]')?.focus({preventScroll:true});};
  $('fq-periods').onchange=({target:t})=>{
   const p=mode==='year'?Number(t.value):t.value;
   if(t.checked&&periods.size>=(mode==='year'?10:40)){t.checked=false;result.textContent='Đã đạt giới hạn kỳ. Hãy bỏ bớt một kỳ.';return;}
