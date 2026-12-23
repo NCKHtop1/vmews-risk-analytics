@@ -2687,7 +2687,7 @@ body{background:var(--fq-ui-paper);color:var(--fq-ui-ink)}
 </section>
 
 <div id="breaking-news-ticker" class="breaking-news-ticker" aria-live="polite" hidden><span class="breaking-news-label">TIN NỔI BẬT</span><div class="breaking-news-viewport"><div id="breaking-news-track" class="breaking-news-track"></div></div><span id="breaking-news-updated" class="breaking-news-updated"></span></div>
-<div class="market-grid" id="market-stock-view" role="tabpanel" aria-label="Cổ phiếu và tin tức thị trường"><div class="market-price"><div class="price-head"><div><h3 id="market-symbol">MBB</h3><span id="quote-price">Đang tải giá…</span><span id="quote-change"></span><span id="quote-freshness" class="market-freshness" hidden></span></div><button id="watch-toggle" type="button" aria-pressed="false">☆ Theo dõi</button></div><p id="quote-time" class="market-subtitle"></p><div class="native-chart-heading"><span id="native-chart-title">Biểu đồ FinQuery · MBB</span><span>Dữ liệu thị trường của FinQuery</span></div>
+<div class="market-grid" id="market-stock-view" role="tabpanel" aria-label="Cổ phiếu và tin tức thị trường"><div class="market-price"><div class="price-head"><div><h3 id="market-symbol">MBB</h3><span id="quote-price">Đang tải giá…</span><span id="quote-change"></span><span id="quote-freshness" class="market-freshness" hidden></span></div><button id="fq-price-open" type="button">↓ Tải dữ liệu giá</button><button id="watch-toggle" type="button" aria-pressed="false">☆ Theo dõi</button></div><p id="quote-time" class="market-subtitle"></p><div class="native-chart-heading"><span id="native-chart-title">Biểu đồ FinQuery · MBB</span><span>Dữ liệu thị trường của FinQuery</span></div>
 <div class="market-view-tabs" role="tablist" aria-label="Chế độ biểu đồ">
 <button type="button" class="active" data-market-view="price" role="tab" aria-selected="true">Giá & kỹ thuật</button>
 <button type="button" data-market-view="peers" role="tab" aria-selected="false">So sánh cổ phiếu ngành</button>
@@ -2784,7 +2784,7 @@ body{background:var(--fq-ui-paper);color:var(--fq-ui-ink)}
 </div>
 <div class="news-filter-row"><label for="news-mode">Bộ lọc</label><select id="news-mode"><option value="company">Theo doanh nghiệp</option><option value="watchlist">Theo dõi</option><option value="new">Mới từ lần xem trước</option><option value="vietnam">Kinh tế Việt Nam</option><option value="sbv">NHNN & tiền tệ Việt Nam</option><option value="global">Kinh tế quốc tế</option><option value="impact">Tin đáng chú ý</option><option value="all">Tất cả tin kinh tế</option><option value="finance">Tài chính</option><option value="market">Thị trường</option><option value="rates">Lãi suất</option><option value="stocks">Chứng khoán</option><option value="banking">Ngân hàng</option><option value="investment">Đầu tư</option><option value="macro">Vĩ mô</option></select></div>
 <p id="news-status" class="market-subtitle"></p><div id="news-intelligence-summary" class="news-intelligence-summary" aria-label="Tổng hợp bản tin và góc nhìn"></div><div id="news-list"></div></aside></div>
-<section class="market-board" aria-label="Bảng giá cổ phiếu HOSE"><div class="market-top"><div class="market-board-title-row"><h3>Bảng giá HOSE · Nhóm chính và thanh khoản</h3><button class="term-info-button" type="button" data-info-key="universe-tiers" aria-label="Giải thích Core, Liquid và Discovery">i</button></div><span id="market-count" class="market-subtitle"></span></div><div class="market-toolbar"><input id="market-filter" type="search" placeholder="Tìm mã hoặc doanh nghiệp" aria-label="Lọc bảng giá"><label><input id="watch-only" type="checkbox">Đang theo dõi</label><label>Phạm vi <select id="market-universe-filter"><option value="all">Nhóm chính và thanh khoản</option><option value="CORE">Nhóm chính</option><option value="LIQUID">Nhóm thanh khoản</option></select></label><label>Sắp xếp <select id="market-sort"><option value="symbol">Mã A–Z</option><option value="change">Tăng giá nhiều nhất</option></select></label></div><div class="market-table-wrap"><table class="market-table"><thead><tr><th>Theo dõi</th><th>Mã</th><th>Giá (đ)</th><th>Tham chiếu</th><th>Thay đổi</th><th>Khối lượng (CP)</th><th>Động lực / hệ số <button class="term-info-button term-info-inline" type="button" data-info-key="market-driver" aria-label="Giải thích Động lực và hệ số">i</button></th><th>Cập nhật</th></tr></thead><tbody id="market-rows"></tbody></table></div></section>
+<section class="market-board" aria-label="Bảng giá cổ phiếu HOSE"><div class="market-top"><div class="market-board-title-row"><h3>Bảng giá HOSE · Nhóm chính và thanh khoản</h3><button class="term-info-button" type="button" data-info-key="universe-tiers" aria-label="Giải thích Core, Liquid và Discovery">i</button></div><button id="fq-board-open" type="button">↓ Tải dữ liệu giá</button><span id="market-count" class="market-subtitle"></span></div><div class="market-toolbar"><input id="market-filter" type="search" placeholder="Tìm mã hoặc doanh nghiệp" aria-label="Lọc bảng giá"><label><input id="watch-only" type="checkbox">Đang theo dõi</label><label>Phạm vi <select id="market-universe-filter"><option value="all">Nhóm chính và thanh khoản</option><option value="CORE">Nhóm chính</option><option value="LIQUID">Nhóm thanh khoản</option></select></label><label>Sắp xếp <select id="market-sort"><option value="symbol">Mã A–Z</option><option value="change">Tăng giá nhiều nhất</option></select></label></div><div class="market-table-wrap"><table class="market-table"><thead><tr><th>Theo dõi</th><th>Mã</th><th>Giá (đ)</th><th>Tham chiếu</th><th>Thay đổi</th><th>Khối lượng (CP)</th><th>Động lực / hệ số <button class="term-info-button term-info-inline" type="button" data-info-key="market-driver" aria-label="Giải thích Động lực và hệ số">i</button></th><th>Cập nhật</th></tr></thead><tbody id="market-rows"></tbody></table></div></section>
 </section>
 <section id="macro" class="macro-section is-collapsed" aria-label="Biểu đồ vĩ mô và ESG doanh nghiệp">
 <div class="macro-head">
@@ -2915,6 +2915,16 @@ const sheets=groups.map(([name,sections])=>{const rows=[];const add=(values,styl
 add([`${data.symbol} - ${data.name||data.symbol}`],1);add([name==='Chi_so'?'CHỈ SỐ TÀI CHÍNH':'Đơn vị: triệu đồng']);add([]);add(['CHỈ TIÊU',...years.map(p=>String(p).includes('-Q')?'Q'+String(p).at(-1)+'/'+String(p).slice(0,4):p)],2);
 for(const section of sections){add([section.name.toUpperCase(),...years.map(()=>null)],2);for(const row of section.rows){let label=row.label;if(row.unit&&(row.unit!=='triệu đồng'||['ratios','derived_ratios'].includes(section.id))&&!label.toLowerCase().includes(row.unit.toLowerCase()))label+=` (${row.unit})`;add([label,...years.map(y=>row.values[String(y)]??null)],[row.bold?2:3,...years.map(()=>['đồng/cp','cổ phiếu'].includes(row.unit)?5:row.bold?6:4)]);}}
 return [name,`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="${ns}"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="1" ySplit="4" topLeftCell="B5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="22"/><cols><col min="1" max="1" width="82" customWidth="1"/><col min="2" max="${years.length+1}" width="20" customWidth="1"/></cols><sheetData>${rows.join('')}</sheetData><mergeCells count="2"><mergeCell ref="A1:${col(years.length)}1"/><mergeCell ref="A2:${col(years.length)}2"/></mergeCells><pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`];});
+return pack(sheets);
+}
+function prices(headers,rows){
+ const body=[headers,...rows].map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>{
+  const ref=col(j)+(i+1);
+  return typeof v==='number'?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" s="'+(i?0:1)+'" t="inlineStr"><is><t>'+xml(v)+'</t></is></c>';
+ }).join('')+'</row>').join('');
+ return pack([['Gia',`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="7" width="24" customWidth="1"/></cols><sheetData>${body}</sheetData><autoFilter ref="A1:${col(headers.length-1)}${rows.length+1}"/></worksheet>`]]);
+}
+function pack(sheets){
 return zip([
 ['[Content_Types].xml',`<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
 ['_rels/.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
@@ -2922,7 +2932,7 @@ return zip([
 ['xl/_rels/workbook.xml.rels',`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
 ['xl/styles.xml',styles],...sheets.map(([,s],i)=>[`xl/worksheets/sheet${i+1}.xml`,s])]);
 }
-root.FinancialXlsx={workbook,zip};if(typeof module!=='undefined')module.exports=root.FinancialXlsx;
+root.FinancialXlsx={workbook,zip,prices};if(typeof module!=='undefined')module.exports=root.FinancialXlsx;
 })(typeof window==='undefined'?globalThis:window);
 </script><script>/* Formula definitions are generated from config/derived_metrics.json by build_cdn.py. */
 (function(root){'use strict';
@@ -4206,7 +4216,7 @@ function openMarketChart(symbol,companies){
  const url=new URL(location.href);url.searchParams.set('symbol',state.symbol);url.hash='market';history.replaceState(null,'',url);
  return true;
 }
-window.FinancialMarket={refresh,select:selectMarketSymbol,openChart:openMarketChart,context(){const all=(state.news?.items||[]).slice().sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),items=strictCompanyNews(all,state.symbol,15),marketNews=sectorNews(all,state.symbol,40),quote=(state.priceOnlyMode||quoteStale(state.quotes[state.symbol]))?null:(state.quotes[state.symbol]||null),scan=window.FinTechnicalScanner?.context?.()||null;return{symbol:state.symbol,universeTier:tierFor(state.symbol),quote,quoteBundleSourceTime:state.quoteBundleSourceTime||null,quoteBundleCheckedAt:state.quoteBundleCheckedAt||null,driver:state.drivers?.symbols?.[state.symbol]||null,market:{generatedAt:state.drivers?.generatedAt||null,medianChangePct:state.drivers?.marketMedianChangePct??null},technical:chartController?.technicalContext?.()||null,scanner:scan&&(!state.quoteBundleSourceTime||String(scan.sourceTime)===String(state.quoteBundleSourceTime))?scan:null,news:items,sectorNews:marketNews,marketNews,dailyBrief:state.news?.dailyBrief||null,viewpointSentiment:state.news?.viewpointSentiment||null,newsCheckedAt:state.news?.checkedAt||null,newsLiveFallback:Boolean(state.news?.liveFallback)};},alertContext(){return{symbol:state.symbol,companies:state.companies.map(c=>({symbol:c.symbol,name:c.name,tier:c.tier})),quotes:state.quotes,watch:[...watch]};},registerInsights(api){api?.attachChart?.(chartController);api?.select?.(state.symbol);},newsScore:(item,symbol)=>companyNewsScore(item,symbol||state.symbol)};
+window.FinancialMarket={exportCompanies:()=>state.companies.slice(),refresh,select:selectMarketSymbol,openChart:openMarketChart,context(){const all=(state.news?.items||[]).slice().sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),items=strictCompanyNews(all,state.symbol,15),marketNews=sectorNews(all,state.symbol,40),quote=(state.priceOnlyMode||quoteStale(state.quotes[state.symbol]))?null:(state.quotes[state.symbol]||null),scan=window.FinTechnicalScanner?.context?.()||null;return{symbol:state.symbol,universeTier:tierFor(state.symbol),quote,quoteBundleSourceTime:state.quoteBundleSourceTime||null,quoteBundleCheckedAt:state.quoteBundleCheckedAt||null,driver:state.drivers?.symbols?.[state.symbol]||null,market:{generatedAt:state.drivers?.generatedAt||null,medianChangePct:state.drivers?.marketMedianChangePct??null},technical:chartController?.technicalContext?.()||null,scanner:scan&&(!state.quoteBundleSourceTime||String(scan.sourceTime)===String(state.quoteBundleSourceTime))?scan:null,news:items,sectorNews:marketNews,marketNews,dailyBrief:state.news?.dailyBrief||null,viewpointSentiment:state.news?.viewpointSentiment||null,newsCheckedAt:state.news?.checkedAt||null,newsLiveFallback:Boolean(state.news?.liveFallback)};},alertContext(){return{symbol:state.symbol,companies:state.companies.map(c=>({symbol:c.symbol,name:c.name,tier:c.tier})),quotes:state.quotes,watch:[...watch]};},registerInsights(api){api?.attachChart?.(chartController);api?.select?.(state.symbol);},newsScore:(item,symbol)=>companyNewsScore(item,symbol||state.symbol)};
 document.querySelectorAll('[data-market-view]').forEach(btn=>btn.addEventListener('click',()=>setMarketView(btn.dataset.marketView)));
 $('watch-toggle').addEventListener('click',()=>toggleWatch(state.symbol));$('market-rows').addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG'||!img.closest('.ticker-logo'))return;const stage=Number(img.dataset.logoStage||0);if(stage===0&&img.dataset.logoAlt){img.dataset.logoStage='1';img.src=img.dataset.logoAlt;return;}if(stage===1&&img.dataset.logoAlt2){img.dataset.logoStage='2';img.src=img.dataset.logoAlt2;return;}if(stage<=2&&img.dataset.logoPlaceholder){img.dataset.logoStage='3';img.src=img.dataset.logoPlaceholder;return;}img.hidden=true;},true);$('market-rows').addEventListener('click',e=>{const star=e.target.closest('[data-watch]'),ticker=e.target.closest('[data-market-symbol]'),driver=e.target.closest('[data-driver]');if(star)toggleWatch(star.dataset.watch);if(driver){state.driverOpen=state.driverOpen===driver.dataset.driver?'':driver.dataset.driver;board();return;}if(ticker){const symbol=ticker.dataset.marketSymbol,company=state.companies.find(x=>x.symbol===symbol);if(company?.tier&&company.tier!=='CORE'){openForecastSymbol(symbol);return;}$('ticker').value=symbol;$('company-form').requestSubmit();}});$('market-filter').addEventListener('input',board);$('market-universe-filter')?.addEventListener('change',e=>{state.universeFilter=e.target.value;board();});$('watch-only').addEventListener('change',e=>{state.watchOnly=e.target.checked;board();});$('market-sort').addEventListener('change',e=>{state.sort=e.target.value;board();});$('market-refresh')?.addEventListener('click',()=>{refresh();window.FinInsights?.reload?.();window.FinTechnicalScanner?.refresh?.();if(state.symbol)chartController.load(true);});$('news-mode').addEventListener('change',e=>{state.newsMode=e.target.value;localStorage.setItem('finquery-news-mode',state.newsMode);news();});document.querySelectorAll('[data-news-tab]').forEach(btn=>btn.addEventListener('click',()=>{state.newsMode=btn.dataset.newsTab;localStorage.setItem('finquery-news-mode',state.newsMode);news();}));syncNewsAlertButton();
 
@@ -9657,6 +9667,13 @@ function setupBatchExport(){
  dialog.setAttribute('aria-labelledby','fq-batch-title');
  dialog.innerHTML=`
  <style>
+ #fq-price-open,#fq-board-open{background:#1556bd;color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:none;border-radius:9px;padding:10px 14px}
+ #fq-price-open:hover,#fq-board-open:hover{background:#103f90}
+ #fq-batch [hidden]{display:none!important}
+ #fq-price:not([hidden]),#fq-fin:not([hidden]){display:grid;gap:12px}
+ #fq-batch .fq-dates{display:flex;gap:8px;flex-wrap:wrap}
+ #fq-batch .fq-dates label{display:grid;flex:1 1 130px;min-width:0;gap:5px;color:#415673;background:white}
+ #fq-batch .fq-dates input,#fq-batch .fq-dates select{width:100%;min-width:0;padding:3px;border:0;color:#172b49;font:inherit;background:white}
  #fq-batch-open{width:100%;padding:11px;margin-top:8px;background:#eff5ff;border:1px solid #cddffc;color:#1856ad;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}
  #fq-batch-open:hover{background:#deebff}
  #fq-batch-open:disabled{opacity:.55;cursor:default}
@@ -9686,16 +9703,103 @@ function setupBatchExport(){
  <div class="fq-line"><strong id="fq-total"></strong><div class="fq-actions"><button id="fq-all">Chọn tất cả</button><button id="fq-clear">Bỏ chọn mã</button></div></div>
  <input id="fq-search" type="search" autofocus aria-label="Tìm mã hoặc tên công ty" placeholder="Tìm tên công ty hoặc nhập nhiều mã, ví dụ FPT, MBB">
  <div class="fq-grid" id="fq-symbols" role="group" aria-label="Mã cổ phiếu"></div>
- <div class="fq-line"><strong>Kỳ báo cáo</strong><div class="fq-actions"><button id="fq-quarter">Theo quý</button><button id="fq-year">Theo năm</button><button id="fq-recent"></button><button id="fq-reset">Bỏ chọn kỳ</button></div></div>
+ <div id="fq-price" hidden>
+ <div class="fq-actions"><button id="fq-m1">1 tháng</button><button id="fq-m3">3 tháng</button><button id="fq-m6">6 tháng</button><button id="fq-m12">1 năm</button><button id="fq-m36">3 năm</button><button id="fq-m60">5 năm</button></div>
+ <div class="fq-dates"><label>Từ ngày<input type="date" id="fq-from"></label><label>Đến ngày<input type="date" id="fq-to"></label><label>Định dạng<select id="fq-format"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option></select></label></div>
+ <div class="fq-actions"><label><input type="checkbox" checked id="fq-open">Mở cửa</label><label><input type="checkbox" checked id="fq-high">Cao nhất</label><label><input type="checkbox" checked id="fq-low">Thấp nhất</label><label><input type="checkbox" checked id="fq-close-price">Đóng cửa</label><label><input type="checkbox" checked id="fq-volume">Khối lượng</label></div>
+ <small>Mỗi dòng là một phiên của một mã. Giá tính bằng đồng, khối lượng tính bằng cổ phiếu. Phiên hôm nay có thể chưa chốt. Chọn CSV nếu tải trên 60.000 dòng.</small>
+ </div>
+ <div id="fq-fin"><div class="fq-line"><strong>Kỳ báo cáo</strong><div class="fq-actions"><button id="fq-quarter">Theo quý</button><button id="fq-year">Theo năm</button><button id="fq-recent"></button><button id="fq-reset">Bỏ chọn kỳ</button></div></div>
  <div class="fq-grid" id="fq-periods" role="group" aria-label="Kỳ báo cáo"></div>
- <small id="fq-info"></small>
+ <small id="fq-info"></small></div>
  </div></fieldset>
  <footer><div id="fq-result" role="status"></div><strong id="fq-count"></strong><button id="fq-save"></button></footer>`;
  document.body.append(dialog);
  let selected,periods,mode,reports,bundle,companies,visible,job,fallback;
  const result=$('fq-result'), save=$('fq-save'), search=$('fq-search');
+ const from=$('fq-from'),to=$('fq-to'),format=$('fq-format');
+ let pricing=false;
+ const fields=['open','high','low','close','volume'];
+ const columns=()=>fields.filter(k=>$(k==='close'?'fq-close-price':'fq-'+k).checked);
+ const iso=d=>d.toISOString().slice(0,10);
+ const today=()=>iso(new Date(Date.now()+7*3600000));
+ function range(months){
+  const d=new Date(today()+'T00:00:00Z'),day=d.getUTCDate();
+  to.value=to.max=from.max=today();
+  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);
+  d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
+  from.value=iso(d);summary();
+ }
+ function openPrices(){
+  pricing=true;
+  $('fq-batch-title').textContent='Tải dữ liệu giá';
+  $('fq-fin').hidden=true;$('fq-price').hidden=false;
+  const list=window.FinancialMarket?.exportCompanies?.();
+  companies=(list?.length?list:state.companies).filter(c=>/^[A-Z0-9]{3,10}$/.test(c.symbol));
+  const code=$('market-symbol').textContent.trim();
+  selected=new Set(companies.some(c=>c.symbol===code)?[code]:[]);
+  search.value='';
+  if(!to.value)range(12);
+  else from.max=to.max=today();
+  symbols();dialog.showModal();dialog.scrollTop=0;
+ }
+ $('fq-price-open').onclick=$('fq-board-open').onclick=openPrices;
+ for(const n of [1,3,6,12,36,60])$('fq-m'+n).onclick=()=>range(n);
+ $('fq-price').onchange=summary;
+ function priceSummary(){
+  const reason=!from.value||!to.value?'Chọn đủ hai ngày.':from.value>to.value?'Ngày bắt đầu phải trước hoặc trùng ngày kết thúc.':to.value>today()?'Ngày kết thúc không được sau hôm nay.':!columns().length?'Chọn ít nhất một cột dữ liệu.':'';
+  $('fq-count').textContent=selected.size+' mã · '+columns().length+' chỉ tiêu';
+  save.disabled=!selected.size||!!reason;
+  save.textContent=format.value==='csv'?'Tải CSV':'Tải Excel';
+  result.textContent=reason;
+ }
+ async function prices(){
+  const queue=[...selected].sort(),keys=columns(),start=from.value,end=to.value;
+  const heads=['Mã','Ngày',...keys.map(k=>({open:'Mở cửa (VND)',high:'Cao nhất (VND)',low:'Thấp nhất (VND)',close:'Đóng cửa (VND)',volume:'Khối lượng (CP)'})[k])];
+  const parts=new Map(),notes=[],csv=format.value==='csv';
+  let done=0,total=0;
+  job=new AbortController();
+  const signal=job.signal;
+  dialog.querySelector('fieldset').disabled=true;save.disabled=true;
+  $('fq-close').textContent='Hủy tải';result.textContent='Đang tải lịch sử giá…';
+  async function worker(){
+   while(queue.length&&!signal.aborted){
+    const code=queue.shift();
+    try{
+     const raw=await window.FinMarketData.get('history/'+code+'.json',{signal,timeout:20000});
+     if(signal.aborted)return;
+     if(raw?.symbol!==code||raw.unit!=='VND'||raw.interval!=='1D'||!Array.isArray(raw.bars))throw Error();
+     const all=window.FinChartMath.cleanBars(raw.bars,false);
+     const bars=all.filter(b=>b.time>=start&&b.time<=end);
+     if(!bars.length){notes.push(code+' — không có phiên trong khoảng đã chọn.');continue;}
+     if(raw.status==='retained')notes.push(code+' — bản đã lưu.');
+     if(all.length!==raw.bars.length)notes.push(code+' — đã lọc phiên trùng hoặc không hợp lệ.');
+     if(start<all[0].time||end>all.at(-1).time)notes.push(code+' — có dữ liệu từ '+bars[0].time+' đến '+bars.at(-1).time+'.');
+     total+=bars.length;
+     const rows=bars.map(b=>[code,b.time,...keys.map(k=>b[k])]);
+     parts.set(code,csv?rows.map(row=>row.join(',')+'\r\n').join(''):rows);
+    }catch{if(!signal.aborted)notes.push(code+' — không tải được lịch sử giá hợp lệ.');}
+    finally{result.textContent='Đã xử lý '+(++done)+'/'+selected.size+' mã · '+total.toLocaleString('vi-VN')+' dòng';}
+   }
+  }
+  try{
+   await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+   if(signal.aborted){result.textContent='Đã hủy tải.';return;}
+   if(!csv&&total>60000){result.textContent='Có '+total.toLocaleString('vi-VN')+' dòng. Chọn CSV để tải toàn bộ hoặc thu hẹp khoảng ngày để tải Excel.';return;}
+   if(total){
+    const ordered=[...parts.keys()].sort().map(k=>parts.get(k));
+    const blob=csv?new Blob(['\uFEFF',heads.join(',')+'\r\n',...ordered],{type:'text/csv;charset=utf-8'}):new Blob([FinancialXlsx.prices(heads,ordered.flat())],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const link=document.createElement('a'),url=URL.createObjectURL(blob);
+    link.href=url;link.download='FinQuery_'+(parts.size===1?[...parts.keys()][0]:parts.size+'_ma')+'_'+start+'_'+end+(csv?'.csv':'.xlsx');
+    dialog.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   }
+   result.textContent=[(total?'Đã tạo tệp':'Không có dữ liệu')+' · '+parts.size+'/'+selected.size+' mã · '+total.toLocaleString('vi-VN')+' dòng',...notes].join('\n');
+  }catch{result.textContent='Không tạo được tệp. Hãy thử CSV hoặc chọn ít mã hơn.';}
+  finally{job=null;dialog.querySelector('fieldset').disabled=false;$('fq-close').textContent='✕';save.disabled=false;}
+ }
  function summary(){
   $('fq-total').textContent='Đã chọn '+selected.size+' mã';
+  if(pricing)return priceSummary();
   $('fq-count').textContent=selected.size+' mã · '+periods.size+' '+(mode==='year'?'năm':'quý');
   save.disabled=!selected.size||!periods.size;
   save.textContent=selected.size>1?'Tải ZIP':'Tải Excel';
@@ -9726,6 +9830,8 @@ function setupBatchExport(){
  }
  open.onclick=()=>{
   if(!state.data||!state.reports.length||state.loading){$('download-status').textContent='Vui lòng chọn doanh nghiệp và nội dung báo cáo trước.';return;}
+  pricing=false;$('fq-batch-title').textContent='Tải báo cáo tài chính';
+  $('fq-fin').hidden=false;$('fq-price').hidden=true;
   bundle=state.bundle;fallback=state.fallback;companies=state.companies;
   mode=state.mode;reports=[...state.reports];selected=new Set([bundle.symbol]);periods=new Set(state.years);
   search.value='';symbols();dates(false);dialog.showModal();dialog.scrollTop=0;
@@ -9747,7 +9853,9 @@ function setupBatchExport(){
  $('fq-close').onclick=close;
  dialog.oncancel=e=>{e.preventDefault();close();};
  save.onclick=async()=>{
-  if(job||!selected.size||!periods.size)return;
+  if(job||!selected.size||save.disabled)return;
+  if(pricing)return prices();
+  if(!periods.size)return;
   job=new AbortController();
   const signal=job.signal,queue=[...selected],years=sorted([...periods]),files=[],notes=[];
   let done=0;
