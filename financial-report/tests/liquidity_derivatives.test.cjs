@@ -10,7 +10,7 @@ const hub=fs.readFileSync(path.join(root,'data-hub.html'),'utf8');
 const build=fs.readFileSync(path.join(root,'scripts/build_cdn.py'),'utf8');
 const fixture={
  schemaVersion:1,asOf:'2026-10-22',
- interbank:{status:'secondary_source_crosschecked',asOf:'2026-10-22',source:'https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang',
+ interbank:{code:'VND_ON',unit:'%/year',status:'secondary_source_crosschecked',asOf:'2026-10-22',source:'https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang',
    crossCheck:'https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248',
    observations:[{date:'2026-10-20',value:3.71},{date:'2026-10-21',value:3.39},{date:'2026-10-22',value:4.31}]},
  derivatives:{source:'https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023563-0.html',months:[
@@ -19,14 +19,14 @@ const fixture={
  ]},
  vbmaSwap:{source:'https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv',status:'awaiting_verified_source',points:[],unit:null,asOf:null}
 };
-function makeEnv(payload=fixture){
+function makeEnv(payload=fixture,manual=[]){
  const nodes=new Map();
  const get=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',disabled:false,addEventListener(name,fn){this['on_'+name]=fn;}});return nodes.get(id);};
- const doc={getElementById:get};
- const ctx={window:{},document:doc,fetch:async()=>({ok:true,json:async()=>payload}),AbortSignal,Date,URL,Intl,Number,String,Math,console};
+ const doc={getElementById:get,addEventListener(type,fn){this[type]=fn;}};
+ const ctx={window:{},document:doc,fetch:async url=>({ok:true,json:async()=>url.includes('on-observations')?{observations:manual}:url.includes('on-mmonvnd')?JSON.parse(fs.readFileSync(path.join(root,'data/on-mmonvnd-history.json'),'utf8')):payload}),AbortSignal,Date,URL,Intl,Number,String,Math,console};
  vm.createContext(ctx);
  vm.runInContext(js,ctx,{timeout:3000});
- return {api:ctx.window.FinLiquidityDerivatives,get};
+ return {api:ctx.window.FinLiquidityDerivatives,get,doc};
 }
 test('real ON and VN30/VN100 charts are part of the primary FinQuery section',()=>{
  assert.match(html,/id="macro-liquidity-overview"/);
@@ -53,12 +53,14 @@ test('interbank ON uses actual dated observations, not VBMA government repo',()=
  const out=get('money-on').innerHTML;
  assert.match(out,/4,31/);
  assert.match(out,/22\/10\/2026/);
- assert.match(out,/0,92 điểm %/);
+ assert.match(out,/0,92 điểm phần trăm/);
  assert.match(out,/<svg/);
- assert.doesNotMatch(out,/stockbiz\.vn|dulieukinhte\.com|Nguồn tham khảo/);
+ assert.match(out,/stockbiz\.vn/);
+ assert.match(out,/dulieukinhte\.com/);
+ assert.match(out,/Kiểm tra lúc/);
  assert.doesNotMatch(out,/vbma\.org\.vn/);
 });
-test('Owner-only manual ON extends crawled dates without creating duplicate days',()=>{
+test('Manual entry form remains restricted to authorized users',()=>{
  const {api,get}=makeEnv();
  api.setData(fixture);
  const result=get('money-on').innerHTML;
@@ -97,7 +99,7 @@ test('unverified ON or missing observations cannot masquerade as valid chart',()
  const other=JSON.parse(JSON.stringify(fixture));
  other.interbank.status='unavailable';
  api.setData(other);
- assert.match(get('money-on').innerHTML,/Chuỗi ON đang chờ cập nhật/);
+ assert.match(get('money-on').innerHTML,/Đang chờ xác minh/);
  assert.doesNotMatch(get('money-on').innerHTML,/<svg/);
 });
 test('URL sanitation and SVG injection gates',()=>{
@@ -226,4 +228,20 @@ test('ON tooltip preserves historical values, not interpolation, on narrow scree
  assert.match(svg,/data-on-left="49"/);
  assert.match(svg,/data-on-right="22"/);
  assert.doesNotMatch(svg,/<circle[^>]*><title>/);
+});
+
+test('Archived and manual ON values never overwrite the transaction series',async()=>{
+ const {api,get,doc}=makeEnv(fixture,[{date:'2026-10-22',value:11.27}]);
+ await new Promise(resolve=>setImmediate(resolve));
+ api.setData(fixture);
+ const show=()=>get('money-on').innerHTML;
+ const choose=value=>doc.change({target:{dataset:{onFilter:'source'},value}});
+ assert.match(show(),/4,31/);
+ assert.doesNotMatch(show(),/11,27/);
+ choose('manual');assert.match(show(),/11,27/);
+ choose('history');assert.match(show(),/MMDaily là chuỗi tham khảo/);
+ choose('market');assert.match(show(),/4,31/);
+ const wrong=JSON.parse(JSON.stringify(fixture));
+ wrong.interbank.code='VND_1W';
+ api.setData(wrong);assert.doesNotMatch(show(),/<svg|4,31/);
 });
