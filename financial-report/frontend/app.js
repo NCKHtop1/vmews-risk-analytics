@@ -158,6 +158,256 @@ async function loadCompany(raw){
  }catch(e){if(ctl.signal.aborted)return;error(`${symbol} chưa tải được báo cáo trong lần này. Hãy bấm Làm mới để thử lại.`);$('data-state').textContent='Chưa tải được';$('availability').textContent='Chưa mở lựa chọn kỳ cho mã này.';$('table-container').innerHTML='<div class="empty-state"><h3>Chưa có báo cáo để tải</h3><p>Thử tải lại hoặc chọn doanh nghiệp khác.</p></div>';$('row-count').textContent='0 chỉ tiêu';$('updated-at').textContent='—';$('summary').textContent='Chưa có báo cáo';}
  finally{if(!ctl.signal.aborted){state.loading=false;$('refresh-data').disabled=false;if(state.data)update();}}
 }
+function setupBatchExport(){
+ const open=document.createElement('button');
+ open.id='fq-batch-open';
+ open.type='button';
+ open.textContent='Tải nhiều mã';
+ open.setAttribute('aria-haspopup','dialog');
+ $('download').after(open);
+ const dialog=document.createElement('dialog');
+ dialog.id='fq-batch';
+ dialog.setAttribute('aria-labelledby','fq-batch-title');
+ dialog.innerHTML=`
+ <style>
+ #fq-price-open,#fq-board-open{background:#1556bd;color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:none;border-radius:9px;padding:10px 14px}
+ #fq-price-open:hover,#fq-board-open:hover{background:#103f90}
+ #fq-batch [hidden]{display:none!important}
+ #fq-price:not([hidden]),#fq-fin:not([hidden]){display:grid;gap:12px}
+ #fq-batch .fq-dates{display:flex;gap:8px;flex-wrap:wrap}
+ #fq-batch .fq-dates label{display:grid;flex:1 1 130px;min-width:0;gap:5px;color:#415673;background:white}
+ #fq-batch .fq-dates input,#fq-batch .fq-dates select{width:100%;min-width:0;padding:3px;border:0;color:#172b49;font:inherit;background:white}
+ #fq-batch-open{width:100%;padding:11px;margin-top:8px;background:#eff5ff;border:1px solid #cddffc;color:#1856ad;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}
+ #fq-batch-open:hover{background:#deebff}
+ #fq-batch-open:disabled{opacity:.55;cursor:default}
+ #fq-batch{box-sizing:border-box;width:min(680px,95vw);max-height:92dvh;border:0;border-radius:18px;padding:0;color:#172b49;background:white;margin:auto;box-shadow:0 20px 80px #03183944;font-size:14px}
+ #fq-batch::backdrop{background:#08193480}
+ #fq-batch fieldset{border:0;padding:0;margin:0;min-width:0}
+ #fq-batch header,#fq-batch footer,#fq-batch .fq-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ #fq-batch header,#fq-batch footer{padding:14px 20px;background:#f6f9fe}
+ #fq-batch h2{margin:0;font-size:19px;color:inherit}
+ #fq-batch button{padding:7px 10px;color:#2054ac;background:#ebf2ff;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+ #fq-batch button:disabled{opacity:.5;cursor:default}
+ #fq-batch .fq-body{padding:16px 20px;display:grid;gap:12px}
+ #fq-batch input[type=search]{width:100%;padding:11px;border:1px solid #cedaea;border-radius:9px;background:white;color:inherit;font:inherit}
+ #fq-batch .fq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;max-height:175px;overflow:auto;padding:2px}
+ #fq-batch label{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #dfe6f0;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:inherit}
+ #fq-batch label:has(:checked){border-color:#85aff8;background:#edf5ff;color:#104ea8}
+ #fq-batch input[type=checkbox]{appearance:auto;display:block;position:static;opacity:1;width:16px;height:16px;margin:0;accent-color:#165dcc}
+ #fq-batch .fq-actions{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+ #fq-batch #fq-save{background:#145aca;color:white;padding:11px 18px}
+ #fq-batch small{display:block;color:#536882;font-size:12px;line-height:1.55}
+ #fq-batch #fq-result{max-height:110px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;width:100%;font-size:13px}
+ #fq-batch #fq-result:empty{display:none}
+ #fq-batch footer{position:sticky;bottom:0;border-top:1px solid #dee7f3}
+ </style>
+ <header><h2 id="fq-batch-title">Tải báo cáo tài chính</h2><button id="fq-close" aria-label="Đóng">✕</button></header>
+ <fieldset><div class="fq-body">
+ <div class="fq-line"><strong id="fq-total"></strong><div class="fq-actions"><button id="fq-all">Chọn tất cả</button><button id="fq-clear">Bỏ chọn mã</button></div></div>
+ <input id="fq-search" type="search" autofocus aria-label="Tìm mã hoặc tên công ty" placeholder="Tìm tên công ty hoặc nhập nhiều mã, ví dụ FPT, MBB">
+ <div class="fq-grid" id="fq-symbols" role="group" aria-label="Mã cổ phiếu"></div>
+ <div id="fq-price" hidden>
+ <div class="fq-actions"><button id="fq-m1">1 tháng</button><button id="fq-m3">3 tháng</button><button id="fq-m6">6 tháng</button><button id="fq-m12">1 năm</button><button id="fq-m36">3 năm</button><button id="fq-m60">5 năm</button></div>
+ <div class="fq-dates"><label>Từ ngày<input type="date" id="fq-from"></label><label>Đến ngày<input type="date" id="fq-to"></label><label>Định dạng<select id="fq-format"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option></select></label></div>
+ <div class="fq-actions"><label><input type="checkbox" checked id="fq-open">Mở cửa</label><label><input type="checkbox" checked id="fq-high">Cao nhất</label><label><input type="checkbox" checked id="fq-low">Thấp nhất</label><label><input type="checkbox" checked id="fq-close-price">Đóng cửa</label><label><input type="checkbox" checked id="fq-volume">Khối lượng</label></div>
+ <small>Mỗi dòng là một phiên của một mã. Giá tính bằng đồng, khối lượng tính bằng cổ phiếu. Phiên hôm nay có thể chưa chốt. Chọn CSV nếu tải trên 60.000 dòng.</small>
+ </div>
+ <div id="fq-fin"><div class="fq-line"><strong>Kỳ báo cáo</strong><div class="fq-actions"><button id="fq-quarter">Theo quý</button><button id="fq-year">Theo năm</button><button id="fq-recent"></button><button id="fq-reset">Bỏ chọn kỳ</button></div></div>
+ <div class="fq-grid" id="fq-periods" role="group" aria-label="Kỳ báo cáo"></div>
+ <small id="fq-info"></small></div>
+ </div></fieldset>
+ <footer><div id="fq-result" role="status"></div><strong id="fq-count"></strong><button id="fq-save"></button></footer>`;
+ document.body.append(dialog);
+ let selected,periods,mode,reports,bundle,companies,visible,job,fallback;
+ const result=$('fq-result'), save=$('fq-save'), search=$('fq-search');
+ const from=$('fq-from'),to=$('fq-to'),format=$('fq-format');
+ let pricing=false;
+ const fields=['open','high','low','close','volume'];
+ const columns=()=>fields.filter(k=>$(k==='close'?'fq-close-price':'fq-'+k).checked);
+ const iso=d=>d.toISOString().slice(0,10);
+ const today=()=>iso(new Date(Date.now()+7*3600000));
+ function range(months){
+  const d=new Date(today()+'T00:00:00Z'),day=d.getUTCDate();
+  to.value=to.max=from.max=today();
+  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);
+  d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
+  from.value=iso(d);summary();
+ }
+ function openPrices(){
+  pricing=true;
+  $('fq-batch-title').textContent='Tải dữ liệu giá';
+  $('fq-fin').hidden=true;$('fq-price').hidden=false;
+  const list=window.FinancialMarket?.exportCompanies?.();
+  companies=(list?.length?list:state.companies).filter(c=>/^[A-Z0-9]{3,10}$/.test(c.symbol));
+  const code=$('market-symbol').textContent.trim();
+  selected=new Set(companies.some(c=>c.symbol===code)?[code]:[]);
+  search.value='';
+  if(!to.value)range(12);
+  else from.max=to.max=today();
+  symbols();dialog.showModal();dialog.scrollTop=0;
+ }
+ $('fq-top-open').onclick=$('fq-price-open').onclick=$('fq-board-open').onclick=openPrices;
+ for(const n of [1,3,6,12,36,60])$('fq-m'+n).onclick=()=>range(n);
+ $('fq-price').onchange=summary;
+ function priceSummary(){
+  const reason=!from.value||!to.value?'Chọn đủ hai ngày.':from.value>to.value?'Ngày bắt đầu phải trước hoặc trùng ngày kết thúc.':to.value>today()?'Ngày kết thúc không được sau hôm nay.':!columns().length?'Chọn ít nhất một cột dữ liệu.':'';
+  $('fq-count').textContent=selected.size+' mã · '+columns().length+' chỉ tiêu';
+  save.disabled=!selected.size||!!reason;
+  save.textContent=format.value==='csv'?'Tải CSV':'Tải Excel';
+  result.textContent=reason;
+ }
+ async function prices(){
+  const queue=[...selected].sort(),keys=columns(),start=from.value,end=to.value;
+  const heads=['Mã','Ngày',...keys.map(k=>({open:'Mở cửa (VND)',high:'Cao nhất (VND)',low:'Thấp nhất (VND)',close:'Đóng cửa (VND)',volume:'Khối lượng (CP)'})[k])];
+  const parts=new Map(),notes=[],csv=format.value==='csv';
+  let done=0,total=0;
+  job=new AbortController();
+  const signal=job.signal;
+  dialog.querySelector('fieldset').disabled=true;save.disabled=true;
+  $('fq-close').textContent='Hủy tải';result.textContent='Đang tải lịch sử giá…';
+  async function worker(){
+   while(queue.length&&!signal.aborted){
+    const code=queue.shift();
+    try{
+     const raw=await window.FinMarketData.get('history/'+code+'.json',{signal,timeout:20000});
+     if(signal.aborted)return;
+     if(raw?.symbol!==code||raw.unit!=='VND'||raw.interval!=='1D'||!Array.isArray(raw.bars))throw Error();
+     const all=window.FinChartMath.cleanBars(raw.bars,false);
+     const bars=all.filter(b=>b.time>=start&&b.time<=end);
+     if(!bars.length){notes.push(code+' — không có phiên trong khoảng đã chọn.');continue;}
+     if(raw.status==='retained')notes.push(code+' — bản đã lưu.');
+     if(all.length!==raw.bars.length)notes.push(code+' — đã lọc phiên trùng hoặc không hợp lệ.');
+     if(start<all[0].time||end>all.at(-1).time)notes.push(code+' — có dữ liệu từ '+bars[0].time+' đến '+bars.at(-1).time+'.');
+     total+=bars.length;
+     const rows=bars.map(b=>[code,b.time,...keys.map(k=>b[k])]);
+     parts.set(code,csv?rows.map(row=>row.join(',')+'\r\n').join(''):rows);
+    }catch{if(!signal.aborted)notes.push(code+' — không tải được lịch sử giá hợp lệ.');}
+    finally{result.textContent='Đã xử lý '+(++done)+'/'+selected.size+' mã · '+total.toLocaleString('vi-VN')+' dòng';}
+   }
+  }
+  try{
+   await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+   if(signal.aborted){result.textContent='Đã hủy tải.';return;}
+   if(!csv&&total>60000){result.textContent='Có '+total.toLocaleString('vi-VN')+' dòng. Chọn CSV để tải toàn bộ hoặc thu hẹp khoảng ngày để tải Excel.';return;}
+   if(total){
+    const ordered=[...parts.keys()].sort().map(k=>parts.get(k));
+    const blob=csv?new Blob(['\uFEFF',heads.join(',')+'\r\n',...ordered],{type:'text/csv;charset=utf-8'}):new Blob([FinancialXlsx.prices(heads,ordered.flat())],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const link=document.createElement('a'),url=URL.createObjectURL(blob);
+    link.href=url;link.download='FinQuery_'+(parts.size===1?[...parts.keys()][0]:parts.size+'_ma')+'_'+start+'_'+end+(csv?'.csv':'.xlsx');
+    dialog.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   }
+   result.textContent=[(total?'Đã tạo tệp':'Không có dữ liệu')+' · '+parts.size+'/'+selected.size+' mã · '+total.toLocaleString('vi-VN')+' dòng',...notes].join('\n');
+  }catch{result.textContent='Không tạo được tệp. Hãy thử CSV hoặc chọn ít mã hơn.';}
+  finally{job=null;dialog.querySelector('fieldset').disabled=false;$('fq-close').textContent='✕';save.disabled=false;}
+ }
+ function summary(){
+  $('fq-total').textContent='Đã chọn '+selected.size+' mã';
+  if(pricing)return priceSummary();
+  $('fq-count').textContent=selected.size+' mã · '+periods.size+' '+(mode==='year'?'năm':'quý');
+  save.disabled=!selected.size||!periods.size;
+  save.textContent=selected.size>1?'Tải ZIP':'Tải Excel';
+  result.textContent='';
+ }
+ function tick(value,title,checked){
+  return '<label title="'+esc(title)+'"><input type="checkbox" value="'+esc(value)+'" '+(checked?'checked':'')+'>'+esc(label(value))+'</label>';
+ }
+ function symbols(){
+  const q=normCompanyLookup(search.value),tokens=q.split(' ');
+  visible=companies.filter(c=>!q||c.symbol.toLowerCase().includes(q)||tokens.includes(c.symbol.toLowerCase())||normCompanyLookup(c.name).includes(q));
+  $('fq-symbols').innerHTML=visible.map(c=>tick(c.symbol,c.name,selected.has(c.symbol))).join('')||'<small>Không tìm thấy mã.</small>';
+  $('fq-all').textContent=q?'Chọn '+visible.length+' kết quả':'Chọn tất cả';
+  $('fq-all').disabled=!visible.length;
+  summary();
+ }
+ function dates(reset){
+  const quarter=mode==='quarter',data=quarter?bundle.quarterly:bundle;
+  const available=sorted((data?.sections||[]).filter(s=>reports.includes(s.id)).flatMap(s=>s.periods));
+  const limit=quarter?40:10;
+  if(reset)periods=new Set(available.slice(quarter?-4:-3));
+  $('fq-recent').textContent=quarter?'4 quý gần nhất':'3 năm gần nhất';
+  $('fq-year').disabled=!quarter;
+  $('fq-quarter').disabled=quarter;
+  $('fq-periods').innerHTML=available.reverse().map(p=>tick(p,label(p),periods.has(p))).join('')||'<small>Chưa có kỳ phù hợp.</small>';
+  $('fq-info').textContent='Kỳ theo '+bundle.symbol+' · Tối đa '+limit+(quarter?' quý':' năm')+'. Nội dung: '+reports.map(id=>names[id]||id).join(', ')+'. Mỗi mã một tệp Excel. Kỳ thiếu ở bất kỳ báo cáo đã chọn nào sẽ được bỏ qua và thông báo.';
+  summary();
+ }
+ open.onclick=()=>{
+  if(!state.data||!state.reports.length||state.loading){$('download-status').textContent='Vui lòng chọn doanh nghiệp và nội dung báo cáo trước.';return;}
+  pricing=false;$('fq-batch-title').textContent='Tải báo cáo tài chính';
+  $('fq-fin').hidden=false;$('fq-price').hidden=true;
+  bundle=state.bundle;fallback=state.fallback;companies=state.companies;
+  mode=state.mode;reports=[...state.reports];selected=new Set([bundle.symbol]);periods=new Set(state.years);
+  search.value='';symbols();dates(false);dialog.showModal();dialog.scrollTop=0;
+ };
+ search.oninput=symbols;
+ $('fq-all').onclick=()=>{visible.forEach(c=>selected.add(c.symbol));symbols();};
+ $('fq-clear').onclick=()=>{selected.clear();symbols();};
+ $('fq-symbols').onchange=({target:t})=>{if(t.checked)selected.add(t.value);else selected.delete(t.value);summary();};
+ $('fq-periods').onchange=({target:t})=>{
+  const p=mode==='year'?Number(t.value):t.value;
+  if(t.checked&&periods.size>=(mode==='year'?10:40)){t.checked=false;result.textContent='Đã đạt giới hạn kỳ. Hãy bỏ bớt một kỳ.';return;}
+  if(t.checked)periods.add(p);else periods.delete(p);summary();
+ };
+ $('fq-year').onclick=()=>{mode='year';dates(true);};
+ $('fq-quarter').onclick=()=>{mode='quarter';dates(true);};
+ $('fq-recent').onclick=()=>dates(true);
+ $('fq-reset').onclick=()=>{periods.clear();dates(false);};
+ function close(){if(job)job.abort();else dialog.close();}
+ $('fq-close').onclick=close;
+ dialog.oncancel=e=>{e.preventDefault();close();};
+ save.onclick=async()=>{
+  if(job||!selected.size||save.disabled)return;
+  if(pricing)return prices();
+  if(!periods.size)return;
+  job=new AbortController();
+  const signal=job.signal,queue=[...selected],years=sorted([...periods]),files=[],notes=[];
+  let done=0;
+  dialog.querySelector('fieldset').disabled=true;
+  save.disabled=true;$('fq-close').textContent='Hủy tải';
+  result.textContent='Đang chuẩn bị…';
+  async function worker(){
+   while(queue.length&&!signal.aborted){
+    const code=queue.shift();
+    try{
+     let data=bundle,stored=fallback;
+     if(code!==bundle.symbol){
+      stored=false;
+      try{data=checkData(await json(liveUrl(code+'.json'),signal),code);}
+      catch{
+       if(signal.aborted)return;
+       stored=true;
+       data=checkData(BOOT.datasets?.[code]?structuredClone(BOOT.datasets[code]):await json(DATA_BASE+code+'.json',signal),code);
+      }
+     }
+     if(signal.aborted)return;
+     if(mode==='quarter')data=data.quarterly;
+     const valid=years.filter(p=>reports.every(id=>data?.sections.some(s=>s.id===id&&s.periods.includes(p))));
+     if(!valid.length){notes.push(code+' — không có kỳ đủ báo cáo.');continue;}
+     const bytes=FinancialXlsx.workbook(data,valid,reports);
+     files.push([code+'_BCTC_'+valid[0]+(valid.length>1?'_'+valid.at(-1):'')+'.xlsx',bytes]);
+     if(stored)notes.push(code+' — dùng bản đã lưu.');
+     if(valid.length<years.length)notes.push(code+' — thiếu '+years.filter(p=>!valid.includes(p)).map(label).join(', '));
+    }catch{if(!signal.aborted)notes.push(code+' — tải hoặc tạo Excel thất bại.');}
+    finally{result.textContent='Đã xử lý '+(++done)+'/'+selected.size+' mã';}
+   }
+  }
+  try{
+   await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+   if(signal.aborted){result.textContent='Đã hủy tải.';return;}
+   if(files.length){
+    files.sort(([a],[b])=>a.localeCompare(b));
+    const multi=selected.size>1;
+    const bytes=multi?FinancialXlsx.zip(files):files[0][1];
+    const url=URL.createObjectURL(new Blob([bytes],{type:multi?'application/zip':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    const link=document.createElement('a');link.href=url;link.download=multi?'FinQuery_BCTC_'+files.length+'_ma.zip':files[0][0];
+    dialog.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   }
+   result.textContent=['Đã tạo '+files.length+'/'+selected.size+' tệp Excel.',...notes].join('\n');
+  }catch{result.textContent='Không tạo được tệp. Hãy thử lại với ít mã hơn.';}
+  finally{job=null;dialog.querySelector('fieldset').disabled=false;save.disabled=false;$('fq-close').textContent='✕';}
+ };
+}
+setupBatchExport();
 function download(){if(!state.data||!state.years.length||!state.reports.length)return;try{if(state.years.length>exportLimit())throw Error('Một tệp Excel chỉ hỗ trợ tối đa '+exportLimitText());const bytes=FinancialXlsx.workbook(state.data,state.years,state.reports);const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=`${state.data.symbol}_BCTC_${state.years.join('_')}.xlsx`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('download-status').textContent='Đã tạo file Excel.';}catch(e){error(e.message);}}
 $('company-logo')?.addEventListener('load',()=>{const f=$('company-logo-fallback');if(f)f.hidden=true;});
 $('company-logo')?.addEventListener('error',e=>{const img=e.currentTarget,stage=Number(img.dataset.logoStage||0);if(stage===0&&img.dataset.logoAlt){img.dataset.logoStage='1';img.src=img.dataset.logoAlt;return;}if(stage===1&&img.dataset.logoAlt2){img.dataset.logoStage='2';img.src=img.dataset.logoAlt2;return;}if(stage<=2&&img.dataset.logoPlaceholder){img.dataset.logoStage='3';img.src=img.dataset.logoPlaceholder;return;}img.hidden=true;const f=$('company-logo-fallback');if(f)f.hidden=false;});
