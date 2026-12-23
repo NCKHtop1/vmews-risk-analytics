@@ -170,8 +170,8 @@ function setupBatchExport(){
  dialog.setAttribute('aria-labelledby','fq-batch-title');
  dialog.innerHTML=`
  <style>
- #fq-price-open,#fq-board-open{background:#1556bd;color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:none;border-radius:9px;padding:10px 14px}
- #fq-price-open:hover,#fq-board-open:hover{background:#103f90}
+ #fq-price-open{background:#1556bd;color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:none;border-radius:9px;padding:10px 14px}
+ #fq-price-open:hover{background:#103f90}
  #fq-batch [hidden]{display:none!important}
  #fq-price:not([hidden]),#fq-fin:not([hidden]){display:grid;gap:12px}
  #fq-batch .fq-dates{display:flex;gap:8px;flex-wrap:wrap}
@@ -307,7 +307,7 @@ function setupBatchExport(){
   else from.max=to.max=today();
   symbols();dialog.showModal();dialog.scrollTop=0;
  }
- $('fq-top-open').onclick=$('fq-price-open').onclick=$('fq-board-open').onclick=openPrices;
+ $('fq-top-open').onclick=$('fq-price-open').onclick=openPrices;
  for(const n of [1,3,6,12,36,60])$('fq-m'+n).onclick=()=>range(n);
  $('fq-price').onchange=e=>{if(e?.target===from||e?.target===to)highlightMonths(0);summary();};
  function priceSummary(){
