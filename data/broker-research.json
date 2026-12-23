@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T15:58:52+00:00",
+  "updatedAt": "2026-12-23T06:15:21+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -26,6 +26,18 @@
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "recommendation": "MUA",
       "summary": "TCBS có báo cáo FRT ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-ANV-2027-01-01-001b1c7b",
+      "symbol": "ANV",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2027-01-01",
+      "title": "TNG MSH TCM VHC ANV FMC MWG FRT MSN #Lương tối thiểu vùng #Áp lực chi phí #Thâm dụng lao động #Đơn giá gia công #Hỗ trợ sức mua Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "DSC-NKG-2026-12-22-270771a6",
