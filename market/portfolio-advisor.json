@@ -1,15 +1,15 @@
 {
   "version": "FINQUERY-PORTFOLIO-ADVISOR-RESEARCH-1.0",
-  "asOf": "2026-12-22",
-  "generatedAt": "2026-12-22T17:47:35.453Z",
+  "asOf": "2026-12-23",
+  "generatedAt": "2026-12-23T17:40:40.165Z",
   "status": "RESEARCH_ONLY",
   "publication": "RESEARCH_ONLY",
   "source": {
     "history": "financial-market-data/history",
-    "quoteDate": "2026-12-22",
-    "riskDate": "2026-12-22",
-    "marketRevision": "cb93dc13c3309b447022554ced43617b4153f15d",
-    "quoteSourceTime": "2026-12-22T07:45:00.021000+00:00",
+    "quoteDate": "2026-12-23",
+    "riskDate": "2026-12-23",
+    "marketRevision": "922bdf96f8225d4310549e4b86e60d64d9e8c466",
+    "quoteSourceTime": "2026-12-23T07:45:00.038000+00:00",
     "riskMethod": "FINQUERY-RISK-RULES-2.0"
   },
   "warnings": [
@@ -21,11 +21,11 @@
     "input": 70,
     "historyReady": 70,
     "liquid": 70,
-    "withSignal": 23,
+    "withSignal": 21,
     "classified": 70
   },
   "reason": null,
-  "eligibleCount": 23,
+  "eligibleCount": 21,
   "models": {
     "defensive": {
       "profile": "defensive",
@@ -33,97 +33,99 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "BSI",
-          "sectorId": "securities",
+          "symbol": "SAB",
+          "sectorId": "consumer",
           "weightPct": 7.5,
-          "score": 61,
-          "turnoverVnd": 16332955500,
-          "volatility": 0.4118,
-          "price": 28200,
+          "score": 65,
+          "turnoverVnd": 27574194750,
+          "volatility": 0.1529,
+          "price": 45300,
           "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "CTS",
-          "sectorId": "securities",
-          "weightPct": 7.5,
-          "score": 59,
-          "turnoverVnd": 46581846250,
-          "volatility": 0.4002,
-          "price": 21950,
-          "matchedStrategies": [
+            "breakout_volume",
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "ANV",
-          "sectorId": "seafood",
-          "weightPct": 7.5,
-          "score": 57,
-          "turnoverVnd": 17236474500,
-          "volatility": 0.4958,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VIC",
-          "sectorId": "real-estate",
-          "weightPct": 7.5,
-          "score": 53,
-          "turnoverVnd": 361466870500,
-          "volatility": 0.3235,
-          "price": 243500,
-          "matchedStrategies": [
-            "ema_adx"
           ]
         },
         {
           "symbol": "VJC",
           "sectorId": "transport",
           "weightPct": 7.5,
-          "score": 53,
-          "turnoverVnd": 121263197500,
-          "volatility": 0.1939,
-          "price": 135400,
+          "score": 63,
+          "turnoverVnd": 120528886500,
+          "volatility": 0.1947,
+          "price": 136600,
           "matchedStrategies": [
-            "ema_adx"
+            "ema_adx",
+            "macd_rsi"
           ]
         },
         {
-          "symbol": "SAB",
-          "sectorId": "consumer",
+          "symbol": "VIC",
+          "sectorId": "real-estate",
           "weightPct": 7.5,
-          "score": 50,
-          "turnoverVnd": 25265984250,
-          "volatility": 0.1403,
-          "price": 43850,
+          "score": 48,
+          "turnoverVnd": 353739174000,
+          "volatility": 0.3249,
+          "price": 240200,
           "matchedStrategies": [
             "ema_adx"
-          ]
-        },
-        {
-          "symbol": "HPG",
-          "sectorId": "steel",
-          "weightPct": 7.5,
-          "score": 45,
-          "turnoverVnd": 280060503000,
-          "volatility": 0.2296,
-          "price": 19250,
-          "matchedStrategies": [
-            "bollinger_rebound"
           ]
         },
         {
           "symbol": "CTG",
           "sectorId": "banking",
           "weightPct": 7.5,
-          "score": 44,
-          "turnoverVnd": 128225994750,
-          "volatility": 0.1748,
-          "price": 28650,
+          "score": 42,
+          "turnoverVnd": 128399643500,
+          "volatility": 0.174,
+          "price": 28500,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "DPM",
+          "sectorId": "chemicals",
+          "weightPct": 7.5,
+          "score": 42,
+          "turnoverVnd": 32752880750,
+          "volatility": 0.2556,
+          "price": 16550,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "ACB",
+          "sectorId": "banking",
+          "weightPct": 7.5,
+          "score": 41,
+          "turnoverVnd": 112732080000,
+          "volatility": 0.1898,
+          "price": 18900,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "HHV",
+          "sectorId": "construction",
+          "weightPct": 7.5,
+          "score": 41,
+          "turnoverVnd": 15574856800,
+          "volatility": 0.2595,
+          "price": 8440,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "HPG",
+          "sectorId": "steel",
+          "weightPct": 7.5,
+          "score": 41,
+          "turnoverVnd": 282518580000,
+          "volatility": 0.2283,
+          "price": 18900,
           "matchedStrategies": [
             "bollinger_rebound"
           ]
@@ -133,7 +135,7 @@
       "targetCashPct": 40,
       "maxStockPct": 12,
       "maxSectorPct": 30,
-      "qualifiedCount": 20,
+      "qualifiedCount": 19,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     },
@@ -143,100 +145,101 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "CMG",
-          "sectorId": "technology",
+          "symbol": "SAB",
+          "sectorId": "consumer",
           "weightPct": 10,
-          "score": 72,
-          "turnoverVnd": 25169796500,
-          "volatility": 0.5323,
-          "price": 22550,
+          "score": 65,
+          "turnoverVnd": 27574194750,
+          "volatility": 0.1529,
+          "price": 45300,
           "matchedStrategies": [
             "breakout_volume",
-            "ema_adx"
-          ]
-        },
-        {
-          "symbol": "BSI",
-          "sectorId": "securities",
-          "weightPct": 10,
-          "score": 61,
-          "turnoverVnd": 16332955500,
-          "volatility": 0.4118,
-          "price": 28200,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "CTS",
-          "sectorId": "securities",
-          "weightPct": 10,
-          "score": 59,
-          "turnoverVnd": 46581846250,
-          "volatility": 0.4002,
-          "price": 21950,
-          "matchedStrategies": [
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "ANV",
-          "sectorId": "seafood",
-          "weightPct": 10,
-          "score": 57,
-          "turnoverVnd": 17236474500,
-          "volatility": 0.4958,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VIC",
-          "sectorId": "real-estate",
-          "weightPct": 10,
-          "score": 53,
-          "turnoverVnd": 361466870500,
-          "volatility": 0.3235,
-          "price": 243500,
-          "matchedStrategies": [
-            "ema_adx"
           ]
         },
         {
           "symbol": "VJC",
           "sectorId": "transport",
           "weightPct": 10,
-          "score": 53,
-          "turnoverVnd": 121263197500,
-          "volatility": 0.1939,
-          "price": 135400,
+          "score": 63,
+          "turnoverVnd": 120528886500,
+          "volatility": 0.1947,
+          "price": 136600,
+          "matchedStrategies": [
+            "ema_adx",
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "CMG",
+          "sectorId": "technology",
+          "weightPct": 10,
+          "score": 61,
+          "turnoverVnd": 26954033750,
+          "volatility": 0.5346,
+          "price": 21850,
           "matchedStrategies": [
             "ema_adx"
           ]
         },
         {
-          "symbol": "PNJ",
-          "sectorId": "retail",
+          "symbol": "VIC",
+          "sectorId": "real-estate",
           "weightPct": 10,
-          "score": 50,
-          "turnoverVnd": 135142706500,
-          "volatility": 0.6945,
-          "price": 13700,
+          "score": 48,
+          "turnoverVnd": 353739174000,
+          "volatility": 0.3249,
+          "price": 240200,
           "matchedStrategies": [
-            "breakout_volume"
+            "ema_adx"
           ]
         },
         {
-          "symbol": "SAB",
-          "sectorId": "consumer",
+          "symbol": "CTG",
+          "sectorId": "banking",
           "weightPct": 10,
-          "score": 50,
-          "turnoverVnd": 25265984250,
-          "volatility": 0.1403,
-          "price": 43850,
+          "score": 42,
+          "turnoverVnd": 128399643500,
+          "volatility": 0.174,
+          "price": 28500,
           "matchedStrategies": [
-            "ema_adx"
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "DPM",
+          "sectorId": "chemicals",
+          "weightPct": 10,
+          "score": 42,
+          "turnoverVnd": 32752880750,
+          "volatility": 0.2556,
+          "price": 16550,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "ACB",
+          "sectorId": "banking",
+          "weightPct": 10,
+          "score": 41,
+          "turnoverVnd": 112732080000,
+          "volatility": 0.1898,
+          "price": 18900,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "HHV",
+          "sectorId": "construction",
+          "weightPct": 10,
+          "score": 41,
+          "turnoverVnd": 15574856800,
+          "volatility": 0.2595,
+          "price": 8440,
+          "matchedStrategies": [
+            "bollinger_rebound"
           ]
         }
       ],
@@ -244,7 +247,7 @@
       "targetCashPct": 20,
       "maxStockPct": 18,
       "maxSectorPct": 38,
-      "qualifiedCount": 22,
+      "qualifiedCount": 20,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     },
@@ -254,100 +257,101 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "CMG",
-          "sectorId": "technology",
+          "symbol": "SAB",
+          "sectorId": "consumer",
           "weightPct": 11.25,
-          "score": 72,
-          "turnoverVnd": 25169796500,
-          "volatility": 0.5323,
-          "price": 22550,
+          "score": 65,
+          "turnoverVnd": 27574194750,
+          "volatility": 0.1529,
+          "price": 45300,
           "matchedStrategies": [
             "breakout_volume",
-            "ema_adx"
-          ]
-        },
-        {
-          "symbol": "BSI",
-          "sectorId": "securities",
-          "weightPct": 11.25,
-          "score": 61,
-          "turnoverVnd": 16332955500,
-          "volatility": 0.4118,
-          "price": 28200,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "CTS",
-          "sectorId": "securities",
-          "weightPct": 11.25,
-          "score": 59,
-          "turnoverVnd": 46581846250,
-          "volatility": 0.4002,
-          "price": 21950,
-          "matchedStrategies": [
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "ANV",
-          "sectorId": "seafood",
-          "weightPct": 11.25,
-          "score": 57,
-          "turnoverVnd": 17236474500,
-          "volatility": 0.4958,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VIC",
-          "sectorId": "real-estate",
-          "weightPct": 11.25,
-          "score": 53,
-          "turnoverVnd": 361466870500,
-          "volatility": 0.3235,
-          "price": 243500,
-          "matchedStrategies": [
-            "ema_adx"
           ]
         },
         {
           "symbol": "VJC",
           "sectorId": "transport",
           "weightPct": 11.25,
-          "score": 53,
-          "turnoverVnd": 121263197500,
-          "volatility": 0.1939,
-          "price": 135400,
+          "score": 63,
+          "turnoverVnd": 120528886500,
+          "volatility": 0.1947,
+          "price": 136600,
+          "matchedStrategies": [
+            "ema_adx",
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "CMG",
+          "sectorId": "technology",
+          "weightPct": 11.25,
+          "score": 61,
+          "turnoverVnd": 26954033750,
+          "volatility": 0.5346,
+          "price": 21850,
           "matchedStrategies": [
             "ema_adx"
           ]
         },
         {
-          "symbol": "PNJ",
-          "sectorId": "retail",
+          "symbol": "VIC",
+          "sectorId": "real-estate",
           "weightPct": 11.25,
-          "score": 50,
-          "turnoverVnd": 135142706500,
-          "volatility": 0.6945,
-          "price": 13700,
+          "score": 48,
+          "turnoverVnd": 353739174000,
+          "volatility": 0.3249,
+          "price": 240200,
           "matchedStrategies": [
-            "breakout_volume"
+            "ema_adx"
           ]
         },
         {
-          "symbol": "SAB",
-          "sectorId": "consumer",
+          "symbol": "CTG",
+          "sectorId": "banking",
           "weightPct": 11.25,
-          "score": 50,
-          "turnoverVnd": 25265984250,
-          "volatility": 0.1403,
-          "price": 43850,
+          "score": 42,
+          "turnoverVnd": 128399643500,
+          "volatility": 0.174,
+          "price": 28500,
           "matchedStrategies": [
-            "ema_adx"
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "DPM",
+          "sectorId": "chemicals",
+          "weightPct": 11.25,
+          "score": 42,
+          "turnoverVnd": 32752880750,
+          "volatility": 0.2556,
+          "price": 16550,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "ACB",
+          "sectorId": "banking",
+          "weightPct": 11.25,
+          "score": 41,
+          "turnoverVnd": 112732080000,
+          "volatility": 0.1898,
+          "price": 18900,
+          "matchedStrategies": [
+            "bollinger_rebound"
+          ]
+        },
+        {
+          "symbol": "HHV",
+          "sectorId": "construction",
+          "weightPct": 11.25,
+          "score": 41,
+          "turnoverVnd": 15574856800,
+          "volatility": 0.2595,
+          "price": 8440,
+          "matchedStrategies": [
+            "bollinger_rebound"
           ]
         }
       ],
@@ -355,7 +359,7 @@
       "targetCashPct": 10,
       "maxStockPct": 22,
       "maxSectorPct": 45,
-      "qualifiedCount": 23,
+      "qualifiedCount": 21,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     }
@@ -368,7 +372,7 @@
     "noLookAhead": true,
     "missingSignalsNotZero": true
   },
-  "marketRiskScore": 45.1,
+  "marketRiskScore": 83.8,
   "researchEvaluation": {
     "version": "FINQUERY-PORTFOLIO-PROXY-1.0",
     "status": "RESEARCH_PROXY_NOT_VALIDATED",
@@ -376,80 +380,80 @@
     "holdingSessions": 20,
     "periods": [
       {
-        "from": "2026-05-05",
-        "to": "2026-06-02",
+        "from": "2026-05-06",
+        "to": "2026-06-03",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -6.41,
-        "equalUniverseNetPct": -3.68,
+        "modelNetPct": -6.81,
+        "equalUniverseNetPct": -4.3,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-06-02",
-        "to": "2026-06-30",
+        "from": "2026-06-03",
+        "to": "2026-07-01",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": 1.24,
-        "equalUniverseNetPct": 1.06,
+        "modelNetPct": 1.19,
+        "equalUniverseNetPct": 1.23,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-06-30",
-        "to": "2026-07-28",
+        "from": "2026-07-01",
+        "to": "2026-07-29",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -8.88,
-        "equalUniverseNetPct": -12.84,
+        "modelNetPct": -8.73,
+        "equalUniverseNetPct": -13.04,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-07-28",
-        "to": "2026-08-25",
-        "n": 8,
-        "exposure": 0.8,
-        "modelNetPct": 2.73,
-        "equalUniverseNetPct": 7.49,
+        "from": "2026-07-29",
+        "to": "2026-08-26",
+        "n": 4,
+        "exposure": 0.72,
+        "modelNetPct": -0.32,
+        "equalUniverseNetPct": 7.78,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-08-25",
-        "to": "2026-09-25",
+        "from": "2026-08-26",
+        "to": "2026-09-28",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": 2.51,
-        "equalUniverseNetPct": -4.41,
+        "modelNetPct": -1.25,
+        "equalUniverseNetPct": -6.13,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-09-25",
-        "to": "2026-10-23",
+        "from": "2026-09-28",
+        "to": "2026-10-26",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": 1.94,
-        "equalUniverseNetPct": -0.21,
+        "modelNetPct": -2.16,
+        "equalUniverseNetPct": -0.27,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-10-23",
-        "to": "2026-11-20",
+        "from": "2026-10-26",
+        "to": "2026-11-23",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -2.84,
-        "equalUniverseNetPct": -7.09,
+        "modelNetPct": 2.03,
+        "equalUniverseNetPct": -5.83,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-11-20",
-        "to": "2026-12-22",
+        "from": "2026-11-23",
+        "to": "2026-12-23",
         "n": 8,
         "exposure": 0.8,
         "modelNetPct": -5.88,
-        "equalUniverseNetPct": -6.16,
+        "equalUniverseNetPct": -7.4,
         "transactionCostBps": 60
       }
     ],
-    "avgModelNetPct": -1.95,
-    "avgEqualUniverseNetPct": -3.23,
+    "avgModelNetPct": -2.74,
+    "avgEqualUniverseNetPct": -3.49,
     "notes": [
       "Historical window is forward-only from each signal date, no future bars in screening.",
       "Uses CURRENT listed symbol universe and current sector classification: survivorship bias.",
