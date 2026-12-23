@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-22",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-23T15:10:22+00:00",
+  "lastCheckedAt": "2026-12-23T15:11:08+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -246,7 +246,7 @@
       "2026-12-21",
       "2026-12-22"
     ],
-    "checkedAt": "2026-12-23T15:10:22+00:00",
+    "checkedAt": "2026-12-23T15:11:08+00:00",
     "checkState": "confirmed"
   },
   "derivatives": {
@@ -296,52 +296,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": -1.125
+        "value": -1.183
       },
       {
         "tenor": "ON",
-        "value": -1.125
+        "value": -1.933
       },
       {
         "tenor": "1W",
-        "value": -0.684
+        "value": -0.806
       },
       {
         "tenor": "2W",
-        "value": 3.597
+        "value": 3.883
       },
       {
         "tenor": "3W",
-        "value": 3.081
+        "value": 3.13
       },
       {
         "tenor": "1M",
-        "value": 2.8
+        "value": 2.809
       },
       {
         "tenor": "2M",
-        "value": 2.783
+        "value": 2.8
       },
       {
         "tenor": "3M",
-        "value": 2.653
+        "value": 2.668
       },
       {
         "tenor": "6M",
-        "value": 2.542
+        "value": 2.537
       },
       {
         "tenor": "9M",
-        "value": 2.542
+        "value": 2.537
       },
       {
         "tenor": "1Y",
-        "value": 2.542
+        "value": 2.537
       }
     ],
     "licenseStatus": "source_attributed",
@@ -359,7 +359,7 @@
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -367,47 +367,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": -1.125
+          "value": -1.183
         },
         {
           "tenor": "ON",
-          "value": -1.125
+          "value": -1.933
         },
         {
           "tenor": "1W",
-          "value": -0.684
+          "value": -0.806
         },
         {
           "tenor": "2W",
-          "value": 3.597
+          "value": 3.883
         },
         {
           "tenor": "3W",
-          "value": 3.081
+          "value": 3.13
         },
         {
           "tenor": "1M",
-          "value": 2.8
+          "value": 2.809
         },
         {
           "tenor": "2M",
-          "value": 2.783
+          "value": 2.8
         },
         {
           "tenor": "3M",
-          "value": 2.653
+          "value": 2.668
         },
         {
           "tenor": "6M",
-          "value": 2.542
+          "value": 2.537
         },
         {
           "tenor": "9M",
-          "value": 2.542
+          "value": 2.537
         },
         {
           "tenor": "1Y",
-          "value": 2.542
+          "value": 2.537
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -423,7 +423,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -451,7 +451,7 @@
         },
         {
           "tenor": "7Y",
-          "value": 4.291
+          "value": 4.298
         },
         {
           "tenor": "10Y",
