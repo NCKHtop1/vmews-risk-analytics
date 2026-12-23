@@ -245,3 +245,20 @@ test('Archived and manual ON values never overwrite the transaction series',asyn
  wrong.interbank.code='VND_1W';
  api.setData(wrong);assert.doesNotMatch(show(),/<svg|4,31/);
 });
+test('VND maturity and chart lookback use independent selectors',()=>{
+ const d=JSON.parse(JSON.stringify(fixture));
+ d.interbankTerms={'1M':{...fixture.interbank,code:'VND_1M',observations:[{date:'2026-10-21',value:8.1},{date:'2026-10-22',value:8.56}]}};
+ const {api,get,doc}=makeEnv(d);api.setData(d);
+ const click=(selector,dataset)=>doc.click({target:{closest:key=>key===selector?{dataset}:null}});
+ const chart=()=>get('money-on').innerHTML.split('class="macro-viz-head')[1];
+ assert.match(chart(),/4,31/);
+ click('[data-fq-tenor]',{fqTenor:'1M'});
+ assert.match(chart(),/8,56/);assert.match(chart(),/0,46 điểm phần trăm/);
+ assert.doesNotMatch(chart(),/data-on-rate="4,31"/);
+ click('[data-on-range]',{onRange:'6M'});
+ assert.match(chart(),/8,56/);
+ assert.match(chart(),/data-on-range="6M" aria-pressed="true"/);
+ click('[data-fq-tenor]',{fqTenor:'ON'});
+ assert.match(chart(),/4,31/);
+ assert.match(chart(),/data-on-range="6M" aria-pressed="true"/);
+});

@@ -7,7 +7,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const dateVN=iso=>/^\d{4}-\d\d-\d\d$/.test(String(iso||''))?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):'—';
 const monthVN=iso=>/^\d{4}-(0[1-9]|1[0-2])$/.test(String(iso||''))?iso.slice(5,7)+'/'+iso.slice(0,4):'—';
 const safeURL=(url,hostname)=>{try{let u=new URL(url);return u.protocol==='https:'&&u.hostname===hostname?u.href:'';}catch{return'';}};
-const state={payload:null,derivativeMode:'openInterest',loading:false,manual:[],canEditOn:false,onHistory:[],onSource:'market',onRange:'1M',onYear:'all',onMonth:'all'};
+const state={payload:null,derivativeMode:'openInterest',loading:false,manual:[],canEditOn:false,onHistory:[],onSource:'market',tenor:'ON',onRange:'1M',onYear:'all',onMonth:'all'};
 const target=$('macro-liquidity-overview');
 if(!target)return;
 function miniLine(points,{unit='',title='',color='#2e74bb',width=640}={}){
@@ -182,17 +182,33 @@ async function loadONHistory(){
 }
 
 function onEntryForm(){return state.canEditOn?'<form id="finquery-on-manual-form" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>Ngày<br><input name="date" type="date" required></label><label>ON (%/năm)<br><input name="value" type="number" min="0" max="25" step="0.0001" required placeholder="3.95"></label><button type="submit">Lưu ON</button><span id="finquery-on-entry-status" role="status"></span></form>':'';}
+const VND_TERMS=[['ON','Qua đêm'],['1W','1 tuần'],['2W','2 tuần'],['1M','1 tháng'],['3M','3 tháng'],['6M','6 tháng'],['9M','9 tháng']];
+function rateFeed(p,key){
+ const feed=key==='ON'?p.interbank:p.interbankTerms?.[key];
+ return feed?.code==='VND_'+key&&feed.unit==='%/year'&&['secondary_source_crosschecked','official_source'].includes(feed.status)?feed:null;
+}
+function rateTabs(p,today){
+ const layout='<style>#money-on .fq-tenors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr));gap:7px;margin:7px 0 18px}#money-on .fq-tenors button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:1px solid #dbe5f1;border-radius:10px;color:#3b536e;padding:10px;cursor:pointer;white-space:nowrap;font-size:12px;min-width:0;height:auto}#money-on .fq-tenors button:hover{border-color:#4479db}#money-on .fq-tenors button[aria-pressed=true]{border-color:#2359db;background:#edf4ff;color:#1649c2;box-shadow:inset 0 0 0 1px #2359db}#money-on .fq-tenors strong{font-size:17px;font-variant-numeric:tabular-nums}#money-on .fq-tenors small{font-size:10px;color:inherit}#money-on .fq-tenors button:disabled{opacity:.6;cursor:default}#money-on .fq-rate-label{display:block;font-size:12px;color:#425a74;font-weight:650;margin-top:12px}</style>';
+ const buttons=VND_TERMS.map(([key,name])=>{
+  const feed=rateFeed(p,key);
+  const row=feed?.asOf<=today&&Array.isArray(feed.observations)?feed.observations.find(r=>r.date===feed.asOf&&Number.isFinite(r.value)&&r.value>=0&&r.value<=25):null;
+  return '<button type="button" data-fq-tenor="'+key+'" aria-pressed="'+(key===state.tenor)+'"'+(row?'':' disabled')+'><span>'+name+(key==='ON'?' (ON)':'')+'</span><strong>'+(row?row.value.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:4})+'%':'—')+'</strong><small>'+(row?dateVN(row.date):'Chưa có dữ liệu')+'</small></button>';
+ }).join('');
+ return layout+'<span class="fq-rate-label">Kỳ hạn vay · Lãi suất mới nhất (%/năm)</span><div class="fq-tenors" role="group" aria-label="Kỳ hạn vay">'+buttons+'</div>';
+}
 function renderON(p){
  const host=$('money-on');if(!host)return;
- const on=p.interbank||{};
+ const selected=state.onSource==='market'?state.tenor:'ON';
+ const on=rateFeed(p,selected)||{};
+ const termLabel=VND_TERMS.find(([key])=>key===selected)?.[1];
  const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
  const manual=state.onSource==='manual',archive=state.onSource==='history';
- const title=archive?'Lãi suất tham khảo · MMDaily':manual?'Lãi suất nhập tay':'Lãi suất qua đêm VND';
+ const title=archive?'Lãi suất tham khảo · MMDaily':manual?'Lãi suất nhập tay':'Lãi suất VND · '+termLabel;
  const options=[['market','Bình quân liên ngân hàng VND']];
- if(state.onHistory.length)options.push(['history','MMDaily · lịch sử nội bộ']);
- if(state.manual.length||state.canEditOn)options.push(['manual','Dữ liệu nhập tay']);
+ if(state.onHistory.length)options.push(['history','MMDaily · chỉ qua đêm']);
+ if(state.manual.length||state.canEditOn)options.push(['manual','Nhập tay · chỉ qua đêm']);
  const selector='<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:12px;color:#435c74"><label for="fq-on-source">Chuỗi dữ liệu</label><select id="fq-on-source" data-on-filter="source" style="max-width:100%;border:1px solid #d6e0ec;background:white;color:#173a61;border-radius:8px;padding:7px 10px">'+options.map(([key,name])=>'<option value="'+key+'"'+(key===state.onSource?' selected':'')+'>'+name+'</option>').join('')+'</select></div>';
- const validFeed=['secondary_source_crosschecked','official_source'].includes(on.status)&&on.code==='VND_ON'&&on.unit==='%/year';
+ const validFeed=Boolean(on.asOf);
  const rows=archive?state.onHistory:manual?state.manual:validFeed&&Array.isArray(on.observations)?on.observations:[];
  const byDate=new Map();
  for(const x of rows){
@@ -207,13 +223,15 @@ function renderON(p){
  const checkedText=Number.isFinite(checked)?new Date(checked).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'chưa xác định';
  const warn=on.checkState==='retained'||!Number.isFinite(checked)||Date.now()-checked>26*3600000||!points.length||Date.parse(today)-Date.parse(points.at(-1).date)>4*86400000;
  const sources=archive?'MMDaily là chuỗi tham khảo nội bộ, có phương pháp khác với bình quân giao dịch của NHNN.':manual?'Số liệu nhập tay được hiển thị riêng.':
-  'Nguồn gốc NHNN · <a href="https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang" target="_blank" rel="noopener">Stockbiz</a> và <a href="https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248" target="_blank" rel="noopener">Dữ Liệu Kinh Tế</a> · Kiểm tra lúc '+checkedText+' (giờ Việt Nam).'+
+  (selected==='ON'?'Nguồn gốc NHNN · <a href="https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang" target="_blank" rel="noopener">Stockbiz</a> và <a href="https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248" target="_blank" rel="noopener">Dữ Liệu Kinh Tế</a>':
+  'Nguồn gốc NHNN · <a href="https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391" target="_blank" rel="noopener">Dữ Liệu Kinh Tế</a> · Đối chiếu <a href="https://tygiachoden.com/lai-suat-lien-ngan-hang/" target="_blank" rel="noopener">Tỷ Giá Chợ Đen</a>')+
+  ' · Kiểm tra lúc '+checkedText+' (giờ Việt Nam).'+
   (warn?'<br><strong style="color:#984901">Đang chờ xác minh bản mới. Chỉ hiển thị dữ liệu đã lưu.</strong>':'')+
-  (last&&on.verifiedDates?.includes(last.date)?'<br>Hai nguồn khớp ngày và lãi suất của phiên đang xem.':'');
+  (last?'<br>'+displayed.filter(x=>on.verifiedDates?.includes(x.date)).length+'/'+displayed.length+' phiên có xác nhận từ hai nguồn. '+(on.verifiedDates?.includes(last.date)?'Phiên cuối đã khớp.':'Phiên cuối chưa có xác nhận từ nguồn thứ hai.'):'');
  const caption=diff===null?'':(diff>0?'+':'')+fmt(diff,4)+' điểm phần trăm so với '+dateVN(prev.date);
  const chart=displayed.length>1?miniLine(displayed,{unit:'%/năm',title,color:'#326bbe',width:Math.max(250,host.clientWidth-36)}):'<p class="money-card-caption">'+(last?'Chỉ có một phiên trong khoảng đã chọn.':'Chưa có số liệu cho khoảng đã chọn.')+'</p>';
- host.innerHTML=selector+cardHeader(title,last?fmt(last.value,4):'—','%/năm',last?dateVN(last.date):'Chưa có phiên')+
- '<p class="money-card-caption">'+caption+'</p>'+onFilters(points)+
+ host.innerHTML=selector+(archive||manual?'':rateTabs(p,today))+cardHeader(title,last?fmt(last.value,4):'—','%/năm',last?dateVN(last.date):'Chưa có phiên')+
+ '<p class="money-card-caption">'+caption+'</p><span class="fq-rate-label">Khoảng thời gian xem biểu đồ</span>'+onFilters(points)+
  '<div class="money-chart money-on-interactive">'+chart+'<div class="money-on-tooltip" role="tooltip" hidden><span data-on-tooltip-date></span><strong><span data-on-tooltip-rate></span> <small>%/năm</small></strong></div></div>'+
  '<div style="font-size:12px;color:#475e76;line-height:1.65;border-top:1px solid #e5ecf4;padding-top:9px">'+(displayed.length?displayed.length+' phiên · '+dateVN(displayed[0].date)+' – '+dateVN(last.date)+'<br>':'')+sources+'</div>'+onEntryForm();
  bindONTooltip();
@@ -286,6 +304,13 @@ async function loadManualON(){
  }catch(e){console.warn('ON manual observations unavailable');}
 }
 document.addEventListener?.('click',event=>{
+ const term=event.target.closest?.('[data-fq-tenor]')?.dataset?.fqTenor;
+ if(term&&VND_TERMS.some(([k])=>k===term)&&state.payload&&rateFeed(state.payload,term)){
+  state.tenor=term;
+  renderON(state.payload);
+  $('money-on')?.querySelector?.('[data-fq-tenor="'+term+'"]')?.focus({preventScroll:true});
+  return;
+ }
  const button=event.target.closest?.('[data-on-range]');
  if(button){state.onRange=button.dataset.onRange;state.onYear='all';state.onMonth='all';if(state.payload)renderON(state.payload);return;}
  const download=event.target.closest?.('[data-download-curve]');
