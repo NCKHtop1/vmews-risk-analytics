@@ -79,5 +79,21 @@ class LiquidityIngestionTests(unittest.TestCase):
         csv=b"Date,ON,1W,1M,3M\n22/10/2026,4.2,4.3,4.6,4.9\n"
         self.assertIsNone(ingest.parse_swap_verified(csv,date(2026,10,24)))
 
+    def test_exact_date_column_and_tenor(self):
+        doc="""<table><tr><th>Chỉ tiêu</th><th>23-12-2026</th><th>22-12-2026</th><th>21-12-2026</th></tr>
+        <tr><td></td><td><a>Qua đêm</a></td><td></td><td>2,79</td><td>3,82</td></tr>
+        <tr><td></td><td>1 Tuần</td><td>2,79</td><td>3,82</td><td>4,19</td></tr></table>""".encode()
+        self.assertEqual(ingest.cross_rates(doc),{'2026-12-22':2.79,'2026-12-21':3.82})
+        self.assertFalse(ingest.verify_crosscheck(doc,{'date':'2026-12-22','value':3.82}))
+
+    def test_no_rollback_or_single_source_revisions(self):
+        data=ingest.refresh(copy.deepcopy(BASE),fetcher=fetcher,clock=date(2026,10,24))
+        self.assertEqual(data['interbank']['observations'], BASE['interbank']['observations'])
+        data['interbank']['observations'].append({'date':'2026-10-23','value':3.9})
+        data['interbank']['asOf']='2026-10-23'
+        out=ingest.refresh(data,fetcher=fetcher,clock=date(2026,10,24))
+        self.assertEqual(out['interbank']['asOf'],'2026-10-23')
+        self.assertEqual(out['interbank']['checkState'],'retained')
+
 if __name__=="__main__":
     unittest.main()

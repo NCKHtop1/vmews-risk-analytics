@@ -17,7 +17,8 @@ on:
       - 'financial-report/scripts/vbma_curve_reader.py'
       - '.github/workflows/finquery-liquidity-source-refresh.yml'
   schedule:
-    - cron: '25 10 * * 1-5'
+    # Vietnam time: 08:17, 18:17 and 21:17 every day, including catch-up runs.
+    - cron: '17 1,11,14 * * *'
 permissions:
   contents: write
 concurrency:
@@ -110,6 +111,11 @@ jobs:
               if curve.get('status')=='verified':
                   assert curve.get('licenseStatus') in ('approved','source_attributed')
                   assert curve.get('unit')=='%/năm' and len(curve.get('points',[]))>=2
+          on=d['interbank']
+          assert on['asOf']==on['observations'][-1]['date']
+          print('ON',on['asOf'],on['observations'][-1]['value'],on['checkState'])
+          if on['checkState']!='confirmed':
+              print('::warning::ON sources pending confirmation. Previous verified data retained.')
           print('FinQuery liquidity source publish contract PASS')
           PY
       - name: Publish only owned dataset
