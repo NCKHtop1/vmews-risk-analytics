@@ -7,13 +7,13 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const dateVN=iso=>/^\d{4}-\d\d-\d\d$/.test(String(iso||''))?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):'—';
 const monthVN=iso=>/^\d{4}-(0[1-9]|1[0-2])$/.test(String(iso||''))?iso.slice(5,7)+'/'+iso.slice(0,4):'—';
 const safeURL=(url,hostname)=>{try{let u=new URL(url);return u.protocol==='https:'&&u.hostname===hostname?u.href:'';}catch{return'';}};
-const state={payload:null,derivativeMode:'openInterest',loading:false,manual:[],canEditOn:false,onHistory:[],onRange:'1M',onYear:'all',onMonth:'all'};
+const state={payload:null,derivativeMode:'openInterest',loading:false,manual:[],canEditOn:false,onHistory:[],onSource:'market',onRange:'1M',onYear:'all',onMonth:'all'};
 const target=$('macro-liquidity-overview');
 if(!target)return;
 function miniLine(points,{unit='',title='',color='#2e74bb',width=640}={}){
  if(points.length<2)return'<div class="macro-no-chart">Chưa có dữ liệu.</div>';
  const values=points.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.16,Math.abs(max)*.07,.03);
- const low=min-pad,high=max+pad,W=Math.max(250,Math.min(950,Math.floor(Number(width)||640))),compact=W<480;
+ const low=Math.max(0,min-pad),high=max+pad,W=Math.max(250,Math.min(950,Math.floor(Number(width)||640))),compact=W<480;
  const H=232,L=49,R=22,T=18,B=39;
  const x=i=>L+(W-L-R)*i/(points.length-1),y=v=>T+(H-T-B)*(high-v)/(high-low);
  const grid=Array.from({length:4},(_,i)=>{const v=low+(high-low)*i/3,py=y(v);return'<line x1="'+L+'" y1="'+py+'" x2="'+(W-R)+'" y2="'+py+'" stroke="#e8edf4"/><text x="'+(L-7)+'" y="'+(py+4)+'" font-size="11" text-anchor="end" fill="#8491a4">'+fmt(v,1)+'</text>';}).join('');
@@ -184,23 +184,38 @@ async function loadONHistory(){
 function onEntryForm(){return state.canEditOn?'<form id="finquery-on-manual-form" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>Ngày<br><input name="date" type="date" required></label><label>ON (%/năm)<br><input name="value" type="number" min="0" max="25" step="0.0001" required placeholder="3.95"></label><button type="submit">Lưu ON</button><span id="finquery-on-entry-status" role="status"></span></form>':'';}
 function renderON(p){
  const host=$('money-on');if(!host)return;
- const on=p.interbank||{},crawled=(Array.isArray(on.observations)?on.observations:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)&&typeof x.value==='number'&&Number.isFinite(x.value)&&x.value>=0&&x.value<=25);
+ const on=p.interbank||{};
+ const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+ const manual=state.onSource==='manual',archive=state.onSource==='history';
+ const title=archive?'Lãi suất tham khảo · MMDaily':manual?'Lãi suất nhập tay':'Lãi suất qua đêm VND';
+ const options=[['market','Bình quân liên ngân hàng VND']];
+ if(state.onHistory.length)options.push(['history','MMDaily · lịch sử nội bộ']);
+ if(state.manual.length||state.canEditOn)options.push(['manual','Dữ liệu nhập tay']);
+ const selector='<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:12px;color:#435c74"><label for="fq-on-source">Chuỗi dữ liệu</label><select id="fq-on-source" data-on-filter="source" style="max-width:100%;border:1px solid #d6e0ec;background:white;color:#173a61;border-radius:8px;padding:7px 10px">'+options.map(([key,name])=>'<option value="'+key+'"'+(key===state.onSource?' selected':'')+'>'+name+'</option>').join('')+'</select></div>';
+ const validFeed=['secondary_source_crosschecked','official_source'].includes(on.status)&&on.code==='VND_ON'&&on.unit==='%/year';
+ const rows=archive?state.onHistory:manual?state.manual:validFeed&&Array.isArray(on.observations)?on.observations:[];
  const byDate=new Map();
- for(const x of state.onHistory)byDate.set(x.date,x);
- for(const x of crawled)byDate.set(x.date,x);
- for(const x of state.manual)if(/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isFinite(x.value)&&x.value>=0&&x.value<=25)byDate.set(x.date,{date:x.date,value:x.value});
+ for(const x of rows){
+  if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.date)||x.date>today||(!archive&&!manual&&x.date>on.asOf))continue;
+  if(Number.isFinite(x.value)&&x.value>=0&&x.value<=25)byDate.set(x.date,x);
+ }
  const points=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
  const displayed=filterOnTimeline(points,state.onRange,state.onYear,state.onMonth);
- const last=points.at(-1),prev=points.at(-2);
- const verified=['secondary_source_crosschecked','official_source'].includes(on.status);
- if(!last||(!verified&&!state.manual.length&&!state.onHistory.length)){host.innerHTML=cardHeader('Lãi suất qua đêm','—','%/năm','VND')+
-  '<p class="money-source-pending">Chuỗi ON đang chờ cập nhật.</p>'+onEntryForm();return;}
- const difference=prev?last.value-prev.value:null;
- host.innerHTML=cardHeader('Lãi suất qua đêm',fmt(last.value),'%/năm',dateVN(last.date))+
- '<p class="money-card-caption">'+(difference===null?'':((difference>=0?'+':'')+fmt(difference)+' điểm % so với '+dateVN(prev.date)))+'</p>'+
- onFilters(points)+
- '<div class="money-chart money-on-interactive">'+miniLine(displayed,{unit:'%/năm',title:'Lãi suất bình quân liên ngân hàng ON VND',color:'#326bbe',width:Math.max(250,host.clientWidth-36)})+'<div class="money-on-tooltip" role="tooltip" hidden><span data-on-tooltip-date></span><strong><span data-on-tooltip-rate></span> <small>%/năm</small></strong></div></div>'+
- onEntryForm();
+ const last=displayed.at(-1),prev=last?points[points.indexOf(last)-1]:null;
+ const diff=prev?Number((last.value-prev.value).toFixed(4)):null;
+ const checked=Date.parse(on.checkedAt||p.lastCheckedAt);
+ const checkedText=Number.isFinite(checked)?new Date(checked).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'chưa xác định';
+ const warn=on.checkState==='retained'||!Number.isFinite(checked)||Date.now()-checked>26*3600000||!points.length||Date.parse(today)-Date.parse(points.at(-1).date)>4*86400000;
+ const sources=archive?'MMDaily là chuỗi tham khảo nội bộ, có phương pháp khác với bình quân giao dịch của NHNN.':manual?'Số liệu nhập tay được hiển thị riêng.':
+  'Nguồn gốc NHNN · <a href="https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang" target="_blank" rel="noopener">Stockbiz</a> và <a href="https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248" target="_blank" rel="noopener">Dữ Liệu Kinh Tế</a> · Kiểm tra lúc '+checkedText+' (giờ Việt Nam).'+
+  (warn?'<br><strong style="color:#984901">Đang chờ xác minh bản mới. Chỉ hiển thị dữ liệu đã lưu.</strong>':'')+
+  (last&&on.verifiedDates?.includes(last.date)?'<br>Hai nguồn khớp ngày và lãi suất của phiên đang xem.':'');
+ const caption=diff===null?'':(diff>0?'+':'')+fmt(diff,4)+' điểm phần trăm so với '+dateVN(prev.date);
+ const chart=displayed.length>1?miniLine(displayed,{unit:'%/năm',title,color:'#326bbe',width:Math.max(250,host.clientWidth-36)}):'<p class="money-card-caption">'+(last?'Chỉ có một phiên trong khoảng đã chọn.':'Chưa có số liệu cho khoảng đã chọn.')+'</p>';
+ host.innerHTML=selector+cardHeader(title,last?fmt(last.value,4):'—','%/năm',last?dateVN(last.date):'Chưa có phiên')+
+ '<p class="money-card-caption">'+caption+'</p>'+onFilters(points)+
+ '<div class="money-chart money-on-interactive">'+chart+'<div class="money-on-tooltip" role="tooltip" hidden><span data-on-tooltip-date></span><strong><span data-on-tooltip-rate></span> <small>%/năm</small></strong></div></div>'+
+ '<div style="font-size:12px;color:#475e76;line-height:1.65;border-top:1px solid #e5ecf4;padding-top:9px">'+(displayed.length?displayed.length+' phiên · '+dateVN(displayed[0].date)+' – '+dateVN(last.date)+'<br>':'')+sources+'</div>'+onEntryForm();
  bindONTooltip();
 }
 function renderFutures(p){
@@ -277,7 +292,10 @@ document.addEventListener?.('click',event=>{
  if(download)downloadCurveCsv(download.dataset.downloadCurve);
 });
 document.addEventListener?.('change',event=>{
- if(event.target?.dataset?.onFilter==='year')state.onYear=event.target.value;
+ if(event.target?.dataset?.onFilter==='source'){
+  state.onSource=event.target.value;state.onYear='all';state.onMonth='all';state.onRange='1M';
+ }
+ else if(event.target?.dataset?.onFilter==='year')state.onYear=event.target.value;
  else if(event.target?.dataset?.onFilter==='month')state.onMonth=event.target.value;
  else return;
  if(state.payload)renderON(state.payload);
@@ -291,7 +309,7 @@ document.addEventListener?.('submit',async function(event){
  try{
   const r=await fetch('/api/market/on-observations',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({date,value})});
   if(!r.ok)throw Error((await r.json()).error||'Lưu không thành công');
-  await loadManualON();
+  state.onSource='manual';state.onYear='all';state.onMonth='all';await loadManualON();
   const fresh=$('finquery-on-entry-status');if(fresh)fresh.textContent='Đã cập nhật biểu đồ.';
  }catch(e){if(note)note.textContent=e.message||'Không lưu được';}
 });
@@ -316,7 +334,8 @@ async function load(){
       throw Error('Invalid schema');
     const stamp=Date.parse(d.lastCheckedAt||d.publishedAt||'');
     if(!Number.isFinite(stamp)||stamp>Date.now()+300000)throw Error('Timestamp invalid');
-    received=d;break;
+    if(!received||stamp>Date.parse(received.lastCheckedAt||received.publishedAt||''))received=d;
+    if(url===mirror||Date.now()-stamp<3600000)break;
    }catch(error){failure=error}
   }
   if(!received)throw failure||Error('Both verified market sources are unavailable');
@@ -349,5 +368,9 @@ if(onHost&&typeof ResizeObserver==='function'){
  new ResizeObserver(entries=>{const width=Math.round(entries[0]?.contentRect?.width||0);if(width&&Math.abs(width-prior)>12){prior=width;if(state.payload)renderON(state.payload);}}).observe(onHost);
 }
 window.FinLiquidityDerivatives={refresh:load,_test:{fmt,miniLine,tenorCurve,monthBar,dateVN,monthVN,safeURL,verifiedBondSpread,historyOnRows,filterOnTimeline},setData:payload=>{state.payload=payload;render();}};
+if(typeof window.setInterval==='function'){
+ window.setInterval(()=>{if(!document.hidden)load();},30*60*1000);
+ document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)load();});
+}
 load();loadManualON();loadONHistory();
 })();
