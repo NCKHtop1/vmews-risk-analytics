@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T14:03:26+00:00",
+  "updatedAt": "2026-12-24T06:22:20+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -50,6 +50,18 @@
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "recommendation": "MUA",
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "MBS-KBC-2026-12-23-c8df72ff",
+      "symbol": "KBC",
+      "broker": "MBS",
+      "brokerName": "MB Securities",
+      "publishedAt": "2026-12-23",
+      "title": "KBC – BCPT – Hưởng lợi từ hạ tầng Logistics phát triển",
+      "currency": "VND",
+      "sourceUrl": "https://www.mbs.com.vn/kbc-bcpt-huong-loi-tu-ha-tang-logistics-phat-trien/",
+      "recommendation": "BÁN",
+      "summary": "MBS công bố báo cáo ngày 23/12/2026 với khuyến nghị BÁN. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
     },
     {
       "id": "AAS-NKG-2026-12-23-cbd9b5a9",
