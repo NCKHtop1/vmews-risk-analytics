@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-12-24T06:13:50.939041+00:00",
+  "generatedAt": "2026-12-24T14:02:26.310240+00:00",
   "market": {
-    "score": 19.35064982933418,
+    "score": 35.57369300310887,
     "available": true,
-    "technical": 29.77023050666797,
+    "technical": 32.2928610304239,
     "analog20": {
-      "score": 0.0,
-      "rate": 0.0,
-      "threshold": -0.13261478475235752,
+      "score": 41.66666666666667,
+      "rate": 0.125,
+      "threshold": -0.1326035700416734,
       "matches": 40,
       "available": true,
       "examples": [
         {
-          "date": "2023-10-25",
-          "similarity": 0.7309993604268608,
-          "forwardDrawdown": -0.06669034955792363,
-          "event": false
-        },
-        {
-          "date": "2023-03-21",
-          "similarity": 0.7232504682066592,
-          "forwardDrawdown": 0.007855239512267298,
-          "event": false
-        },
-        {
-          "date": "2026-07-31",
-          "similarity": 0.7230163237955398,
-          "forwardDrawdown": -0.0052368893161578445,
-          "event": false
-        },
-        {
           "date": "2023-03-03",
-          "similarity": 0.7199473162871814,
+          "similarity": 0.7277655186097667,
           "forwardDrawdown": -0.0016296768186840893,
           "event": false
         },
         {
           "date": "2023-10-23",
-          "similarity": 0.7141268227441109,
+          "similarity": 0.7189578935525102,
           "forwardDrawdown": -0.05975152592072652,
+          "event": false
+        },
+        {
+          "date": "2023-10-25",
+          "similarity": 0.7153375361089517,
+          "forwardDrawdown": -0.06669034955792363,
+          "event": false
+        },
+        {
+          "date": "2023-03-06",
+          "similarity": 0.7103472052842787,
+          "forwardDrawdown": -0.003972115804098508,
+          "event": false
+        },
+        {
+          "date": "2023-10-24",
+          "similarity": 0.7007176341759875,
+          "forwardDrawdown": -0.07026863305205688,
           "event": false
         }
       ]
     },
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "ticker": "0P0000HY8X.VN",
-    "rows": 1574,
+    "rows": 1575,
     "source": "Yahoo Finance",
     "provider": "query1.finance.yahoo.com",
     "audit": [
@@ -53,7 +53,7 @@
         "source": "Yahoo Finance",
         "provider": "query1.finance.yahoo.com",
         "symbol": "0P0000HY8X.VN",
-        "rows": 1574,
+        "rows": 1575,
         "ok": true
       }
     ]
