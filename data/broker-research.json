@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T06:25:16+00:00",
+  "updatedAt": "2026-12-25T15:50:17+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -62,6 +62,17 @@
       "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
       "recommendation": "MUA",
       "summary": "VIX có báo cáo HPG ngày 25/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-NLG-2026-12-25-001b1c7b",
+      "symbol": "NLG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-25",
+      "title": "Gặp gỡ doanh nghiệp NLG – Cập nhật gặp gỡ doanh nghiệp",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo NLG ngày 25/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "VNDIRECT-POW-2026-12-24-f777f8ec",
