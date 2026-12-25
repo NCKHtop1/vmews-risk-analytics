@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-25T07:43:31+00:00",
+  "lastCheckedAt": "2026-12-25T17:49:44+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -13,7 +13,7 @@
     "status": "secondary_source_crosschecked",
     "originAgency": "NHNN",
     "frequency": "business_daily",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "source": "https://stockbiz.vn/vi-mo/du-lieu/lai-suat-lien-ngan-hang",
     "crossCheck": "https://dulieukinhte.com/du-lieu-dong/lai-suat-thi-truong-lien-ngan-hang-qua-dem-34248",
     "observations": [
@@ -236,6 +236,10 @@
       {
         "date": "2026-12-23",
         "value": 2.23
+      },
+      {
+        "date": "2026-12-24",
+        "value": 4.27
       }
     ],
     "verifiedDates": [
@@ -249,10 +253,11 @@
       "2026-12-18",
       "2026-12-21",
       "2026-12-22",
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-24"
     ],
-    "checkedAt": "2026-12-25T07:43:31+00:00",
-    "checkState": "retained"
+    "checkedAt": "2026-12-25T17:49:44+00:00",
+    "checkState": "confirmed"
   },
   "derivatives": {
     "source": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023563-0.html",
@@ -358,7 +363,6 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
-    "ON TimeoutError: The read operation timed out",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
@@ -492,12 +496,12 @@
     "1W": {
       "code": "VND_1W",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -587,6 +591,10 @@
         {
           "date": "2026-12-23",
           "value": 3.09
+        },
+        {
+          "date": "2026-12-24",
+          "value": 4.45
         }
       ],
       "verifiedDates": [
@@ -611,18 +619,19 @@
         "2026-12-18",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     },
     "2W": {
       "code": "VND_2W",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -712,6 +721,10 @@
         {
           "date": "2026-12-23",
           "value": 8.49
+        },
+        {
+          "date": "2026-12-24",
+          "value": 8.66
         }
       ],
       "verifiedDates": [
@@ -736,18 +749,19 @@
         "2026-12-18",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     },
     "1M": {
       "code": "VND_1M",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -837,6 +851,10 @@
         {
           "date": "2026-12-23",
           "value": 8.68
+        },
+        {
+          "date": "2026-12-24",
+          "value": 8.82
         }
       ],
       "verifiedDates": [
@@ -861,18 +879,19 @@
         "2026-12-18",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     },
     "3M": {
       "code": "VND_3M",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -962,22 +981,27 @@
         {
           "date": "2026-12-23",
           "value": 8.55
+        },
+        {
+          "date": "2026-12-24",
+          "value": 8.61
         }
       ],
       "verifiedDates": [
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     },
     "6M": {
       "code": "VND_6M",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1067,22 +1091,27 @@
         {
           "date": "2026-12-23",
           "value": 8.46
+        },
+        {
+          "date": "2026-12-24",
+          "value": 8.9
         }
       ],
       "verifiedDates": [
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     },
     "9M": {
       "code": "VND_9M",
       "unit": "%/year",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T07:43:31+00:00",
+      "checkedAt": "2026-12-25T17:49:44+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1172,11 +1201,16 @@
         {
           "date": "2026-12-23",
           "value": 9.6
+        },
+        {
+          "date": "2026-12-24",
+          "value": 9.6
         }
       ],
       "verifiedDates": [
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ]
     }
   }
