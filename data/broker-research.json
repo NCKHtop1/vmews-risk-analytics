@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T15:46:55+00:00",
+  "updatedAt": "2026-12-25T06:25:16+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -52,6 +52,60 @@
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "VIX-HPG-2026-12-25-176cd35a",
+      "symbol": "HPG",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-12-25",
+      "title": "HPG – Theo dõi khi giá đang giảm về các vùng dự kiến chờ Mua Kính gửi quý khách hàng, Công ty cổ phần chứng khoán VIX xin gửi báo cáo triển vọng cổ phiếu: “HPG – Theo dõi khi giá đang giảm về... XEM CHI TIẾT",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "recommendation": "MUA",
+      "summary": "VIX có báo cáo HPG ngày 25/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "VNDIRECT-POW-2026-12-24-f777f8ec",
+      "symbol": "POW",
+      "broker": "VNDIRECT",
+      "brokerName": "VNDS",
+      "publishedAt": "2026-12-24",
+      "title": "POW: Khuyến nghị KHẢ QUAN với giá mục tiêu 16,300 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/pow-khuyen-nghi-kha-quan-voi-gia-muc-tieu-16-300-dong-co-phieu-rpid6494.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 16300,
+      "summary": "VNDIRECT có báo cáo POW ngày 24/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 16.300 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "BETA-REE-2026-12-24-ff5f4fbc",
+      "symbol": "REE",
+      "broker": "BETA",
+      "brokerName": "BETA",
+      "publishedAt": "2026-12-24",
+      "title": "REE: Khuyến nghị MUA với giá mục tiêu 53,400 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/ree-khuyen-nghi-mua-voi-gia-muc-tieu-53-400-dong-co-phieu-rpid6493.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 53400,
+      "summary": "BETA có báo cáo REE ngày 24/12/2026 với khuyến nghị MUA, giá mục tiêu 53.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "MBS-KBC-2026-12-23-5b9539e7",
+      "symbol": "KBC",
+      "broker": "MBS",
+      "brokerName": "MBS",
+      "publishedAt": "2026-12-23",
+      "title": "KBC: Khuyến nghị KHẢ QUAN với giá mục tiêu 34,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/kbc-khuyen-nghi-kha-quan-voi-gia-muc-tieu-34-500-dong-co-phieu-rpid6499.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 34500,
+      "summary": "MBS có báo cáo KBC ngày 23/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 34.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
       "id": "MBS-KBC-2026-12-23-c8df72ff",
       "symbol": "KBC",
       "broker": "MBS",
@@ -62,6 +116,20 @@
       "sourceUrl": "https://www.mbs.com.vn/kbc-bcpt-huong-loi-tu-ha-tang-logistics-phat-trien/",
       "recommendation": "BÁN",
       "summary": "MBS công bố báo cáo ngày 23/12/2026 với khuyến nghị BÁN. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "KAFI-VPB-2026-12-23-46ef7d7c",
+      "symbol": "VPB",
+      "broker": "KAFI",
+      "brokerName": "KAFI",
+      "publishedAt": "2026-12-23",
+      "title": "VPB: Khuyến nghị KHẢ QUAN với giá mục tiêu 25,100 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vpb-khuyen-nghi-kha-quan-voi-gia-muc-tieu-25-100-dong-co-phieu-rpid6497.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 25100,
+      "summary": "KAFI có báo cáo VPB ngày 23/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 25.100 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "AAS-NKG-2026-12-23-cbd9b5a9",
@@ -75,6 +143,20 @@
       "dataProvider": "24HMONEY",
       "targetPrice": 9900,
       "summary": "AAS có báo cáo NKG ngày 23/12/2026 với giá mục tiêu 9.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "AAS-HSG-2026-12-23-8365b79d",
+      "symbol": "HSG",
+      "broker": "AAS",
+      "brokerName": "AAS",
+      "publishedAt": "2026-12-23",
+      "title": "HSG: Khuyến nghị NẮM GIỮ với giá mục tiêu 10,400 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hsg-khuyen-nghi-nam-giu-voi-gia-muc-tieu-10-400-dong-co-phieu-rpid6500.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "NẮM GIỮ",
+      "targetPrice": 10400,
+      "summary": "AAS có báo cáo HSG ngày 23/12/2026 với khuyến nghị NẮM GIỮ, giá mục tiêu 10.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VIKKIBANKS-MSN-2026-12-22-14b63891",
@@ -2691,6 +2773,17 @@
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/gmd-bao-cao-cap-nhat-kqkd-q3-2026-rpid6320.html",
       "dataProvider": "24HMONEY",
       "summary": "VIX có báo cáo GMD ngày 11/11/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VIX-GMD-2026-11-11-176cd35a",
+      "symbol": "GMD",
+      "broker": "VIX",
+      "brokerName": "VIX Securities",
+      "publishedAt": "2026-11-11",
+      "title": "GMD – Cập nhật kết quả kinh doanh Q3/2026 Kính gửi quý khách hàng, Công ty cổ phần chứng khoán VIX xin gửi báo cáo: “GMD – Cập nhật kết quả kinh doanh Q3/2026”. (Tiếp theo báo cáo... XEM CHI TIẾT 1 / 6 1 2 3 ... » » jQue",
+      "currency": "VND",
+      "sourceUrl": "https://vixs.vn/bao-cao-phan-tich/bao-cao-doanh-nghiep",
+      "summary": "VIX có báo cáo GMD ngày 11/11/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "VIX-GMD-2026-11-11-176cd35a",
@@ -12697,9 +12790,9 @@
       "currency": "VND",
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-33-800-dong-co-phieu-rpid5752.html",
       "dataProvider": "24HMONEY",
+      "summary": "ACBS có báo cáo HPG ngày 06/08/2026 với khuyến nghị MUA, giá mục tiêu 33.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành.",
       "recommendation": "MUA",
-      "targetPrice": 33800,
-      "summary": "ACBS có báo cáo HPG ngày 06/08/2026 với khuyến nghị MUA, giá mục tiêu 33.800 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+      "targetPrice": 33800
     },
     {
       "id": "SSV-MWG-2026-08-05-595ba5c8",
