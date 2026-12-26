@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-24",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-25T17:49:44+00:00",
+  "lastCheckedAt": "2026-12-26T07:21:17+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -256,8 +256,8 @@
       "2026-12-23",
       "2026-12-24"
     ],
-    "checkedAt": "2026-12-25T17:49:44+00:00",
-    "checkState": "confirmed"
+    "checkedAt": "2026-12-26T07:21:17+00:00",
+    "checkState": "retained"
   },
   "derivatives": {
     "source": "https://www.gov.hnx.vn/vi-vn/chi-tiet-tin-60023563-0.html",
@@ -363,6 +363,7 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
+    "ON HTTPError: HTTP Error 502: Bad Gateway",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
@@ -501,7 +502,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -631,7 +632,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -761,7 +762,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -891,7 +892,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1001,7 +1002,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1111,7 +1112,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-25T17:49:44+00:00",
+      "checkedAt": "2026-12-26T07:21:17+00:00",
       "checkState": "confirmed",
       "observations": [
         {
