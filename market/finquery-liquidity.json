@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-24",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-27T17:25:40+00:00",
+  "lastCheckedAt": "2026-12-28T08:15:59+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -256,7 +256,7 @@
       "2026-12-23",
       "2026-12-24"
     ],
-    "checkedAt": "2026-12-27T17:25:40+00:00",
+    "checkedAt": "2026-12-28T08:15:59+00:00",
     "checkState": "confirmed"
   },
   "derivatives": {
@@ -306,52 +306,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-28",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": -0.703
+        "value": -2.356
       },
       {
         "tenor": "ON",
-        "value": -0.747
+        "value": -2.444
       },
       {
         "tenor": "1W",
-        "value": 7.625
+        "value": 9.234
       },
       {
         "tenor": "2W",
-        "value": 4.444
+        "value": 5.378
       },
       {
         "tenor": "3W",
-        "value": 3.278
+        "value": 3.956
       },
       {
         "tenor": "1M",
-        "value": 3.078
+        "value": 3.178
       },
       {
         "tenor": "2M",
-        "value": 2.9
+        "value": 3.025
       },
       {
         "tenor": "3M",
-        "value": 2.728
+        "value": 2.953
       },
       {
         "tenor": "6M",
-        "value": 2.583
+        "value": 2.617
       },
       {
         "tenor": "9M",
-        "value": 2.567
+        "value": 2.598
       },
       {
         "tenor": "1Y",
-        "value": 2.561
+        "value": 2.591
       }
     ],
     "licenseStatus": "source_attributed",
@@ -369,7 +369,7 @@
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -377,47 +377,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": -0.703
+          "value": -2.356
         },
         {
           "tenor": "ON",
-          "value": -0.747
+          "value": -2.444
         },
         {
           "tenor": "1W",
-          "value": 7.625
+          "value": 9.234
         },
         {
           "tenor": "2W",
-          "value": 4.444
+          "value": 5.378
         },
         {
           "tenor": "3W",
-          "value": 3.278
+          "value": 3.956
         },
         {
           "tenor": "1M",
-          "value": 3.078
+          "value": 3.178
         },
         {
           "tenor": "2M",
-          "value": 2.9
+          "value": 3.025
         },
         {
           "tenor": "3M",
-          "value": 2.728
+          "value": 2.953
         },
         {
           "tenor": "6M",
-          "value": 2.583
+          "value": 2.617
         },
         {
           "tenor": "9M",
-          "value": 2.567
+          "value": 2.598
         },
         {
           "tenor": "1Y",
-          "value": 2.561
+          "value": 2.591
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -433,7 +433,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -453,19 +453,19 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.97
+          "value": 3.972
         },
         {
           "tenor": "5Y",
-          "value": 4.224
+          "value": 4.227
         },
         {
           "tenor": "7Y",
-          "value": 4.301
+          "value": 4.311
         },
         {
           "tenor": "10Y",
-          "value": 4.381
+          "value": 4.395
         },
         {
           "tenor": "15Y",
@@ -501,7 +501,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -631,7 +631,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -761,7 +761,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -891,7 +891,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1001,7 +1001,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
@@ -1111,7 +1111,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-27T17:25:40+00:00",
+      "checkedAt": "2026-12-28T08:15:59+00:00",
       "checkState": "confirmed",
       "observations": [
         {
