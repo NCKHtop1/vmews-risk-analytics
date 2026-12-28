@@ -1,20 +1,20 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-28T05:15:26.216397+00:00",
+  "generatedAt": "2026-12-28T20:56:50.053243+00:00",
   "method": "Immutable completed-EOD prequential test-then-score.",
   "summary": {
     "3": {
-      "matureOrigins": 80,
-      "nPredictions": 25462,
-      "alphaIC": -0.025516870864308726,
-      "directionHitRate": 0.5134231045685079,
+      "matureOrigins": 79,
+      "nPredictions": 25184,
+      "alphaIC": -0.024133732413958397,
+      "directionHitRate": 0.5155964778072861,
       "evidenceState": "MATURE"
     },
     "5": {
-      "matureOrigins": 78,
-      "nPredictions": 24825,
-      "alphaIC": 0.03882946575204825,
-      "directionHitRate": 0.5298277001676099,
+      "matureOrigins": 77,
+      "nPredictions": 24541,
+      "alphaIC": 0.03785558681385093,
+      "directionHitRate": 0.5305809042488062,
       "evidenceState": "MATURE"
     }
   },
@@ -1338,10 +1338,8 @@
           "directionHitRate": 0.4394904458598726
         },
         "5": {
-          "n": 284,
-          "marketReturn": -0.02460390743441236,
-          "alphaIC": 0.1138181439932422,
-          "directionHitRate": 0.47183098591549294
+          "n": 0,
+          "state": "IMMATURE"
         }
       }
     },
@@ -1364,10 +1362,8 @@
       "asOf": "2026-12-23",
       "horizons": {
         "3": {
-          "n": 278,
-          "marketReturn": -0.017476584820908258,
-          "alphaIC": -0.13478480844198462,
-          "directionHitRate": 0.34172661870503596
+          "n": 0,
+          "state": "IMMATURE"
         },
         "5": {
           "n": 0,
