@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T15:50:17+00:00",
+  "updatedAt": "2026-12-29T07:23:10+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -52,6 +52,17 @@
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-BSR-2026-12-28-001b1c7b",
+      "symbol": "BSR",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-28",
+      "title": "Cập nhật sự kiện lớn Đề xuất áp lại VAT 10% với xăng dầu từ 2027: Giá tăng trước Tết, ảnh hưởng thấp đến lợi nhuận của PLX và OIL PLX OIL BSR #Xăng dầu #Áp lại VAT #Giá xăng dầu tăng #VAT chờ khấu trừ #Lộ trình tăng thuế",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo BSR ngày 28/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "VIX-HPG-2026-12-25-176cd35a",
       "symbol": "HPG",
       "broker": "VIX",
@@ -89,6 +100,52 @@
       "summary": "VNDIRECT có báo cáo POW ngày 24/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 16.300 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
+      "id": "TCBS-VND-2026-12-24-001b1c7b",
+      "symbol": "VND",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Khác Thanh khoản ở mức nào thì mảng môi giới chứng khoán hòa vốn? SSI VCI HCM VND MBS SHS VIX #Chứng khoán #Ngưỡng hòa vốn tăng #Định phí tăng #Môi giới thua lỗ #Cạnh tranh phí Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VND ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-NLG-2026-12-24-001b1c7b",
+      "symbol": "NLG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "NLG #NLG #BĐS dân cư #Bán hàng chậm lại #Bán đất Waterpoint #Dự án Mizuki Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "BÁN",
+      "summary": "TCBS có báo cáo NLG ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-MBB-2026-12-24-001b1c7b",
+      "symbol": "MBB",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Cập nhật sự kiện lớn M&A Việt Nam 2026: thương vụ lớn hơn, nhưng cổ đông nhỏ lẻ chưa chắc hưởng lợi IMP NVB SHB TLG BID PDR DHG MSR MBB VPB #M&A quy mô lớn #Cổ đông nhỏ lẻ #Chào mua công khai #Phát hành riêng lẻ #Hủy niê",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo MBB ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-HPG-2026-12-24-001b1c7b",
+      "symbol": "HPG",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Cập nhật sự kiện lớn Thị trường carbon: mức phạt thấp, hạn ngạch phân hóa mạnh giữa các doanh nghiệp HPG POW NT2 HT1 PHR DPR GVR DRI QTP #Thị trường carbon #Nghị định 412 #Mức phạt thấp #Hạn ngạch phân hóa #Tín chỉ carbo",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo HPG ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "BETA-REE-2026-12-24-ff5f4fbc",
       "symbol": "REE",
       "broker": "BETA",
@@ -101,6 +158,17 @@
       "recommendation": "MUA",
       "targetPrice": 53400,
       "summary": "BETA có báo cáo REE ngày 24/12/2026 với khuyến nghị MUA, giá mục tiêu 53.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-MBB-2026-12-23-001b1c7b",
+      "symbol": "MBB",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-23",
+      "title": "Khác Triển vọng ngành Ngân hàng 2027: Định giá thấp, triển vọng phân hóa VCB CTG MBB VPB TCB #Ngân hàng #Định giá thấp #Triển vọng phân hóa #NIM ổn định #Chất lượng tài sản Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo MBB ngày 23/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "MBS-KBC-2026-12-23-5b9539e7",
@@ -180,6 +248,17 @@
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/msn-bao-cao-cap-nhat-kqkd-q3-2026-rpid6486.html",
       "dataProvider": "24HMONEY",
       "summary": "VIKKIBANKS có báo cáo MSN ngày 22/12/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-VJC-2026-12-22-001b1c7b",
+      "symbol": "VJC",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-22",
+      "title": "Cập nhật sự kiện lớn Cao điểm Tết 2027: lưu lượng tăng gần như chắc chắn, phần lợi nhuận thì chưa HVN VJC ACV #Hàng không #Cao điểm Tết #Lưu lượng khách tăng #Giá vé tăng mạnh #Phụ thu nhiên liệu Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VJC ngày 22/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "KBSV-HPG-2026-12-22-18b79d87",
