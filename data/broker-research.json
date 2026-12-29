@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T07:23:10+00:00",
+  "updatedAt": "2026-12-29T16:38:12+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -52,6 +52,44 @@
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "BSC-VCB-2026-12-29-25b7a6ab",
+      "symbol": "VCB",
+      "broker": "BSC",
+      "brokerName": "BIDV Securities",
+      "publishedAt": "2026-12-29",
+      "title": "X-Stock | VCB 52,500 +23%: Định giá đã chiết khấu sâu so với chất lượng tài sản",
+      "currency": "VND",
+      "sourceUrl": "https://www.bsc.com.vn/bao-cao/16367-x-stock-vcb-52500-23-dinh-gia-da-chiet-khau-sau-so-voi-chat-luong-tai-san",
+      "recommendation": "MUA",
+      "targetPrice": 52500,
+      "summary": "BSC công bố báo cáo ngày 29/12/2026 với khuyến nghị MUA, giá mục tiêu 52.500 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "BSC-VCB-2026-12-29-187b5fa0",
+      "symbol": "VCB",
+      "broker": "BSC",
+      "brokerName": "BSC",
+      "publishedAt": "2026-12-29",
+      "title": "VCB: Khuyến nghị MUA với giá mục tiêu 52,500 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/vcb-khuyen-nghi-mua-voi-gia-muc-tieu-52-500-dong-co-phieu-rpid6503.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 52500,
+      "summary": "BSC có báo cáo VCB ngày 29/12/2026 với khuyến nghị MUA, giá mục tiêu 52.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-PLX-2026-12-28-001b1c7b",
+      "symbol": "PLX",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-28",
+      "title": "Cập nhật sự kiện lớn Đề xuất áp lại VAT 10% với xăng dầu từ 2027: Giá tăng trước Tết, ảnh hưởng thấp đến lợi nhuận của PLX và OIL PLX OIL BSR #Xăng dầu #Áp lại VAT #Giá xăng dầu tăng #VAT chờ khấu trừ #Lộ trình tăng thuế",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo PLX ngày 28/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "TCBS-BSR-2026-12-28-001b1c7b",
       "symbol": "BSR",
       "broker": "TCBS",
@@ -61,6 +99,33 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo BSR ngày 28/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "BSC-BSR-2026-12-28-5399ceb0",
+      "symbol": "BSR",
+      "broker": "BSC",
+      "brokerName": "BIDV Securities",
+      "publishedAt": "2026-12-28",
+      "title": "X-Alpha | BSR 19,900 +5%: Đỉnh lợi nhuận đã qua, tiền ròng là điểm tựa",
+      "currency": "VND",
+      "sourceUrl": "https://www.bsc.com.vn/bao-cao/16360-x-alpha-bsr-19900-5-dinh-loi-nhuan-da-qua-tien-rong-la-diem-tua",
+      "recommendation": "MUA",
+      "targetPrice": 19900,
+      "summary": "BSC công bố báo cáo ngày 28/12/2026 với khuyến nghị MUA, giá mục tiêu 19.900 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "BSC-BSR-2026-12-28-999d4408",
+      "symbol": "BSR",
+      "broker": "BSC",
+      "brokerName": "BSC",
+      "publishedAt": "2026-12-28",
+      "title": "BSR: Khuyến nghị NẮM GIỮ với giá mục tiêu 19,900 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/bsr-khuyen-nghi-nam-giu-voi-gia-muc-tieu-19-900-dong-co-phieu-rpid6504.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "NẮM GIỮ",
+      "targetPrice": 19900,
+      "summary": "BSC có báo cáo BSR ngày 28/12/2026 với khuyến nghị NẮM GIỮ, giá mục tiêu 19.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VIX-HPG-2026-12-25-176cd35a",
@@ -75,6 +140,18 @@
       "summary": "VIX có báo cáo HPG ngày 25/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "VIKKIBANKS-MWG-2026-12-25-7c160389",
+      "symbol": "MWG",
+      "broker": "VIKKIBANKS",
+      "brokerName": "VikkiBankS",
+      "publishedAt": "2026-12-25",
+      "title": "MWG: Báo cáo cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/mwg-bao-cao-cap-nhat-kqkd-q3-2026-rpid6507.html",
+      "dataProvider": "24HMONEY",
+      "summary": "VIKKIBANKS có báo cáo MWG ngày 25/12/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
       "id": "TCBS-NLG-2026-12-25-001b1c7b",
       "symbol": "NLG",
       "broker": "TCBS",
@@ -84,6 +161,20 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo NLG ngày 25/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "SSV-CTD-2026-12-25-654b73f3",
+      "symbol": "CTD",
+      "broker": "SSV",
+      "brokerName": "SSV",
+      "publishedAt": "2026-12-25",
+      "title": "CTD: Khuyến nghị MUA với giá mục tiêu 92,900 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/ctd-khuyen-nghi-mua-voi-gia-muc-tieu-92-900-dong-co-phieu-rpid6508.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 92900,
+      "summary": "SSV có báo cáo CTD ngày 25/12/2026 với khuyến nghị MUA, giá mục tiêu 92.900 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "VNDIRECT-POW-2026-12-24-f777f8ec",
@@ -109,6 +200,18 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VND ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-PDR-2026-12-24-001b1c7b",
+      "symbol": "PDR",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Cập nhật sự kiện lớn M&A Việt Nam 2026: thương vụ lớn hơn, nhưng cổ đông nhỏ lẻ chưa chắc hưởng lợi IMP NVB SHB TLG BID PDR DHG MSR MBB VPB #M&A quy mô lớn #Cổ đông nhỏ lẻ #Chào mua công khai #Phát hành riêng lẻ #Hủy niê",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo PDR ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-NLG-2026-12-24-001b1c7b",
@@ -146,6 +249,17 @@
       "summary": "TCBS có báo cáo HPG ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "TCBS-HCM-2026-12-24-001b1c7b",
+      "symbol": "HCM",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Khác Thanh khoản ở mức nào thì mảng môi giới chứng khoán hòa vốn? SSI VCI HCM VND MBS SHS VIX #Chứng khoán #Ngưỡng hòa vốn tăng #Định phí tăng #Môi giới thua lỗ #Cạnh tranh phí Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo HCM ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
       "id": "BETA-REE-2026-12-24-ff5f4fbc",
       "symbol": "REE",
       "broker": "BETA",
@@ -158,6 +272,17 @@
       "recommendation": "MUA",
       "targetPrice": 53400,
       "summary": "BETA có báo cáo REE ngày 24/12/2026 với khuyến nghị MUA, giá mục tiêu 53.400 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-VPB-2026-12-23-001b1c7b",
+      "symbol": "VPB",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-23",
+      "title": "Khác Triển vọng ngành Ngân hàng 2027: Định giá thấp, triển vọng phân hóa VCB CTG MBB VPB TCB #Ngân hàng #Định giá thấp #Triển vọng phân hóa #NIM ổn định #Chất lượng tài sản Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VPB ngày 23/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-MBB-2026-12-23-001b1c7b",
@@ -248,6 +373,17 @@
       "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/msn-bao-cao-cap-nhat-kqkd-q3-2026-rpid6486.html",
       "dataProvider": "24HMONEY",
       "summary": "VIKKIBANKS có báo cáo MSN ngày 22/12/2026. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-VJC-2026-12-22-001b1c7b",
+      "symbol": "VJC",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-22",
+      "title": "Cập nhật sự kiện lớn Cao điểm Tết 2027: lưu lượng tăng gần như chắc chắn, phần lợi nhuận thì chưa HVN VJC ACV #Hàng không #Cao điểm Tết #Lưu lượng khách tăng #Giá vé tăng mạnh #Phụ thu nhiên liệu Xem báo cáo Tải file Xem",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VJC ngày 22/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-VJC-2026-12-22-001b1c7b",
