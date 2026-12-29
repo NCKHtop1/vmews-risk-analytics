@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-24",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-28T21:34:06+00:00",
+  "lastCheckedAt": "2026-12-29T08:24:52+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -256,7 +256,7 @@
       "2026-12-23",
       "2026-12-24"
     ],
-    "checkedAt": "2026-12-28T21:34:06+00:00",
+    "checkedAt": "2026-12-29T08:24:52+00:00",
     "checkState": "retained"
   },
   "derivatives": {
@@ -306,52 +306,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": -2.356
+        "value": -3.397
       },
       {
         "tenor": "ON",
-        "value": -2.444
+        "value": -3.478
       },
       {
         "tenor": "1W",
-        "value": 9.234
+        "value": 12.103
       },
       {
         "tenor": "2W",
-        "value": 5.378
+        "value": 6.163
       },
       {
         "tenor": "3W",
-        "value": 3.956
+        "value": 4.456
       },
       {
         "tenor": "1M",
-        "value": 3.178
+        "value": 3.569
       },
       {
         "tenor": "2M",
-        "value": 3.025
+        "value": 3.25
       },
       {
         "tenor": "3M",
-        "value": 2.953
+        "value": 3.183
       },
       {
         "tenor": "6M",
-        "value": 2.617
+        "value": 2.713
       },
       {
         "tenor": "9M",
-        "value": 2.598
+        "value": 2.73
       },
       {
         "tenor": "1Y",
-        "value": 2.591
+        "value": 2.727
       }
     ],
     "licenseStatus": "source_attributed",
@@ -363,7 +363,7 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
-    "ON ValueError: Latest confirmed ON date more than four days old",
+    "ON ValueError: Newer ON date not confirmed by both feeds",
     "1W newest date not confirmed or delayed",
     "2W newest date not confirmed or delayed",
     "1M newest date not confirmed or delayed",
@@ -376,7 +376,7 @@
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -384,47 +384,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": -2.356
+          "value": -3.397
         },
         {
           "tenor": "ON",
-          "value": -2.444
+          "value": -3.478
         },
         {
           "tenor": "1W",
-          "value": 9.234
+          "value": 12.103
         },
         {
           "tenor": "2W",
-          "value": 5.378
+          "value": 6.163
         },
         {
           "tenor": "3W",
-          "value": 3.956
+          "value": 4.456
         },
         {
           "tenor": "1M",
-          "value": 3.178
+          "value": 3.569
         },
         {
           "tenor": "2M",
-          "value": 3.025
+          "value": 3.25
         },
         {
           "tenor": "3M",
-          "value": 2.953
+          "value": 3.183
         },
         {
           "tenor": "6M",
-          "value": 2.617
+          "value": 2.713
         },
         {
           "tenor": "9M",
-          "value": 2.598
+          "value": 2.73
         },
         {
           "tenor": "1Y",
-          "value": 2.591
+          "value": 2.727
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -440,7 +440,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -460,19 +460,19 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.972
+          "value": 3.971
         },
         {
           "tenor": "5Y",
-          "value": 4.227
+          "value": 4.226
         },
         {
           "tenor": "7Y",
-          "value": 4.311
+          "value": 4.307
         },
         {
           "tenor": "10Y",
-          "value": 4.395
+          "value": 4.376
         },
         {
           "tenor": "15Y",
@@ -508,7 +508,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
@@ -638,7 +638,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
@@ -768,7 +768,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
@@ -898,7 +898,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
@@ -1008,7 +1008,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
@@ -1118,7 +1118,7 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-28T21:34:06+00:00",
+      "checkedAt": "2026-12-29T08:24:52+00:00",
       "checkState": "retained",
       "observations": [
         {
