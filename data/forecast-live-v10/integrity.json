@@ -1,14 +1,14 @@
 {
   "version": "VMEWS-FORECAST-LIVE-10.0.0",
-  "generatedAt": "2026-12-30T05:27:57.491784+00:00",
+  "generatedAt": "2026-12-30T17:48:55.297324+00:00",
   "status": "PASS",
-  "asOf": "2026-12-30",
-  "archiveStatus": "CREATED",
+  "asOf": "2026-12-29",
+  "archiveStatus": "REVISION_DETECTED_PRESERVED_FIRST_ARCHIVE",
   "universeRequested": 388,
   "currentResolvedSymbols": 386,
-  "currentAlignedSymbols": 312,
+  "currentAlignedSymbols": 377,
   "currentSourceCounts": {
-    "YAHOO_PRIMARY": 312
+    "YAHOO_PRIMARY": 377
   },
   "archivedSymbols": 312,
   "archivedSourceCounts": {
@@ -16,6 +16,6 @@
   },
   "modelVersion": "VMEWS-FORECAST-10.1.0",
   "timeBasis": "COMPLETED_EOD_ONLY",
-  "snapshotHash": "c9adb366c3f8bcc46732e43fa4cdd63b493b5b78cc6d3c848dbb3d14e4f91e20",
+  "snapshotHash": "fdcfcb9c5339c176308b76de219eec98feb1f411403b07f455ee3fd3279eda62",
   "badHashes": []
 }
