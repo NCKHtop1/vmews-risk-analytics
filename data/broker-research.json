@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T16:38:12+00:00",
+  "updatedAt": "2026-12-30T06:48:18+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -200,6 +200,17 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VND ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VCI-2026-12-24-001b1c7b",
+      "symbol": "VCI",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Khác Thanh khoản ở mức nào thì mảng môi giới chứng khoán hòa vốn? SSI VCI HCM VND MBS SHS VIX #Chứng khoán #Ngưỡng hòa vốn tăng #Định phí tăng #Môi giới thua lỗ #Cạnh tranh phí Xem báo cáo Tải file",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VCI ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-PDR-2026-12-24-001b1c7b",

@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-29T16:38:31+00:00",
+  "checkedAt": "2026-12-30T06:48:48+00:00",
   "sourcesTotal": 3,
   "sourcesReachable": 3,
-  "eventsDiscoveredThisRun": 3840,
-  "storedEvents": 5961,
+  "eventsDiscoveredThisRun": 3829,
+  "storedEvents": 5964,
   "sources": [
     {
       "code": "VSDC",
       "name": "Tổng công ty Lưu ký và Bù trừ Chứng khoán Việt Nam",
-      "checkedAt": "2026-12-29T16:38:13+00:00",
+      "checkedAt": "2026-12-30T06:48:18+00:00",
       "kind": "health",
       "status": "reachable",
       "parsed": 0,
@@ -18,7 +18,7 @@
     {
       "code": "HOSE",
       "name": "Sở GDCK TP.HCM",
-      "checkedAt": "2026-12-29T16:38:14+00:00",
+      "checkedAt": "2026-12-30T06:48:20+00:00",
       "kind": "health",
       "status": "reachable",
       "parsed": 0,
@@ -28,10 +28,10 @@
     {
       "code": "24HMONEY_EVENTS",
       "name": "24HMoney - sự kiện theo mã",
-      "checkedAt": "2026-12-29T16:38:16+00:00",
+      "checkedAt": "2026-12-30T06:48:23+00:00",
       "kind": "24hmoney_events",
       "status": "ok",
-      "parsed": 3840,
+      "parsed": 3829,
       "reachable": 100
     }
   ]
