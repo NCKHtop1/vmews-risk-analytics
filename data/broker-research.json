@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T06:48:18+00:00",
+  "updatedAt": "2026-12-30T16:18:06+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -52,6 +52,34 @@
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
+      "id": "VNDIRECT-HDB-2026-12-30-15489d68",
+      "symbol": "HDB",
+      "broker": "VNDIRECT",
+      "brokerName": "VNDS",
+      "publishedAt": "2026-12-30",
+      "title": "HDB: Khuyến nghị KHẢ QUAN với giá mục tiêu 27,100 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hdb-khuyen-nghi-kha-quan-voi-gia-muc-tieu-27-100-dong-co-phieu-rpid6509.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "KHẢ QUAN",
+      "targetPrice": 27100,
+      "summary": "VNDIRECT có báo cáo HDB ngày 30/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 27.100 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "VDSC-HDB-2026-12-29-31054ef7",
+      "symbol": "HDB",
+      "broker": "VDSC",
+      "brokerName": "VDSC",
+      "publishedAt": "2026-12-29",
+      "title": "HDB: Khuyến nghị MUA với giá mục tiêu 26,000 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/hdb-khuyen-nghi-mua-voi-gia-muc-tieu-26-000-dong-co-phieu-rpid6512.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 26000,
+      "summary": "VDSC có báo cáo HDB ngày 29/12/2026 với khuyến nghị MUA, giá mục tiêu 26.000 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
       "id": "BSC-VCB-2026-12-29-25b7a6ab",
       "symbol": "VCB",
       "broker": "BSC",
@@ -77,6 +105,20 @@
       "recommendation": "MUA",
       "targetPrice": 52500,
       "summary": "BSC có báo cáo VCB ngày 29/12/2026 với khuyến nghị MUA, giá mục tiêu 52.500 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "AAS-ANV-2026-12-29-0c7e33e7",
+      "symbol": "ANV",
+      "broker": "AAS",
+      "brokerName": "AAS",
+      "publishedAt": "2026-12-29",
+      "title": "ANV: Khuyến nghị MUA TÍCH LŨY với giá mục tiêu 23,100 đồng/cổ phiếu",
+      "currency": "VND",
+      "sourceUrl": "https://24hmoney.vn/bao-cao-phan-tich/anv-khuyen-nghi-mua-tich-luy-voi-gia-muc-tieu-23-100-dong-co-phieu-rpid6513.html",
+      "dataProvider": "24HMONEY",
+      "recommendation": "MUA",
+      "targetPrice": 23100,
+      "summary": "AAS có báo cáo ANV ngày 29/12/2026 với khuyến nghị MUA, giá mục tiêu 23.100 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
     },
     {
       "id": "TCBS-PLX-2026-12-28-001b1c7b",
@@ -200,6 +242,17 @@
       "currency": "VND",
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "summary": "TCBS có báo cáo VND ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "TCBS-VIX-2026-12-24-001b1c7b",
+      "symbol": "VIX",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Khác Thanh khoản ở mức nào thì mảng môi giới chứng khoán hòa vốn? SSI VCI HCM VND MBS SHS VIX #Chứng khoán #Ngưỡng hòa vốn tăng #Định phí tăng #Môi giới thua lỗ #Cạnh tranh phí Xem báo cáo Tải file Xem thêm (function ()",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "summary": "TCBS có báo cáo VIX ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-VCI-2026-12-24-001b1c7b",
