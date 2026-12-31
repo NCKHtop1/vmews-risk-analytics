@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-29",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-30T18:30:49+00:00",
+  "lastCheckedAt": "2026-12-31T07:59:38+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -261,7 +261,7 @@
       "2026-12-24",
       "2026-12-25"
     ],
-    "checkedAt": "2026-12-30T18:30:49+00:00",
+    "checkedAt": "2026-12-31T07:59:38+00:00",
     "checkState": "retained"
   },
   "derivatives": {
@@ -311,52 +311,52 @@
     "instrument": "USD/VND FX Swap",
     "measurement": "FX Swap implied yield curve",
     "unit": "%/năm",
-    "asOf": "2026-12-30",
+    "asOf": "2026-12-31",
     "status": "verified",
     "points": [
       {
         "tenor": "SPOT",
-        "value": 7.809
+        "value": 5.666
       },
       {
         "tenor": "ON",
-        "value": -4.272
+        "value": 5.853
       },
       {
         "tenor": "1W",
-        "value": 6.869
+        "value": 4.225
       },
       {
         "tenor": "2W",
-        "value": 4.088
+        "value": 2.984
       },
       {
         "tenor": "3W",
-        "value": 3.466
+        "value": 2.616
       },
       {
         "tenor": "1M",
-        "value": 3.017
+        "value": 2.538
       },
       {
         "tenor": "2M",
-        "value": 3.375
+        "value": 2.93
       },
       {
         "tenor": "3M",
-        "value": 3.171
+        "value": 2.747
       },
       {
         "tenor": "6M",
-        "value": 2.78
+        "value": 2.644
       },
       {
         "tenor": "9M",
-        "value": 2.767
+        "value": 2.642
       },
       {
         "tenor": "1Y",
-        "value": 2.767
+        "value": 2.641
       }
     ],
     "licenseStatus": "source_attributed",
@@ -368,20 +368,14 @@
     "sourceAttribution": "VBMA public reference curve"
   },
   "sourceIssues": [
-    "ON ValueError: Latest confirmed ON date more than four days old",
-    "1W newest date not confirmed or delayed",
-    "2W newest date not confirmed or delayed",
-    "1M newest date not confirmed or delayed",
-    "3M awaiting agreement by tenor and date",
-    "6M awaiting agreement by tenor and date",
-    "9M awaiting agreement by tenor and date",
+    "ON ValueError: Newer ON date not confirmed by both feeds",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
   "vbmaCurves": {
     "swap": {
       "status": "verified",
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "unit": "%/năm",
       "measurement": "FX Swap implied yield curve",
       "dateLayout": "MM/DD/YYYY",
@@ -389,47 +383,47 @@
       "points": [
         {
           "tenor": "SPOT",
-          "value": 7.809
+          "value": 5.666
         },
         {
           "tenor": "ON",
-          "value": -4.272
+          "value": 5.853
         },
         {
           "tenor": "1W",
-          "value": 6.869
+          "value": 4.225
         },
         {
           "tenor": "2W",
-          "value": 4.088
+          "value": 2.984
         },
         {
           "tenor": "3W",
-          "value": 3.466
+          "value": 2.616
         },
         {
           "tenor": "1M",
-          "value": 3.017
+          "value": 2.538
         },
         {
           "tenor": "2M",
-          "value": 3.375
+          "value": 2.93
         },
         {
           "tenor": "3M",
-          "value": 3.171
+          "value": 2.747
         },
         {
           "tenor": "6M",
-          "value": 2.78
+          "value": 2.644
         },
         {
           "tenor": "9M",
-          "value": 2.767
+          "value": 2.642
         },
         {
           "tenor": "1Y",
-          "value": 2.767
+          "value": 2.641
         }
       ],
       "source": "https://vbma.org.vn/csv/markets/charts/vi/fx_swap_curve.csv",
@@ -445,7 +439,7 @@
     },
     "gov_bond": {
       "status": "verified",
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "unit": "%/năm",
       "measurement": "Government Bond Yield",
       "dateLayout": "MM/DD/YYYY",
@@ -465,19 +459,19 @@
         },
         {
           "tenor": "4Y",
-          "value": 3.971
+          "value": 3.969
         },
         {
           "tenor": "5Y",
-          "value": 4.226
+          "value": 4.221
         },
         {
           "tenor": "7Y",
-          "value": 4.28
+          "value": 4.244
         },
         {
           "tenor": "10Y",
-          "value": 4.347
+          "value": 4.308
         },
         {
           "tenor": "15Y",
@@ -508,13 +502,13 @@
     "1W": {
       "code": "VND_1W",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -611,6 +605,14 @@
         {
           "date": "2026-12-25",
           "value": 5.42
+        },
+        {
+          "date": "2026-12-28",
+          "value": 9.48
+        },
+        {
+          "date": "2026-12-29",
+          "value": 11.07
         }
       ],
       "verifiedDates": [
@@ -637,19 +639,21 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29"
       ]
     },
     "2W": {
       "code": "VND_2W",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -746,6 +750,14 @@
         {
           "date": "2026-12-25",
           "value": 8.9
+        },
+        {
+          "date": "2026-12-28",
+          "value": 9.06
+        },
+        {
+          "date": "2026-12-29",
+          "value": 9.34
         }
       ],
       "verifiedDates": [
@@ -772,19 +784,21 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29"
       ]
     },
     "1M": {
       "code": "VND_1M",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -881,6 +895,14 @@
         {
           "date": "2026-12-25",
           "value": 8.46
+        },
+        {
+          "date": "2026-12-28",
+          "value": 8.45
+        },
+        {
+          "date": "2026-12-29",
+          "value": 9.71
         }
       ],
       "verifiedDates": [
@@ -907,19 +929,21 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29"
       ]
     },
     "3M": {
       "code": "VND_3M",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -1016,25 +1040,34 @@
         {
           "date": "2026-12-25",
           "value": 9.0
+        },
+        {
+          "date": "2026-12-28",
+          "value": 9.0
+        },
+        {
+          "date": "2026-12-29",
+          "value": 6.93
         }
       ],
       "verifiedDates": [
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-29"
       ]
     },
     "6M": {
       "code": "VND_6M",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -1131,25 +1164,34 @@
         {
           "date": "2026-12-25",
           "value": 8.03
+        },
+        {
+          "date": "2026-12-28",
+          "value": 8.5
+        },
+        {
+          "date": "2026-12-29",
+          "value": 8.8
         }
       ],
       "verifiedDates": [
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-29"
       ]
     },
     "9M": {
       "code": "VND_9M",
       "unit": "%/year",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-29",
       "source": "https://dulieukinhte.com/du-lieu/lai-suat-dieu-hanh-lien-ngan-hang-391",
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-30T18:30:49+00:00",
-      "checkState": "retained",
+      "checkedAt": "2026-12-31T07:59:38+00:00",
+      "checkState": "confirmed",
       "observations": [
         {
           "date": "2026-11-23",
@@ -1246,13 +1288,22 @@
         {
           "date": "2026-12-25",
           "value": 8.3
+        },
+        {
+          "date": "2026-12-28",
+          "value": 8.3
+        },
+        {
+          "date": "2026-12-29",
+          "value": 8.3
         }
       ],
       "verifiedDates": [
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-29"
       ]
     }
   }
