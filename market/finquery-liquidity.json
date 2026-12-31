@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-29",
   "publishedAt": "2026-12-23T15:10:22+00:00",
-  "lastCheckedAt": "2026-12-31T07:59:38+00:00",
+  "lastCheckedAt": "2026-12-31T18:51:27+00:00",
   "mode": "SOURCE_REFERENCE",
   "title": "Interbank VND & HNX futures; VBMA FX swap curve if verified",
   "disclaimer": "Public observation archive, no investment signals, no invented observations.",
@@ -261,7 +261,7 @@
       "2026-12-24",
       "2026-12-25"
     ],
-    "checkedAt": "2026-12-31T07:59:38+00:00",
+    "checkedAt": "2026-12-31T18:51:27+00:00",
     "checkState": "retained"
   },
   "derivatives": {
@@ -369,6 +369,12 @@
   },
   "sourceIssues": [
     "ON ValueError: Newer ON date not confirmed by both feeds",
+    "1W newest date not confirmed or delayed",
+    "2W newest date not confirmed or delayed",
+    "1M newest date not confirmed or delayed",
+    "3M awaiting agreement by tenor and date",
+    "6M awaiting agreement by tenor and date",
+    "9M awaiting agreement by tenor and date",
     "VBMA fi_bond: source observation stale 2026-02-06",
     "VBMA short_benchmark: source observation stale 2022-10-18"
   ],
@@ -507,8 +513,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
@@ -652,8 +658,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
@@ -797,8 +803,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
@@ -942,8 +948,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
@@ -1066,8 +1072,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
@@ -1190,8 +1196,8 @@
       "crossCheck": "https://tygiachoden.com/lai-suat-lien-ngan-hang/",
       "originAgency": "NHNN",
       "status": "secondary_source_crosschecked",
-      "checkedAt": "2026-12-31T07:59:38+00:00",
-      "checkState": "confirmed",
+      "checkedAt": "2026-12-31T18:51:27+00:00",
+      "checkState": "retained",
       "observations": [
         {
           "date": "2026-11-23",
