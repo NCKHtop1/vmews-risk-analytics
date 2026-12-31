@@ -1,15 +1,15 @@
 {
   "version": "FINQUERY-PORTFOLIO-ADVISOR-RESEARCH-1.0",
-  "asOf": "2026-12-30",
-  "generatedAt": "2026-12-30T18:11:17.917Z",
+  "asOf": "2026-12-31",
+  "generatedAt": "2026-12-31T18:17:40.648Z",
   "status": "RESEARCH_ONLY",
   "publication": "RESEARCH_ONLY",
   "source": {
     "history": "financial-market-data/history",
-    "quoteDate": "2026-12-30",
-    "riskDate": "2026-12-30",
-    "marketRevision": "cf93efc598b671a7ecc17f505926056727599b47",
-    "quoteSourceTime": "2026-12-30T07:45:00+00:00",
+    "quoteDate": "2026-12-31",
+    "riskDate": "2026-12-31",
+    "marketRevision": "70844d48a3314a02cf9eb44b7fa7ebf850ffbfc8",
+    "quoteSourceTime": "2026-12-31T07:45:00+00:00",
     "riskMethod": "FINQUERY-RISK-RULES-2.0"
   },
   "warnings": [
@@ -21,11 +21,11 @@
     "input": 70,
     "historyReady": 70,
     "liquid": 70,
-    "withSignal": 13,
+    "withSignal": 15,
     "classified": 70
   },
   "reason": null,
-  "eligibleCount": 13,
+  "eligibleCount": 15,
   "models": {
     "defensive": {
       "profile": "defensive",
@@ -33,99 +33,100 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "CTD",
-          "sectorId": "construction",
+          "symbol": "VJC",
+          "sectorId": "transport",
           "weightPct": 7.5,
-          "score": 61,
-          "turnoverVnd": 24768105500,
-          "volatility": 0.3741,
-          "price": 69600,
+          "score": 75,
+          "turnoverVnd": 132125783000,
+          "volatility": 0.2422,
+          "price": 158000,
+          "matchedStrategies": [
+            "breakout_volume",
+            "ema_adx"
+          ]
+        },
+        {
+          "symbol": "MSB",
+          "sectorId": "banking",
+          "weightPct": 7.5,
+          "score": 63,
+          "turnoverVnd": 98525888000,
+          "volatility": 0.1962,
+          "price": 16200,
           "matchedStrategies": [
             "breakout_volume",
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "HSG",
-          "sectorId": "steel",
-          "weightPct": 7.5,
-          "score": 59,
-          "turnoverVnd": 37311945950,
-          "volatility": 0.3699,
-          "price": 10050,
-          "matchedStrategies": [
-            "breakout_volume",
-            "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "FTS",
-          "sectorId": "securities",
-          "weightPct": 7.5,
-          "score": 57,
-          "turnoverVnd": 24657626250,
-          "volatility": 0.4193,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VNM",
-          "sectorId": "consumer",
-          "weightPct": 7.5,
-          "score": 52,
-          "turnoverVnd": 109370358500,
-          "volatility": 0.2356,
-          "price": 55000,
-          "matchedStrategies": [
-            "breakout_volume"
           ]
         },
         {
           "symbol": "VIC",
           "sectorId": "real-estate",
           "weightPct": 7.5,
-          "score": 51,
-          "turnoverVnd": 371034074500,
-          "volatility": 0.317,
-          "price": 245000,
+          "score": 62,
+          "turnoverVnd": 378767915500,
+          "volatility": 0.3173,
+          "price": 246800,
           "matchedStrategies": [
-            "ema_adx"
+            "ema_adx",
+            "macd_rsi"
           ]
         },
         {
-          "symbol": "PDR",
-          "sectorId": "real-estate",
-          "weightPct": 7.5,
-          "score": 35,
-          "turnoverVnd": 62562899350,
-          "volatility": 0.2542,
-          "price": 9000,
-          "matchedStrategies": [
-            "bollinger_rebound"
-          ]
-        },
-        {
-          "symbol": "SHB",
+          "symbol": "VIB",
           "sectorId": "banking",
           "weightPct": 7.5,
-          "score": 35,
-          "turnoverVnd": 241476702000,
-          "volatility": 0.2939,
-          "price": 9230,
+          "score": 57,
+          "turnoverVnd": 66244637500,
+          "volatility": 0.2132,
+          "price": 13800,
           "matchedStrategies": [
-            "bollinger_rebound"
+            "breakout_volume"
           ]
         },
         {
-          "symbol": "VCG",
-          "sectorId": "construction",
+          "symbol": "PVD",
+          "sectorId": "oil-gas",
           "weightPct": 7.5,
-          "score": 35,
-          "turnoverVnd": 26660351250,
-          "volatility": 0.3331,
-          "price": 11150,
+          "score": 50,
+          "turnoverVnd": 55530028750,
+          "volatility": 0.3472,
+          "price": 16000,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "NT2",
+          "sectorId": "utilities",
+          "weightPct": 7.5,
+          "score": 49,
+          "turnoverVnd": 12989097500,
+          "volatility": 0.2726,
+          "price": 22750,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "HDB",
+          "sectorId": "banking",
+          "weightPct": 7.5,
+          "score": 48,
+          "turnoverVnd": 257960145000,
+          "volatility": 0.4889,
+          "price": 20800,
+          "matchedStrategies": [
+            "breakout_volume"
+          ]
+        },
+        {
+          "symbol": "GAS",
+          "sectorId": "oil-gas",
+          "weightPct": 7.5,
+          "score": 39,
+          "turnoverVnd": 43042603000,
+          "volatility": 0.3048,
+          "price": 65500,
           "matchedStrategies": [
             "bollinger_rebound"
           ]
@@ -135,7 +136,7 @@
       "targetCashPct": 40,
       "maxStockPct": 12,
       "maxSectorPct": 30,
-      "qualifiedCount": 13,
+      "qualifiedCount": 15,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     },
@@ -145,99 +146,100 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "CTD",
-          "sectorId": "construction",
+          "symbol": "VJC",
+          "sectorId": "transport",
           "weightPct": 10,
-          "score": 61,
-          "turnoverVnd": 24768105500,
-          "volatility": 0.3741,
-          "price": 69600,
+          "score": 75,
+          "turnoverVnd": 132125783000,
+          "volatility": 0.2422,
+          "price": 158000,
+          "matchedStrategies": [
+            "breakout_volume",
+            "ema_adx"
+          ]
+        },
+        {
+          "symbol": "MSB",
+          "sectorId": "banking",
+          "weightPct": 10,
+          "score": 63,
+          "turnoverVnd": 98525888000,
+          "volatility": 0.1962,
+          "price": 16200,
           "matchedStrategies": [
             "breakout_volume",
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "HSG",
-          "sectorId": "steel",
-          "weightPct": 10,
-          "score": 59,
-          "turnoverVnd": 37311945950,
-          "volatility": 0.3699,
-          "price": 10050,
-          "matchedStrategies": [
-            "breakout_volume",
-            "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "FTS",
-          "sectorId": "securities",
-          "weightPct": 10,
-          "score": 57,
-          "turnoverVnd": 24657626250,
-          "volatility": 0.4193,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VNM",
-          "sectorId": "consumer",
-          "weightPct": 10,
-          "score": 52,
-          "turnoverVnd": 109370358500,
-          "volatility": 0.2356,
-          "price": 55000,
-          "matchedStrategies": [
-            "breakout_volume"
           ]
         },
         {
           "symbol": "VIC",
           "sectorId": "real-estate",
           "weightPct": 10,
-          "score": 51,
-          "turnoverVnd": 371034074500,
-          "volatility": 0.317,
-          "price": 245000,
+          "score": 62,
+          "turnoverVnd": 378767915500,
+          "volatility": 0.3173,
+          "price": 246800,
           "matchedStrategies": [
-            "ema_adx"
+            "ema_adx",
+            "macd_rsi"
           ]
         },
         {
-          "symbol": "PDR",
-          "sectorId": "real-estate",
-          "weightPct": 10,
-          "score": 35,
-          "turnoverVnd": 62562899350,
-          "volatility": 0.2542,
-          "price": 9000,
-          "matchedStrategies": [
-            "bollinger_rebound"
-          ]
-        },
-        {
-          "symbol": "SHB",
+          "symbol": "VIB",
           "sectorId": "banking",
           "weightPct": 10,
-          "score": 35,
-          "turnoverVnd": 241476702000,
-          "volatility": 0.2939,
-          "price": 9230,
+          "score": 57,
+          "turnoverVnd": 66244637500,
+          "volatility": 0.2132,
+          "price": 13800,
           "matchedStrategies": [
-            "bollinger_rebound"
+            "breakout_volume"
           ]
         },
         {
-          "symbol": "VCG",
-          "sectorId": "construction",
+          "symbol": "PVD",
+          "sectorId": "oil-gas",
           "weightPct": 10,
-          "score": 35,
-          "turnoverVnd": 26660351250,
-          "volatility": 0.3331,
-          "price": 11150,
+          "score": 50,
+          "turnoverVnd": 55530028750,
+          "volatility": 0.3472,
+          "price": 16000,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "NT2",
+          "sectorId": "utilities",
+          "weightPct": 10,
+          "score": 49,
+          "turnoverVnd": 12989097500,
+          "volatility": 0.2726,
+          "price": 22750,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "HDB",
+          "sectorId": "banking",
+          "weightPct": 10,
+          "score": 48,
+          "turnoverVnd": 257960145000,
+          "volatility": 0.4889,
+          "price": 20800,
+          "matchedStrategies": [
+            "breakout_volume"
+          ]
+        },
+        {
+          "symbol": "GAS",
+          "sectorId": "oil-gas",
+          "weightPct": 10,
+          "score": 39,
+          "turnoverVnd": 43042603000,
+          "volatility": 0.3048,
+          "price": 65500,
           "matchedStrategies": [
             "bollinger_rebound"
           ]
@@ -247,7 +249,7 @@
       "targetCashPct": 20,
       "maxStockPct": 18,
       "maxSectorPct": 38,
-      "qualifiedCount": 13,
+      "qualifiedCount": 15,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     },
@@ -257,99 +259,100 @@
       "status": "RESEARCH_ONLY",
       "positions": [
         {
-          "symbol": "CTD",
-          "sectorId": "construction",
+          "symbol": "VJC",
+          "sectorId": "transport",
           "weightPct": 11.25,
-          "score": 61,
-          "turnoverVnd": 24768105500,
-          "volatility": 0.3741,
-          "price": 69600,
+          "score": 75,
+          "turnoverVnd": 132125783000,
+          "volatility": 0.2422,
+          "price": 158000,
+          "matchedStrategies": [
+            "breakout_volume",
+            "ema_adx"
+          ]
+        },
+        {
+          "symbol": "MSB",
+          "sectorId": "banking",
+          "weightPct": 11.25,
+          "score": 63,
+          "turnoverVnd": 98525888000,
+          "volatility": 0.1962,
+          "price": 16200,
           "matchedStrategies": [
             "breakout_volume",
             "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "HSG",
-          "sectorId": "steel",
-          "weightPct": 11.25,
-          "score": 59,
-          "turnoverVnd": 37311945950,
-          "volatility": 0.3699,
-          "price": 10050,
-          "matchedStrategies": [
-            "breakout_volume",
-            "macd_rsi"
-          ]
-        },
-        {
-          "symbol": "FTS",
-          "sectorId": "securities",
-          "weightPct": 11.25,
-          "score": 57,
-          "turnoverVnd": 24657626250,
-          "volatility": 0.4193,
-          "price": 17800,
-          "matchedStrategies": [
-            "breakout_volume"
-          ]
-        },
-        {
-          "symbol": "VNM",
-          "sectorId": "consumer",
-          "weightPct": 11.25,
-          "score": 52,
-          "turnoverVnd": 109370358500,
-          "volatility": 0.2356,
-          "price": 55000,
-          "matchedStrategies": [
-            "breakout_volume"
           ]
         },
         {
           "symbol": "VIC",
           "sectorId": "real-estate",
           "weightPct": 11.25,
-          "score": 51,
-          "turnoverVnd": 371034074500,
-          "volatility": 0.317,
-          "price": 245000,
+          "score": 62,
+          "turnoverVnd": 378767915500,
+          "volatility": 0.3173,
+          "price": 246800,
           "matchedStrategies": [
-            "ema_adx"
+            "ema_adx",
+            "macd_rsi"
           ]
         },
         {
-          "symbol": "PDR",
-          "sectorId": "real-estate",
-          "weightPct": 11.25,
-          "score": 35,
-          "turnoverVnd": 62562899350,
-          "volatility": 0.2542,
-          "price": 9000,
-          "matchedStrategies": [
-            "bollinger_rebound"
-          ]
-        },
-        {
-          "symbol": "SHB",
+          "symbol": "VIB",
           "sectorId": "banking",
           "weightPct": 11.25,
-          "score": 35,
-          "turnoverVnd": 241476702000,
-          "volatility": 0.2939,
-          "price": 9230,
+          "score": 57,
+          "turnoverVnd": 66244637500,
+          "volatility": 0.2132,
+          "price": 13800,
           "matchedStrategies": [
-            "bollinger_rebound"
+            "breakout_volume"
           ]
         },
         {
-          "symbol": "VCG",
-          "sectorId": "construction",
+          "symbol": "PVD",
+          "sectorId": "oil-gas",
           "weightPct": 11.25,
-          "score": 35,
-          "turnoverVnd": 26660351250,
-          "volatility": 0.3331,
-          "price": 11150,
+          "score": 50,
+          "turnoverVnd": 55530028750,
+          "volatility": 0.3472,
+          "price": 16000,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "NT2",
+          "sectorId": "utilities",
+          "weightPct": 11.25,
+          "score": 49,
+          "turnoverVnd": 12989097500,
+          "volatility": 0.2726,
+          "price": 22750,
+          "matchedStrategies": [
+            "macd_rsi"
+          ]
+        },
+        {
+          "symbol": "HDB",
+          "sectorId": "banking",
+          "weightPct": 11.25,
+          "score": 48,
+          "turnoverVnd": 257960145000,
+          "volatility": 0.4889,
+          "price": 20800,
+          "matchedStrategies": [
+            "breakout_volume"
+          ]
+        },
+        {
+          "symbol": "GAS",
+          "sectorId": "oil-gas",
+          "weightPct": 11.25,
+          "score": 39,
+          "turnoverVnd": 43042603000,
+          "volatility": 0.3048,
+          "price": 65500,
           "matchedStrategies": [
             "bollinger_rebound"
           ]
@@ -359,7 +362,7 @@
       "targetCashPct": 10,
       "maxStockPct": 22,
       "maxSectorPct": 45,
-      "qualifiedCount": 13,
+      "qualifiedCount": 15,
       "reviewFrequency": "WEEKLY_OR_MONTHLY_USER_SELECTED",
       "note": "Research model only. No predicted return or automatic trading."
     }
@@ -372,7 +375,7 @@
     "noLookAhead": true,
     "missingSignalsNotZero": true
   },
-  "marketRiskScore": 44.9,
+  "marketRiskScore": 56.9,
   "researchEvaluation": {
     "version": "FINQUERY-PORTFOLIO-PROXY-1.0",
     "status": "RESEARCH_PROXY_NOT_VALIDATED",
@@ -380,80 +383,80 @@
     "holdingSessions": 20,
     "periods": [
       {
-        "from": "2026-05-13",
-        "to": "2026-06-10",
+        "from": "2026-05-14",
+        "to": "2026-06-11",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -4.14,
-        "equalUniverseNetPct": -4.46,
+        "modelNetPct": -4.84,
+        "equalUniverseNetPct": -5.51,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-06-10",
-        "to": "2026-07-08",
+        "from": "2026-06-11",
+        "to": "2026-07-09",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": 0.48,
-        "equalUniverseNetPct": 1.05,
+        "modelNetPct": -0.32,
+        "equalUniverseNetPct": 0.65,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-07-08",
-        "to": "2026-08-05",
+        "from": "2026-07-09",
+        "to": "2026-08-06",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -9.75,
-        "equalUniverseNetPct": -7.53,
+        "modelNetPct": -9.39,
+        "equalUniverseNetPct": -7.63,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-08-05",
-        "to": "2026-09-07",
-        "n": 8,
+        "from": "2026-08-06",
+        "to": "2026-09-08",
+        "n": 6,
         "exposure": 0.8,
-        "modelNetPct": 0.36,
-        "equalUniverseNetPct": 0.15,
+        "modelNetPct": 0.24,
+        "equalUniverseNetPct": 1.17,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-09-07",
-        "to": "2026-10-05",
+        "from": "2026-09-08",
+        "to": "2026-10-06",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -4.94,
-        "equalUniverseNetPct": -6.1,
+        "modelNetPct": -4.83,
+        "equalUniverseNetPct": -5.91,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-10-05",
-        "to": "2026-11-02",
+        "from": "2026-10-06",
+        "to": "2026-11-03",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -8.73,
-        "equalUniverseNetPct": -4.05,
+        "modelNetPct": -9.03,
+        "equalUniverseNetPct": -4.04,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-11-02",
-        "to": "2026-11-30",
+        "from": "2026-11-03",
+        "to": "2026-12-01",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -1.81,
-        "equalUniverseNetPct": -2.56,
+        "modelNetPct": -1.74,
+        "equalUniverseNetPct": -2.35,
         "transactionCostBps": 60
       },
       {
-        "from": "2026-11-30",
-        "to": "2026-12-30",
+        "from": "2026-12-01",
+        "to": "2026-12-31",
         "n": 8,
         "exposure": 0.8,
-        "modelNetPct": -4.71,
-        "equalUniverseNetPct": -8.82,
+        "modelNetPct": -6.48,
+        "equalUniverseNetPct": -9.42,
         "transactionCostBps": 60
       }
     ],
-    "avgModelNetPct": -4.15,
-    "avgEqualUniverseNetPct": -4.04,
+    "avgModelNetPct": -4.55,
+    "avgEqualUniverseNetPct": -4.13,
     "notes": [
       "Historical window is forward-only from each signal date, no future bars in screening.",
       "Uses CURRENT listed symbol universe and current sector classification: survivorship bias.",
