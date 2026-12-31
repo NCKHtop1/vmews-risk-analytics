@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T06:47:25+00:00",
+  "updatedAt": "2026-12-31T16:31:49+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -50,6 +50,31 @@
       "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
       "recommendation": "MUA",
       "summary": "TCBS có báo cáo ANV ngày 01/01/2027. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
+    },
+    {
+      "id": "SHS-PNJ-2026-12-31-2892c078",
+      "symbol": "PNJ",
+      "broker": "SHS",
+      "brokerName": "Saigon-Hanoi Securities",
+      "publishedAt": "2026-12-31",
+      "title": "30/12/2026 Bản tin thị trường ngày 31/12/2026: Kết thúc 2026. Lạc quan trong năm 2027 Diễn biến thị trường và nhận định Thị trường đã có phiên giao dịch cuối năm 2026 tăng điểm, đây cũng là phiên thứ 3 liên tiếp VN-Index tăng điểm sau giai đoạn giảm mạnh. Kết thúc năm 2026, VN-Index ở mức 1.579,95 điểm, giảm -11,5% so với cuối năm 2025. Như vậy sau 03 năm liên tiếp tăng điểm từ 2023 đến 2025. VN-Index đã có năm 2026 kém hiệu quả, chịu áp lực điều chỉnh khá mạnh. Độ rộng thị trường : Tiêu cực Kết thúc năm 2026, ngoại trừ số ít nhóm ngành duy trì tăng giá tích cực như Bất động sản (+21,5% YoY) với VIC (+45,5% YoY), tài nguyên cơ bản (+4,4% YoY) với MSR (+113,8% YoY), TMB (+79,6% YoY)... thì hầu hết các nhóm ngành đều giảm điểm. Trong đó giảm mạnh nhất là công nghệ thông tin (-45,7% YoY) với FPT (-47,5%), hàng cá nhân và gia dụng (-31,9% YoY) với PNJ (81,0% YoY)... Khối ngoại : Mua ròng phiên thứ 4 liên tiếp trong cuối năm. Tuy nhiên lũy kế bán ròng mạnh -139,3 nghìn tỷ đồng trong năm 2026, bán ròng 04 năm liên tiếp. Khối ngoại kết thúc bán ròng là một trong những động lực để kỳ vọng thị trường phục hồi trong 2027. NHẬN ĐỊNH: Xu hướng thanh khoản: Giá trị giao dịch trung bình trên HOSE trong tháng 12 chỉ đạt khoảng 13.576 tỷ đồng/phiên. Thanh khoản thị trường vẫn trong xu hướng giảm sau khi tạo đỉnh từ tháng 1/2026 đến nay. Xu hướng giá : VN-Index vẫn trong xu hướng giảm giá với 04 tháng liên tiếp giảm điểm. Hiện tại VN-Index vẫn trong trạng thái quá bán ngắn hạn và được kỳ vọng phục hồi trở lại vùng giá 1.600 điểm. VNINDEX có thể cải thiện xu hướng nếu vượt lên lại vùng kháng cự 1.600 điểm. Thị trường đã kết thúc năm 2026. Sau một năm chịu nhiều áp lực, thị trường đang kỳ vọng vào một chu kỳ mới tích cực hơn. Với VN-Index, trường hợp tích cực kỳ vọng VNINDEX tạo đáy quanh 1540+, giá cao nhất năm 2022. Sau đó sẽ có giai đoạn phục hồi trở lại vùng kháng cự 1700+- trong quí I/2027. Nhiều cổ phiếu chất lượng khá tốt, đầu ngành đang trải qua giai đoạn giảm giá rất mạnh kéo dài hơn 01-02 năm qua sẽ có thể vào giai đoạn tái định giá trong nửa đầu năm 2027. Nhà đầu tư có thể xem xét các cơ hội đầu tư đối ở các cổ phiếu đầu ngành, kết quả kinh doanh tích cực. Với kỳ vọng nền kinh tế, doanh nghiệp tăng trưởng tích cực trong 2027.",
+      "currency": "VND",
+      "sourceUrl": "https://www.shs.com.vn/nhan-dinh-thi-truong/ban-tin-thi-truong-ngay-31122026-ket-thuc-2026-lac-quan-trong-nam-2027",
+      "recommendation": "TRUNG LẬP",
+      "summary": "SHS công bố báo cáo ngày 31/12/2026 với khuyến nghị TRUNG LẬP. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
+    },
+    {
+      "id": "BSC-MWG-2026-12-31-337ebc2f",
+      "symbol": "MWG",
+      "broker": "BSC",
+      "brokerName": "BIDV Securities",
+      "publishedAt": "2026-12-31",
+      "title": "X-Stock | MWG: Cập nhật KQKD Q3/2026",
+      "currency": "VND",
+      "sourceUrl": "https://www.bsc.com.vn/bao-cao/16378-x-stock-mwg-cap-nhat-kqkd-q3-2026",
+      "recommendation": "MUA",
+      "targetPrice": 102500,
+      "summary": "BSC công bố báo cáo ngày 31/12/2026 với khuyến nghị MUA, giá mục tiêu 102.500 đồng/cp. FinQuery lưu metadata và dẫn về nguồn gốc; xem báo cáo gốc để đọc đầy đủ luận điểm."
     },
     {
       "id": "VNDIRECT-HDB-2026-12-30-15489d68",
