@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T16:31:49+00:00",
+  "updatedAt": "2027-01-01T07:13:19+00:00",
   "policy": "Ratings and target prices are attributed to the publishing broker. FinQuery aggregates source-linked metadata and does not convert them into its own recommendation.",
   "reports": [
     {
@@ -256,6 +256,18 @@
       "recommendation": "KHẢ QUAN",
       "targetPrice": 16300,
       "summary": "VNDIRECT có báo cáo POW ngày 24/12/2026 với khuyến nghị KHẢ QUAN, giá mục tiêu 16.300 đồng/cp. FinQuery lấy metadata từ chỉ mục công khai 24HMONEY và giữ nguyên CTCK phát hành."
+    },
+    {
+      "id": "TCBS-VPB-2026-12-24-001b1c7b",
+      "symbol": "VPB",
+      "broker": "TCBS",
+      "brokerName": "Techcom Securities",
+      "publishedAt": "2026-12-24",
+      "title": "Cập nhật sự kiện lớn M&A Việt Nam 2026: thương vụ lớn hơn, nhưng cổ đông nhỏ lẻ chưa chắc hưởng lợi IMP NVB SHB TLG BID PDR DHG MSR MBB VPB #M&A quy mô lớn #Cổ đông nhỏ lẻ #Chào mua công khai #Phát hành riêng lẻ #Hủy niê",
+      "currency": "VND",
+      "sourceUrl": "https://www.tcbs.com.vn/thong-tin/bao-cao-phan-tich/",
+      "recommendation": "MUA",
+      "summary": "TCBS có báo cáo VPB ngày 24/12/2026. FinQuery lưu metadata và link nguồn; mở nguồn để đọc nội dung đầy đủ."
     },
     {
       "id": "TCBS-VND-2026-12-24-001b1c7b",
