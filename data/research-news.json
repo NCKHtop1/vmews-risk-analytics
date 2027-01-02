@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:59:47.501479+00:00",
+  "generatedAt": "2027-01-02T06:29:08.220746+00:00",
   "windowDays": 540,
   "method": "full-universe Google News RSS; ticker-first grouped publisher and official-source queries; strict issuer identity, recency, relevance, source-quality, event taxonomy and fuzzy deduplication",
   "symbols": {
@@ -36,17 +36,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"FPT\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "FPT Shop tổ chức ngày hội phụ kiện 2027 - VnExpress",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iZXRHWkFHcUFVbTVEUTlySlcyRFVXb01CLVBCNTNZeEJMcHZtdEg5XzdVOGNlR0VOQkQ2SzFWbDFNT0dxcVVKOS1ZYUVrcHh3VjNPWjZMbDN5Tjl0eXhKUlJ0czdOdHRVam5FUU9EZy1hTEFRV29OTGFOeW0zbXM?oc=5",
-        "published": "Tue, 29 Dec 2026 12:00:00 GMT",
-        "publisher": "VnExpress",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"FPT\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Kyta Platform từ FPT giành Giải Vàng ngay tại mùa đầu tiên Make in Viet Nam mở hạng mục sản phẩm AI xuất sắc - VnEconomy",
@@ -111,17 +100,6 @@
         "sourceQuality": 0.65,
         "event": "Ownership / governance",
         "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"FPT\" cổ phiếu"
-      },
-      {
-        "title": "PYN Elite bán hết cổ phiếu FPT - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBERGRLQXFZR0dac18xN1FfNnJiVHNNdDdiSUZBbGVrWi1nNVBzZTk4Z1ozVU5kc1JPOVlzRDgyXzh0RHZ5dmlRWEs3b3o5SnNOS0xjMVRDLU5HSzRiTWRqQWNFZXpNX3VieFFySzZrd0t3OVRQ?oc=5",
-        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"FPT\" cổ phiếu"
       },
@@ -225,6 +203,17 @@
         "query": "\"FPT\" cổ phiếu"
       },
       {
+        "title": "Bán ròng hàng triệu cổ phiếu mỗi ngày, khối ngoại còn nắm bao nhiêu FPT? - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcDlXVE5yek5GaWVieWFCYVNyMGUtVS1UX2ltcmRsd2Rqamx2N004RHlYbWdBa3NIS3RQN1E0VVVPZjJHZFRoS1hESUdra3NjQ2c4X0dMa285RXVhcExjVjdKVXBVelBvbkJjUzZSX1BPd0Z1R2pVdkhFNVF6SW5UdGtXcWthZnhrYlVBajByQjFPdGp3d0J5aE82eUZJaDFmUC1PWlQzWktEM0p0dURz?oc=5",
+        "published": "Fri, 20 Nov 2026 08:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"FPT\" cổ phiếu"
+      },
+      {
         "title": "Cổ phiếu FPT \"phá đáy\" hơn 3 năm, Vietcap hé lộ loạt thông tin đáng chú ý - CafeF",
         "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOTBHUG4tcWU5RUMyWk90cUJ5WC1CYndtUG51eGt4bEsyWUFFR3VwTFlCeEhkejh2a0hnVzdXbGJveGFrUjJjdXNmekpJNHRHV21nOThlSEVzSUx0anhpZWpEcmVXM0Q5WGtQNFBpY0Z1VFI2MnJocFJNUTE5ZWluSmFSUW1Ub0EtMkJUSWlQZEIwdUU0cXNuVVRISkFZeW5wdHBNQzBjeUFxMFUwV3BJ?oc=5",
         "published": "Thu, 19 Nov 2026 08:00:00 GMT",
@@ -302,10 +291,10 @@
         "query": "\"FPT\" cổ phiếu"
       },
       {
-        "title": "Giá cổ phiếu thủng đáy 3 năm, FPT vẫn chi 1.886 tỉ cổ tức bằng tiền mặt - Thanh Niên",
+        "title": "Giá cổ phiếu thủng đáy 3 năm, FPT vẫn chi 1.886 tỉ cổ tức bằng tiền mặt - Báo Thanh Niên",
         "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb3hzYjJad2U4Wk9HWDA3RkdrYkRuMWFaclJVa2haWERoQlIzeWVxWi13Rk9FbS05RVp2YXN0YWFhZUZfZk9JZUJaNnQtMnV6TnQ1U2ZUZlliakFwMFVZb0JjV2plWW5sTnJzaWZyaGhRcF91Rmg1dkNjNlp2Vlh2QmtTZDZVWlA5SUZ3YTdRT3dRcUJQeG5ic3liNldoMEhuaE1hSlRjT3p0ZHdUTi1MWUl4NA?oc=5",
         "published": "Thu, 29 Oct 2026 07:00:00 GMT",
-        "publisher": "Thanh Niên",
+        "publisher": "Báo Thanh Niên",
         "sourceQuality": 0.65,
         "event": "Capital / corporate action",
         "materiality": 0.78,
@@ -324,10 +313,10 @@
         "query": "\"FPT\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu FPT thủng đáy dù doanh nghiệp báo lãi kỷ lục - Thanh Niên",
+        "title": "Cổ phiếu FPT thủng đáy dù doanh nghiệp báo lãi kỷ lục - Báo Thanh Niên",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUVdUcjUzR2VfZHpqeVFnWlJYc1g3SmhCQXpVbTBRUlRSOEI0RnVXVkt6MFdvQTM1NExkQmFiRlEyUWRGRDFUSFRqYUd3Z3dROFk0bTdTZHRPdDhGdkNEQlNUeHh1RFdVRVE2QVctdlBXcFEyYXNFRmtYREVCanZEbXRYZjZqV0FYV0lZQWlpV0I2eXBtS2t3SVJnVXBFZw?oc=5",
         "published": "Tue, 27 Oct 2026 07:00:00 GMT",
-        "publisher": "Thanh Niên",
+        "publisher": "Báo Thanh Niên",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -370,6 +359,17 @@
         "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
+        "title": "CW PNJ-HSC-MET03 HOSE: CPNJ2009 - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZ05BN2QxTGgtQnlLRVFTQno2aS1WdW9GaHRzdUFzRnBCSlNORXlmQVQxb2tMLWxnZFRQeW1IbHlPS0tmUnN4VkljeE45Qm5ONUgzUnJmMi0tb1N2WFNiVjJpWmZpY2Iwb3NDNll4NThabWphNU5NWlJnLWtwS0ZlcVFZNkNvNkhUdHNBLWhaQjhydE95bVFPZ3Uzaw?oc=5",
+        "published": "Thu, 31 Dec 2026 09:00:05 GMT",
+        "publisher": "VietstockFinance",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
+      {
         "title": "PNJ muốn thu hẹp Hội đồng quản trị sau biến động nhân sự, tìm kiếm 1 ứng viên độc lập - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTFBZa25qU2dwclNXbF9aV3hMbGNlVE1SMmhES0hMZmVrUGF0YXlyQ0x4cEVpRnBlMmtfQW00NGpfQmZ2WHZZcmlXWVFudEp2NUdwWnlySTRSOG1nSWxDOVo4YjZFVmhUUjNQbWxMRTVKdEdqWEVsUEktbkVtekNCdWdybkpYUTJ6OGlBNHF2cEk3YW5uQVdoNnVIY3JKZ21iS0NwSkVhOVgzN2JrcVJQZWpaY2Y4X0VNenNTRWY0Ql9SczNtYlpNZg?oc=5",
         "published": "Thu, 31 Dec 2026 04:24:16 GMT",
@@ -381,30 +381,8 @@
         "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "Gần nửa số thành viên HĐQT xin từ nhiệm, PNJ muốn thu hẹp bộ máy - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVWhjakZjWFRMdzdfVnVKeC0zZVcwamJ3Q1hjb0o2OXh0bmlaS3U1X1hnUlFrQ3Jub2toVlg3TTVJcnBBSEVxV0JGcVQ3MVZ5ODczUURRT0VoU3psMWU2aTFYVzlWeGpLaGpDNTBwZ2dtR2IxVDEtekxUQVdQNXcxQVRLbDEwc1lvZmRCc1duUHpjVk5DSkZVa0RzV09IT3Nl?oc=5",
-        "published": "Thu, 31 Dec 2026 03:12:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Vàng bạc Đá quý Phú Nhuận (PNJ) đề xuất thu gọn Hội đồng quản trị xuống 5 người, 4 thành viên xin từ nhiệm - Báo Pháp Luật Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOelVXYnZXUjJfM1RYZVUyLWJCVXdBdXNPNXl2MG5yZUxlQS1UeElJTFZFX2o0M1VORXVmcHU4ZDhEbVloYS1XcXhUMFpmVEpvYjZDOHBVSHVCMVkzQjgtNVRwYWs4Z3l3Y2hKQlpIb2MtbUtIWGVSaktKLVBwOVk2cGVLTFhkY0VyNnMzYjd6YjhHVzhPUkxtSXJjSVE4Qlk3elIxWjZkMVBDdjVocE4yTFBFZTVBUHFVdGJldXhEeDFBQkFWWHAySWR6bk9udzV2b0V1NElOWlk?oc=5",
-        "published": "Thu, 31 Dec 2026 02:53:43 GMT",
-        "publisher": "Báo Pháp Luật Việt Nam",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu"
-      },
-      {
         "title": "PNJ: Thêm một thành viên HĐQT nộp đơn từ nhiệm trước thềm Đại hội đồng cổ đông bất thường - Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVlQzT3piS1FnUG85a1dTY0RtUzZONXVmd2R3YzBfelhuYmp4NEk5NXdiVXFYY29WS2xmcW81N0JwejFwbWE5cmkwcm9ON2NYVjlWSzlzWThuVUJSNHJYdXgwLTA2Yy11YVRvU1FFNFhTVmZZcmFudGc1d3Bic2sxNnNXZld6a1dlSXMzNUtycWc0OUVaaUZxOGRjRzFxN3VybGp2cHIzODVrdVZmYVhNV2V0SUVMMXQ0eXdNU3pQMWQ0U2Q1bk9qRjlaUnhZOFRlY0NhWtIB0AFBVV95cUxPZGlaOC1JSVBJZW5qeEE4Tm9OVzA3Z2tuTnZtQTdXNnFSWEs5aFloZUF2dldOZzRla3hjdEVWNkZ6M1hQbGpla0g2TUp1emFHREptcWpqemFNMlJUUFhnOURvWWxBaUtKV0ZBQjJOOGhidHZrbTh1alVkUVNEVFFFMUFBS2ttVHVYMVdjY0REdG5sNE5vYmpuYjlhamRhdjF3azdIRVRvWi1EbW5WZ0huM3Z1U1U1M0h6Vms2MHF3NFhCZThhVkMwQktkcXZiQ0dm?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZGlaOC1JSVBJZW5qeEE4Tm9OVzA3Z2tuTnZtQTdXNnFSWEs5aFloZUF2dldOZzRla3hjdEVWNkZ6M1hQbGpla0g2TUp1emFHREptcWpqemFNMlJUUFhnOURvWWxBaUtKV0ZBQjJOOGhidHZrbTh1alVkUVNEVFFFMUFBS2ttVHVYMVdjY0REdG5sNE5vYmpuYjlhamRhdjF3azdIRVRvWi1EbW5WZ0huM3Z1U1U1M0h6Vms2MHF3NFhCZThhVkMwQktkcXZiQ0dm0gHQAUFVX3lxTE9kaVo4LUlJUEllbmp4QThOb05XMDdna25Odm1BN1c2cVJYSzloWWhlQXZ2V05nNGVreGN0RVY2RnozWFBsamVrSDZNSnV6YUdESm1xamp6YU0yUlRQWGc5RG9ZbEFpS0pXRkFCMk44aGJ0dmttOHVqVWRRU0RUUUUxQUFLa21UdVgxV2NjRER0bmw0Tm9iam5iOWFqZGF2MXdrN0hFVG9aLURtblZnSG4zdnVTVTUzSHpWazYwcXc0WEJlOGFWQzBCS2RxdmJDR2Y?oc=5",
         "published": "Thu, 31 Dec 2026 00:17:31 GMT",
         "publisher": "Tin nhanh chứng khoán",
         "sourceQuality": 0.65,
@@ -412,17 +390,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"PNJ\" cổ phiếu"
-      },
-      {
-        "title": "Cổ đông PNJ sắp nhận giấy mời họp qua email, tin nhắn điện thoại - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSGZHR1JaZlpFZm15SWlVd1VPcUw0YWVPdWpxS3dhdEpWLU5ldkVUVWlMM29ONmh0Y1VMYlZ1NjdPc1c4NzRFMnFRUW5fcXotQndVa1pBcXMyY3lhN19QOWYtdjFHdUlqamctMi11Y0tweF9Sd3ZsMlBDTnVnNkVub0JzR0JHcWlXRE9FVndWU2tydzJUZHFqQTZiMHViMWxhbkJWMW5B?oc=5",
-        "published": "Wed, 30 Dec 2026 14:21:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "PNJ triệu tập Đại hội đồng cổ đông bất thường lần 1 - CafeF",
@@ -436,10 +403,10 @@
         "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "Thêm lãnh đạo xin từ nhiệm, PNJ tính thu gọn hội đồng quản trị còn 5 người - Báo Tuổi Trẻ",
+        "title": "Thêm lãnh đạo xin từ nhiệm, PNJ tính thu gọn hội đồng quản trị còn 5 người - Tuổi Trẻ",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVDZaVU4tcHp3YVRwY3ZsNmMtM3h0NlJ5QkJNTGtZdEF3RHR1Q1ZNTHNZS2JJM3pFMl9iWEpBQjVMQ3hFdDVmV083QkYycXFVVEpsZEtYSV8xaFhYS0pLNWlpanZINVpHV1EwTUwwWHhuU0EzU2xjcUt1cXozbk1nZ0wwc0hvRkwtTEg4NzVBZGNqS1NJMFhpVWNQQ0x5M0p2MlRLZnBodnliZXNlQ0hPR2JQUzRhUQ?oc=5",
         "published": "Wed, 30 Dec 2026 12:51:00 GMT",
-        "publisher": "Báo Tuổi Trẻ",
+        "publisher": "Tuổi Trẻ",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
@@ -461,17 +428,6 @@
         "title": "PNJ: Thông báo nhận được Đơn từ nhiệm thành viên HĐQT nhiệm kỳ 2024-2029 - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaXF5MktUS1NSbS1QUDdKTFVfbG9iNXdLS3RfN25URVc4MkFHb2VMeHBIVXRvdGZUR3BfOXRzdFEtLWs4SlJGX2xkS2VsZTlMS2p2QU5jUkV4d1RhbXpRVk1ZQnRDaWQ1V1gxU0ptZmZMdnd1akpiMnYyeFlNZUlpRk5NNUpMOHNLcGVlb1RfbFZ0SWVMVlRrY215OEp2RzlxRDBwNXV5NXVWYnBCMWhsSEZrVEowZw?oc=5",
         "published": "Wed, 30 Dec 2026 10:00:37 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "PNJ: Nghị quyết HĐQT số 811/2026 ngày 30/12/2026 - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSnlYLXlZY0hmNHFPQ1hBSEoySXh6X1RBVE9vclpZckxpc3hDSWRQdk01QW1WeDIzQ01lZ3dVVV9yNlRSbDFWamVPbW1nVlRsd1lDVjRnQ05VRUlpeFBLWkFRS3FrUGQwU0tFVERVWUhENmlya3FRM0ItQi1LbER4N3ZCYmNBQWJPM0RMUlp2MnBMb1hsQ0NJ?oc=5",
-        "published": "Wed, 30 Dec 2026 09:59:23 GMT",
         "publisher": "Vietstock",
         "sourceQuality": 0.9,
         "event": "General",
@@ -568,13 +524,13 @@
         "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "Bà Đặng Thị Lài bất ngờ thôi chức Chủ tịch Công ty Giám định PNJ (P-Lab) - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNU3o1MEtDUi05NUdVaDdLRVBGNVJmT29GdmE3NDFrdkFHV2lLM1V3TVZoa1Y5REliN3NzRFNrLUtScFhWeVdfZ0FENVVNNE5LT2dFbm8tSGNMRlBlX3o5SDd1UWIyeXFFRGIxMkQ5NnZzRlpYVWwxYWh1Uk9hLXFwZ0FZYlQzNjhHU1RkZ3ZCUUVXM0tYT2JBTWVjamtHdGtpa21CYmd3cmZBbEwwd19CTjZZOVZuUQ?oc=5",
-        "published": "Mon, 28 Dec 2026 05:20:44 GMT",
-        "publisher": "Vietstock",
+        "title": "PNJ giảm sàn - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1WSFpVc3psYlpNekJtcXZQcFJUZk9GZ0NHRGdhQWtfNWpab3hGOEhkTHJDdE1QbFdpT1l5SnVOZk1tZlFpbjc4V1ZpUEo2QmNGRkNxUWE3eEhaLV9naUFQN2VB?oc=5",
+        "published": "Mon, 28 Dec 2026 08:45:00 GMT",
+        "publisher": "CafeF",
         "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
@@ -588,17 +544,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "PNJ lại có biến ở công ty giám định kim cương - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeVlOWDBGcGYtZldQVnZwaGVLckI0ZnZ2ZFdCLWhWQjk0c2cycjU5bEpDQmhtdVhpVDB3NzVuMzhvSUZRNXZhSHk1WFNNdHJhYWxqNV8zazRpVzVTMWNtQ1JPUmdCbE1lTDFrQjljOXFjN0g2WjctbHZSNjFTTU9vWUxjZEFSdjUzZGxuMFV3?oc=5",
-        "published": "Sun, 27 Dec 2026 14:30:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Giá vàng miếng, vàng nhẫn trơn chiều tối 27/12 tại SJC, PNJ, DOJI, Bảo Tín Mạnh Hải và Bảo Tín Minh Châu - CafeF",
@@ -689,6 +634,17 @@
         "query": "\"PNJ\" cổ phiếu"
       },
       {
+        "title": "Cổ phiếu PNJ đón dòng tiền 'bắt đáy' - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0zWVJieks3LXF4ODQ3bm5jejRsSUpac0hraXNzVGVxMEVJaVFyV2F0Z1NOdDMyam5KWVhpYzNJZWZXUUtTVXQyUnVXN2N0M2taWWxlTTEtbmdDMlpwcy1Idkh3OTNZQ1dhVzNGSHJXTVJMWm0yeWx6ag?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "Chứng khoán hôm nay 11/12: Cổ phiếu PNJ 'cháy hàng' - VnExpress",
         "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9QbUdLUUNLeHVla1psZzk4anJiRk4xM28xVndUR2tXMHJTS19rYmVRd21mRHdJdVo0QTdlTkhFUWwzQjY2dXQ4cHh0Z0ZhNi16R2ZMcDBZN2VUb1M0QXFteEtqZXp1cmh4?oc=5",
         "published": "Fri, 11 Dec 2026 08:00:00 GMT",
@@ -697,7 +653,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"PNJ\" cổ phiếu"
+        "query": "\"PNJ\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Cổ phiếu PNJ \"cháy hàng\" sau khi doanh nghiệp tung chính sách mới - VIETTIMES",
@@ -733,6 +689,17 @@
         "query": "\"PNJ\" cổ phiếu"
       },
       {
+        "title": "PNJ bất ngờ hút dòng tiền, một cổ phiếu dược giảm sàn 17 phiên liên tiếp - Tuổi Trẻ",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTByTURBUHc2VDlvZDBVRjJrNlZPQlRya1VPcGxwRmdaZFFDNnVSOHpoaXk3bk5ydC1tcFA4VFlqaXhELUVreGlsLWZHaVVtZEQxZ2J6TXY1Sklwa0w1OUltZ2dNcnFLVzlQaU5ULVNNbWxNU1oxZEdMalNUNndXU3VFR2JvYk85OXd2X2lxbVhtWGVuRkVCbV9VM3Q1RzAyN2FGS2VmUEhUbDFJenNocHNB?oc=5",
+        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+        "publisher": "Tuổi Trẻ",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"PNJ\" cổ phiếu"
+      },
+      {
         "title": "Cổ phiếu PNJ bất ngờ tăng trần trước áp lực thanh khoản kim cương - Báo Dân trí",
         "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOc0tfMkk4UkpCbVFKbm5tYTVSWmxvUDlCUjB2TE9IVGhqVzhlU1ItRUpJakhTekJZcEZHQ0lUYkVRTm1YZllqS0JWLTBGdkZmSkh2TVNSdXVicnhhc21RQ1hxN1M3NkpXakFieVJpTW53Q2FoUjBpX2hWcEVDN3M5Mzg3RXBTdy1mRHRXN0ZZVjBSS0NMTVFTYU1QOXAtNHY3RllRSFJuZ1R2YVZ5N19BLXhPQUJOdWFFalpGMA?oc=5",
         "published": "Fri, 11 Dec 2026 08:00:00 GMT",
@@ -744,10 +711,10 @@
         "query": "\"PNJ\" cổ phiếu"
       },
       {
-        "title": "PNJ bất ngờ hút dòng tiền, một cổ phiếu dược giảm sàn 17 phiên liên tiếp - Báo Tuổi Trẻ",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTByTURBUHc2VDlvZDBVRjJrNlZPQlRya1VPcGxwRmdaZFFDNnVSOHpoaXk3bk5ydC1tcFA4VFlqaXhELUVreGlsLWZHaVVtZEQxZ2J6TXY1Sklwa0w1OUltZ2dNcnFLVzlQaU5ULVNNbWxNU1oxZEdMalNUNndXU3VFR2JvYk85OXd2X2lxbVhtWGVuRkVCbV9VM3Q1RzAyN2FGS2VmUEhUbDFJenNocHNB?oc=5",
-        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
-        "publisher": "Báo Tuổi Trẻ",
+        "title": "Chuyện gì đang xảy ra với PNJ? - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9UNnZxM0RBWWRVVC1vLTN6N1NwNm9tSDM2X2dEaW5oaFB2T1cyWndMR3lRQnRGc2FUSWRwZnBjR2V0YW1ZTDJvQ2VLaXgzQ1ZOaVNkcmRJLVJRamNNQkhUNnJOQU5tZmxTMGFZSHp6N2dFQTJGcy1B?oc=5",
+        "published": "Wed, 09 Dec 2026 08:00:00 GMT",
+        "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
@@ -786,9 +753,31 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"PNJ\" cổ phiếu"
+      },
+      {
+        "title": "PNJ tính phát hành 550 triệu cổ phiếu, ai sẽ xuống tiền? - Báo Đại biểu Nhân dân",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTzVLNHVyTFVNWGxXMUd2TWs5UU10WlA3VG5TRmZ3TFV1WWhDLUY2NXliaWhGVWdzR2xDLXNHZE5XNmpxMkZyQ25XMFc5SXFWS014LVhEWGwzMnQ4SHpyaE9TbUxFZWM0d2d5dEtpbE96UE9GcVRzZWtJQVh4QXdTRFRyZ3VHTDdkdHVUSVZXWTMwUmJuaFFybFZR?oc=5",
+        "published": "Mon, 12 Oct 2026 07:00:00 GMT",
+        "publisher": "Báo Đại biểu Nhân dân",
+        "sourceQuality": 0.65,
+        "event": "Capital / corporate action",
+        "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"PNJ\" cổ phiếu"
       }
     ],
     "VCB": [
+      {
+        "title": "Vietcombank ra mắt ứng dụng chuyển tiền từ Mỹ về Việt Nam - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQTRZUFJPZTlzeEllUzBYQkpON0VUc2ZXZlNhazZscTdVOXZuWWlpWlU3cThBaGtSajlhUDFZSFFmOEEwcnZENy01UXNPckRmNWt1Z3o3UDZvaHZNSnN3djJWYkpvTnNCN0tXSnRDbHB2MWtFeHFINjREaVlHWVFqcHJhV0R4NWcyTnFqMkVaams5aC1ROF84?oc=5",
+        "published": "Sat, 02 Jan 2027 01:00:00 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 0.9,
+        "query": "\"VCB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
       {
         "title": "VCB: Khuyến nghị MUA với giá mục tiêu 72,300 đồng/cổ phiếu - VietstockFinance",
         "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdkhWT3dGSFBjM3d1WFh0OUFYdnZkS3Z2b1d1UGRTMTdZQWlNb0E2WU5WcHhHblRwRFMzNFU3NFFEclZycU45VFd1TzljcVBPTGVKNkJyNFU2RW5jZ2VKY21Fa0RNbDF3VXNLek5XUWs3T2hpYzdVWDdmN2VvODN2dllFcG1QcGJiZ01BT0g5OHVNWmtYYWJTUGF0MHJ3ZDk5SmtKNkhCckpfZUR0eWloaXRlSkt5SWs3c2pxNzRPeVFMWDg?oc=5",
@@ -799,17 +788,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "VCB: Khuyến nghị MUA với giá mục tiêu 78,300 đồng/cổ phiếu - SSV | Báo cáo phân tích - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tSWQ4UzNNZHRaMlhPVkU1eVRxa3J3V2JWNzViQ0lUejhFMl9EVEV5dXp5Q1ZDTmtRYkFGZ2ZZcVJPZVhRQXBiWEZTak5rQjVYUm9NQlhqeG9Gd0NOWk13Q05kOWxYQjY0U2dtRllPS1B4YWVmVmZUU2hWSTk?oc=5",
-        "published": "Fri, 01 Jan 2027 04:17:58 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VCB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Vietcombank (VCB) thu hơn 16.317 tỷ đồng từ chào bán riêng lẻ, nhóm ngoại chi vượt 12.817 tỷ đồng - Báo Pháp Luật Việt Nam",
@@ -922,17 +900,6 @@
         "query": "\"VCB\" cổ phiếu"
       },
       {
-        "title": "VCB: Nghị quyết HĐQT về việc thông qua kết quả đợt chào bán cổ phiếu riêng lẻ để tăng vốn điều lệ - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQVUdoNWhwOVhVOV9xNE5JbFM5S1pmNUthVTIxek1hUWxZN080ZTRfN3FQZi1YUmxyb2tRdXNlYVU1ek1zNjhhUFY5djJzN2xCT1h5ZUprQzRTaWtnQUJ2bGhqMjlOZG8tVFo0dmtRb1k2cWozSTl5YzFqaUN6TUxxSTl4cGxDMzZLbHZQQnJPVmV5S1luaGdDQmVrX0xpUnpzckRJNVlQMHpFQ1BHcVVoRUhyRmo5LVpyRURkMWQ5U0xYb3ctQXp4RHFRcTZDai1lM1ZV?oc=5",
-        "published": "Wed, 30 Dec 2026 09:24:55 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
         "title": "Từ 1/1/2027, tài khoản Vietcombank tự động trừ từ 18.000 đồng/tháng với những khách hàng sau - CafeF",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWxEdUZpaXhBanljTXYxbldRY0U4Q3BvZTZneEg1SGVudXU4V1VfaTBqaGV1d0dySWlRNDRZbW0wRXBrd2ZMXzhIMmF2cEk3SGVlS3dIbnlwS0s3OGpWT25WVF9lQzdWM2lJZGo5MmRZNjI3RVZxZ2NVc3hxQWpuV1RIZWN2aTBRX0x0bVRJYVlqcXJ1aHVpNVR4RTdnM3lRMkktS3hOaTV2bUxFOG40ZWFTRlBQUWppZmNBTVBrUnYzRS10SFhjX0Jn?oc=5",
         "published": "Wed, 30 Dec 2026 09:20:00 GMT",
@@ -984,6 +951,17 @@
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"VCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
+      {
+        "title": "VCB: Nghị quyết HĐQT về việc thông qua kết quả đợt chào bán cổ phiếu riêng lẻ để tăng vốn điều lệ - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQLWpWODd3SzRoRmRYdVBvRVhwQVRGLUUtTEttODlkMHlIOEV4TGFCSTZ4eEV3Y21tYjFTdVY2ZnJIeU5rUTRBQk1VV2ZxSFBQbVQ1eFpla09wbWtWbzkzQ0pYMFAwZXYxbmp6dXpHRUc5Zlh5MmVrNFVkYjNIV1hSVEU0eGI5S2c4YzdtY1ctR1o2N29YZ1dZVXZPYmxZbjFPcF9kOU5UX0RQSldlb0cxZzJkV0lER2h6ZXRSTTN5Z1VYZHA2UC14aUowRXR2NUdiWUw5XzBKWjc?oc=5",
+        "published": "Wed, 30 Dec 2026 08:28:27 GMT",
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
@@ -1098,26 +1076,15 @@
         "query": "\"VCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "VCB, BID giảm hơn 40% từ đỉnh: Đã xuất hiện làn sóng call margin và bán giải chấp cổ phiếu ngân hàng? - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdmpLUFZ4d3hQbWU4dE5uZjBHLTRDdC1hb3Z4a3JNMHRCZnY4ZjBsbC1oRG5sUUgyM1M3WE5YeWxaeWNfLXI2N19wQkE3Q21QLXBtVlV5SDl1djdBaWhQSE54eVl1UWFGUXU1MnJyYkhGeER4QUJKeko2ZnVFWHFZaENRY1lxNnZGUTJwdC1pVGh4M1JrYkF6LUhJa3NDb3pFR3BqMkhYNW5HaEwxSVNIeGg4RXg4U0c4SWtCc0ZSb3AzdnAwSWhyWW4zbG9CZw?oc=5",
-        "published": "Thu, 24 Dec 2026 13:41:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VCB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "Vietcombank công bố chia cổ tức bằng cổ phiếu năm 2024 và 2025 - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZkwtdmxuTW43bDZ3WXFrUzdHc0ltc2NmbEMyeE85RmdrUDJGV1o0a212SWZxNXVHelVEX1FRQzBoZzZtMl9jeUpoVlUxOXZoRE9UUHQtX0xOcGZrZDNoVEZqM1BVWGR4ZWs0RGdHaGhhbkhKTzJuU0hqRmpBVFdGWG9QWl9YU3MzRHhNT0hLSmM?oc=5",
-        "published": "Thu, 24 Dec 2026 01:53:58 GMT",
+        "published": "Thu, 24 Dec 2026 08:00:00 GMT",
         "publisher": "VnEconomy",
         "sourceQuality": 0.9,
         "event": "Capital / corporate action",
         "materiality": 0.78,
         "relevance": 0.9,
-        "query": "\"VCB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"VCB\" cổ phiếu"
       },
       {
         "title": "Vietcombank dành hơn 20.500 tỷ đồng chia cổ tức bằng cổ phiếu - thitruongtaichinhtiente.vn",
@@ -1139,7 +1106,7 @@
         "event": "Ownership / governance",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"VCB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"VCB\" cổ phiếu"
       },
       {
         "title": "🤔 Vì sao cổ phiếu Vietcombank giảm gần 40% từ đỉnh, Tổng Giám đốc chỉ đăng ký mua chưa đến 1 tỷ đồng? - Cộng đồng Kinh doanh Việt Nam",
@@ -1188,17 +1155,6 @@
         "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "BID: Thông báo về việc giao dịch chứng khoán thay đổi đăng ký niêm yết - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaXAySUZFV1I2VGxTcDZFRTRpY09iYkJaVzZLX3k0UWtyT1IwRUNJaXVreU1hRzJzdXllbkNJYUk1LU03SGNBZEN4QkFZYVVGR3gtVEdiazFyaWpvcUhoZzVHVkJBLVVBOFNWUlFmNk90N1JZNHIyc2lBSDJ3Q2ZDb0tPSU5lQjZqYi1IcjU5ZHlZM3B3b21LVUZzUkJ5RXVWekVNOUJ0M243Wl9EU3Q5NHJ6UlI?oc=5",
-        "published": "Thu, 31 Dec 2026 11:15:36 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
         "title": "BID: Khuyến nghị KHẢ QUAN với giá mục tiêu 40,400 đồng/cổ phiếu - VietstockFinance",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPS01mMWNheUZIaVhmbWQzRzZ3bENPTkVBRGpiSlNwanJuR2hOSHNXeTVyMXI0bFF3RE42bkFvZHFRZlpqQUtCTXlnbjZvWmNGazBwcjU5MDYwWHFMTThfRGVDOFFvd2NVZm5vbThLUVpMWkZxd09lNEdiems4QTFiQ1JlOHc2TnB6UC05NUllaVNjcGlONnFFajlSWExGbDcwa3oxTk5Yd1E2WmVHQlgyUjR2SDJ2NnBBTVhZdXAzX25jN1ZHcHRFVlJn?oc=5",
         "published": "Wed, 30 Dec 2026 17:50:06 GMT",
@@ -1207,7 +1163,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+        "query": "\"BID\" cổ phiếu"
       },
       {
         "title": "BID - Biên lãi tạo đáy - CafeF",
@@ -1243,10 +1199,10 @@
         "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "BID: CBTT ngày ĐKCC thực hiện quyền thanh toán lãi trái phiếu - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVkRkWWtOZlJQYkdoWWRLM2dNcldibHpENTZUUkx2V0ZQc184ZWRsdkFDb2w0MzFzNHJMTDE1RFBrdGRkb2RXNk9fa3d0dF9FSzVMWmZjV1p6WjJSRmVyZFFiR09ZSU5DN1VBSHNoeWs0b0xoTjVCekdGaDJvbWlPRGRiMXFsZ3pvendULUx3cEFZVUs5UFNtdVBYUXRqcjFGTXVJ?oc=5",
-        "published": "Tue, 29 Dec 2026 10:23:00 GMT",
-        "publisher": "CafeF",
+        "title": "BID: CBTT ngày ĐKCC thực hiện quyền thanh toán lãi trái phiếu - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTlotWDg4RmdFeHVqQTVpWHZfY0hTQmZ5SlhGQm1GbmJtSTZneHBhYlRuOWxzeWFVcU1SRkNLcl9DUWJHM1VQVWsxVWRRS0VTYzVTbEFPaERZVVJQWVFsOGJ1WTNLbUhsTTBwSjgweTdxWWxmQTBfTk5IME5qaWM2V1RKNG02bVgybU5WbXNna1F2S053Qk44Qjd1a2VkWVZyTVJNVXgwWHE?oc=5",
+        "published": "Tue, 29 Dec 2026 10:23:11 GMT",
+        "publisher": "Vietstock",
         "sourceQuality": 0.9,
         "event": "Financing / leverage",
         "materiality": 0.78,
@@ -1298,26 +1254,26 @@
         "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "BID: 29.12.2026, niêm yết bổ sung 1.397.211.246 cp - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQTRwcEM0MEJMTXVoMVJHaXQ1clZ6b21RRTVCV0lYZHZ4M21oUkVOcmtBcm5DNEpRZ19WSzZTX3hyQ1AzbUp1a191djhPMXd5VFJJUVBLOVM5b2JSc0xmeXJjU3ZrMWY2dnJnQ0lrYXFkQzR6Z2Vac3BpRngza3VTQmZVZEVMa0o1dnlwZXhDemNiZTkzNlNnUXFyeVc3dVlWUVIxVXo2UWc?oc=5",
-        "published": "Sun, 27 Dec 2026 17:00:00 GMT",
+        "title": "So găng Vietcombank, VietinBank và BIDV: Ba ngân hàng thương mại lớn nhất hệ thống đang hơn kém nhau ra sao? - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeUtwT29TQnVXY0RrdXZKRFBqNnlFWUJUNzJxUzZIOHhKdGJIMmx3MnAxdFB2NlFaUGtnUWh5MzdHS2lKeDhETURJdGFHZjFUd2xCQ3poM3hOV1RBTlhNYVF1emhIeHc5VFNHZTh5U0RPRmNFZEQzZkFBWFI0YmhiOGFjNjJ0SElNeVV1bHdscEpaYk5oTmd2X3gyOG9qcXhDRnBXVDZQYVR0RXZpbVZMMjR2WWJnSllRbmx2b2NlbEowY2wxaVhLUUlrbzNhTGh3QVJxVTJpQ21lSk4w?oc=5",
+        "published": "Sun, 27 Dec 2026 00:00:00 GMT",
         "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
-        "relevance": 1.0,
+        "relevance": 0.9,
         "query": "\"BID\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "VCB, BID giảm hơn 40% từ đỉnh: Đã xuất hiện làn sóng call margin và bán giải chấp cổ phiếu ngân hàng? - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdmpLUFZ4d3hQbWU4dE5uZjBHLTRDdC1hb3Z4a3JNMHRCZnY4ZjBsbC1oRG5sUUgyM1M3WE5YeWxaeWNfLXI2N19wQkE3Q21QLXBtVlV5SDl1djdBaWhQSE54eVl1UWFGUXU1MnJyYkhGeER4QUJKeko2ZnVFWHFZaENRY1lxNnZGUTJwdC1pVGh4M1JrYkF6LUhJa3NDb3pFR3BqMkhYNW5HaEwxSVNIeGg4RXg4U0c4SWtCc0ZSb3AzdnAwSWhyWW4zbG9CZw?oc=5",
-        "published": "Thu, 24 Dec 2026 13:41:01 GMT",
+        "published": "Thu, 24 Dec 2026 08:00:00 GMT",
         "publisher": "Người Quan Sát",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"BID\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu đáng chú ý ngày 21/12: PVD, BID, VNM - Người Quan Sát",
@@ -1328,7 +1284,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"BID\" cổ phiếu"
       },
       {
         "title": "SHB, VCI, BID: Cổ phiếu bị ETF bán mạnh cuối năm 2026 - VnBusiness",
@@ -1339,17 +1295,6 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu"
-      },
-      {
-        "title": "BIDV chốt quyền nhận cổ tức bằng cổ phiếu tỷ lệ gần 18% - Tạp chí Doanh nghiệp & Kinh tế xanh",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaWxKWG5GbE85V3R3c3ptNGJiY3llVy00Szk2YmRDOExxY2Ruc21Wek51UmpNUndobzBqZ0ZOYmNOZFozcDRJeFAyelotcm5EVk5FcnJFNTJ1YV9XS2FFVDZTUnlMTmxjLXNaTmpOMzdkczQ3ZktDZGQzd2oteDM3cDdlSE4taDBEUlVtYXBDNkR2ZmhDSUJaTWtpSGFLMHVB?oc=5",
-        "published": "Wed, 09 Dec 2026 08:00:00 GMT",
-        "publisher": "Tạp chí Doanh nghiệp & Kinh tế xanh",
-        "sourceQuality": 0.65,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 0.9,
         "query": "\"BID\" cổ phiếu"
       },
       {
@@ -1416,7 +1361,7 @@
         "event": "Capital / corporate action",
         "materiality": 0.96,
         "relevance": 1.0,
-        "query": "\"BID\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"BID\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu đáng chú ý ngày 1/12: BID, FPT, PVD - Người Quan Sát",
@@ -1507,6 +1452,17 @@
         "query": "\"BID\" cổ phiếu"
       },
       {
+        "title": "BID mở rộng kết nối với thị trường vốn quốc tế - Thời Báo Ngân Hàng",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOOXdhSk55UWpOd29DRkZTQ1V1Y2xCNjIwQ0tYVDVOX04wUjBEeFlGWmFWeW1sdDUyQjUtUGpaRVVXWGxHMkhvOUZjaU5DXy1WbFAxMnFkNlBwMHhnUEQzYWRLaUJWZEpyMV9ETXp6LVJqY1ItekYyazlUMkJ3b19pTGUtcDZBVm1RWGlUZ05B?oc=5",
+        "published": "Sat, 19 Sep 2026 07:00:00 GMT",
+        "publisher": "Thời Báo Ngân Hàng",
+        "sourceQuality": 0.65,
+        "event": "Operations / M&A",
+        "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"BID\" cổ phiếu"
+      },
+      {
         "title": "Cổ phiếu BID tăng giá với hiệu ứng kết quả kinh doanh quý II - Tạp chí Diễn đàn Doanh nghiệp",
         "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPNE5jeTloZkZHQk11c3hvOG1rNGFUaWpKYUwxOHpmZTBVcl9wWTBmVGRScEg5ckxyVmVPVVRNM1E3YUV6ZmJxVHY4NzNvVGR3SzRCOU5XcWdlU3hINlQ5VFJSa1ZVcno0NFhFQ09LZk1oeFNhTGE4cktWcDREanFibHMtSm9Jbm1VbDlmTVZ2T3drTkx5UG5YREt2MTdFMkU0U3hWeWdhZw?oc=5",
         "published": "Sat, 01 Aug 2026 07:00:00 GMT",
@@ -1544,6 +1500,17 @@
         "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYlBidC1jMndPTVBTRDF2c2NfNXRLQmVkaGxuSTRMczlraEVuVjRSMUVCQTJLalY2UFEwTEgwREZ5dW1jMGZLaFJfNWtEZ19OQlJTQmp0MmZxbUFTcDF2bXdHa2F3ekRpdGIzejUwWkRGM2o5OVlXVzQ3TUc0Y2VzeHRyVGxVeEljN3ZEV0ZXZ2dzYjBoeXB5UTBXU0k?oc=5",
         "published": "Thu, 26 Mar 2026 07:00:00 GMT",
         "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 0.9,
+        "query": "\"BID\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
+        "title": "33 'cá mập' sẽ mua hơn 264 triệu cổ phiếu BIDV - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdHUtREV6czdaZzlSeFlqU25PRUotUVNYZkFoa0w2YzdsS1U3TWhoNU5uS0YxSW8teENyWGN6M0NqRUVKc1lqU3ZuSnFLd1Z5c1VhamZ1TkpoaVRXeU1UNmxkQk0xanFlczZ6TzJsUmJkUTVpLVBFZU54N1gyQmxyNnRaYzBCdw?oc=5",
+        "published": "Thu, 15 Jan 2026 08:00:00 GMT",
+        "publisher": "VnExpress",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
@@ -1652,14 +1619,14 @@
         "query": "\"CTG\" cổ phiếu"
       },
       {
-        "title": "Báo cáo phân tích CTG - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORlQ4d0NXSDk2al82Q05QNms0ZTh3czZVbEdvNDdzT2R1U2otQVVpOGgyNExMc3UwNFBaTUlPR3NsY2Iwb1lQUTRwdEFYeHkwMHgyRlcxRVB1bUhSWlNJOE9nU01aZzhBWGoxclYzWHgtTVg3bTJMeEU1NEJLaWN1LXZ2N2RkOGRwMXc?oc=5",
-        "published": "Tue, 22 Dec 2026 08:00:00 GMT",
+        "title": "So găng Vietcombank, VietinBank và BIDV: Ba ngân hàng thương mại lớn nhất hệ thống đang hơn kém nhau ra sao? - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeUtwT29TQnVXY0RrdXZKRFBqNnlFWUJUNzJxUzZIOHhKdGJIMmx3MnAxdFB2NlFaUGtnUWh5MzdHS2lKeDhETURJdGFHZjFUd2xCQ3poM3hOV1RBTlhNYVF1emhIeHc5VFNHZTh5U0RPRmNFZEQzZkFBWFI0YmhiOGFjNjJ0SElNeVV1bHdscEpaYk5oTmd2X3gyOG9qcXhDRnBXVDZQYVR0RXZpbVZMMjR2WWJnSllRbmx2b2NlbEowY2wxaVhLUUlrbzNhTGh3QVJxVTJpQ21lSk4w?oc=5",
+        "published": "Sun, 27 Dec 2026 00:00:00 GMT",
         "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
-        "relevance": 1.0,
+        "relevance": 0.9,
         "query": "\"CTG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
@@ -1806,17 +1773,6 @@
         "query": "\"CTG\" cổ phiếu"
       },
       {
-        "title": "NHNN cần tăng nắm giữ bao nhiêu cổ phiếu CTG để sở hữu tối thiểu 65% VietinBank? - news.cvs.vn",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE94ZXp6M3NvS2k1OE9qRzRVOXNCMFhIY0hxWnRnWEhoMHJsRlNXR3JjbG5XbGFYYXBNVGlpNjVReWd5VVE3ME5SV0tLNTE1S1FWVk9DNUcwWDNkUVhRMWdOMkRHbWx2X0hGdFNvLUhVZlJZS0t2a3pMN0M1NnFwQQ?oc=5",
-        "published": "Fri, 07 Aug 2026 07:00:00 GMT",
-        "publisher": "news.cvs.vn",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"CTG\" cổ phiếu"
-      },
-      {
         "title": "Vì sao khối ngoại mua ròng cổ phiếu HPG và CTG? - Tạp chí Diễn đàn Doanh nghiệp",
         "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdFVPd0V0d242VnF6MHl4dkhsQ1JrdTdKQTZzcEg5TThyY2NobHM5RE5Ib0NfUXRtRjZWWWtOblhuOXNGU3E0WFpSdzlSeVItWnJJamFUWkd2NEhmTmtOVk5LSloxZFo3dzd2cWZrX0cyaGx3VEJMM2JscHNkMVZKa3lJY194X25HQUFsT3VxY1FpY1V4?oc=5",
         "published": "Thu, 30 Jul 2026 07:00:00 GMT",
@@ -1917,6 +1873,17 @@
       }
     ],
     "MBB": [
+      {
+        "title": "MBB: Giấy phép thành lập và hoạt động về việc thay đổi Vốn điều lệ - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSlc2TVQ0SFNRaHFERk1iQnNIbzJ1Wi1FeHpWeEhEcmFQNzZndk50RDlFc3NZTXVFVHFNU0cycUFDdVRRRE1CRVRhQ1JERjlxWDJLMEdqSWhGbHpwZUpma0ZHVURyb01tTGxMS1NoVGFIQ0pjQXU5MDdWSjltcGQ0VGZ3RU91YWtJX0hSc2s4Q3BEV3RHMWh5WWVER3YxbEltbnJEOEF5UVJ5aExra0Jz?oc=5",
+        "published": "Thu, 31 Dec 2026 10:40:03 GMT",
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"MBB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
       {
         "title": "MBB: Khuyến nghị MUA với giá mục tiêu 24,600 đồng/cổ phiếu - CafeF",
         "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTzg2Q3RCN0V2R25IWDRVeDM1NTU2NXAwODlRQzJpQ2ktZndfSWxRVVZWcm5SX3hZUE80TEdzSHQxUzh0U3ZWUUNLMEdUVXV0bGZJY3hpRWFLUk9kN1FIbFdwbXltNVFsRUtpcVB0SkR6YzRCQndGbGF4UlpaZ1hWRXBvT3Vmc19QRWY5cjNsUnpnMTdOMTk3M1Q2SkllaVBTQlRMQWhTa0hXdFJHQmVueU5CMUx5NVE?oc=5",
@@ -2025,7 +1992,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"MBB\" cổ phiếu"
+        "query": "\"MBB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "MB (MBB) hoàn tất chào bán gần 200 triệu cổ phiếu riêng lẻ, nâng vốn điều lệ lên hơn 102.686 tỷ đồng - Báo Pháp Luật Việt Nam",
@@ -2091,7 +2058,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"MBB\" cổ phiếu"
+        "query": "\"MBB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "6 NĐT mua 200 triệu cổ phiếu MBB giá 15.090 đồng/cp - 24HMoney",
@@ -2146,7 +2113,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"MBB\" cổ phiếu"
+        "query": "\"MBB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Viettel chi gần 1.200 tỷ đồng mua cổ phiếu MBB, vốn điều lệ MB sắp vượt mốc 100.000 tỷ đồng - Thời báo Tài chính Việt Nam",
@@ -2206,6 +2173,17 @@
     ],
     "TCB": [
       {
+        "title": "Techcombank (TCB) huy động thành công 3.500 tỷ đồng trái phiếu, có lô kỳ hạn dài 10 năm - Tạp chí Doanh nhân trẻ",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObTVCY0NxOXNMZDVlSFBKMER4YW16UFRGU2czWTd4T1g5NWFlN3NIQklfaU9Sa0U2Z3o3S2RySFpsbmVPSzg5ekpyNUtzX1F3UlRId1Y2YlBMZzVsNmFaZEJHTXJRN19Ha0NORXBfOUVGZlBrekNyYk1xQkhXUENtN2w2dmY0bGtuQVRTRmE3NktTR1lrb2VkdGpvT1R6SEdyWWh2WV85bjJqclJWWmM4R2tubm5VeC02UFhrNnk4cFc?oc=5",
+        "published": "Sat, 02 Jan 2027 03:42:39 GMT",
+        "publisher": "Tạp chí Doanh nhân trẻ",
+        "sourceQuality": 0.65,
+        "event": "Financing / leverage",
+        "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"TCB\" cổ phiếu"
+      },
+      {
         "title": "TCB: Thông báo Giấy phép thành lập và hoạt động của Ngân hàng TM TNHH MTV Kỹ thương Quốc tế - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcjR6STgtRHFxYlQ5MTc4S2xoNXlaZ2Y4X2hnaVU4TmR1UkMwV2ZYUWFjR2hDSmtlZ3VNX3BlR1h0ZFMzc29LNUVzX0VWNGVDQk5uZmZEaXlBX2F0OTFQYVVqNmM5YnhjQ041WFd4djgyUUQtaWJwTHVHQ2Z1Y2JtaV9lMU05dTBqS2ZybXFOTFAzSnIwcnNEZW9mRkw0ckJsbU9Gbk13R0NwRmZNVWN1Yy1HWW80V0txYXhqOWtUOTFmTXc2ZC14T3VrblRMTXAt?oc=5",
         "published": "Wed, 30 Dec 2026 11:16:01 GMT",
@@ -2225,17 +2203,6 @@
         "event": "Financing / leverage",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"TCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "Techcombank hoàn tất nâng cấp nền tảng ngân hàng lõi thế hệ mới, tăng tốc chiến lược dẫn dắt bằng công nghệ - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPdXVrdFhQZk91SjhOY0ZTQVlyaHRRWmhSbGZkV3NRZlphN2V6V0VqZWNkQVFWMXh2aDJMdGdkZUpuOWlzQVFxTk50bTdCcXViNDE1b3lfQmVhakctUm0yVE5Jc29OMmp5U05jS2duay1CUWRoLV9qTXEwcG51QnBUb3NCZWFxZlllZncycTh5c1FJMUFXRUdPN0ZtTkRBM3BDdTNqZXB5YVc0c3ZTTmtyRVdTNXVBU1BMVzBtLUtWTS1Zdkw2cXUwc1E2em9yOEtKWEFVT1dNZjItZ2VIQ1BITE1hUXJpZw?oc=5",
-        "published": "Tue, 29 Dec 2026 04:27:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 0.9,
         "query": "\"TCB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
@@ -2415,17 +2382,6 @@
         "query": "\"TCB\" cổ phiếu"
       },
       {
-        "title": "Loạt lãnh đạo Techcombank đăng ký mua hơn 2,35 triệu cổ phiếu ESOP - Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcHFDRWJicm9RZzNNSWc4TV9LTG4yMnZrZjZZSll4WTNQQ0M4WGljWVpzekI5Z1RKbmV4dy1LbTFFemNyaklOZ1ZPVy1IQUtETWdRNVhfWXNtOEFfdm5OMk9RQTdyREpOZ2pDWmJXNFpNeThrSk1DY3o5N2hEdDU1d2U2WTI5b284MWpTNEpINGZjdEl0c1R5Rk5mWmJZUzZl?oc=5",
-        "published": "Thu, 26 Nov 2026 08:00:00 GMT",
-        "publisher": "Mekong ASEAN",
-        "sourceQuality": 0.65,
-        "event": "Capital / corporate action",
-        "materiality": 0.53,
-        "relevance": 0.9,
-        "query": "\"TCB\" cổ phiếu"
-      },
-      {
         "title": "Hàng loạt cổ phiếu ngân hàng giảm sâu trong tuần qua, SHB, TCB, TPB, HDB và VPB chiếm hơn một nửa khối lượng giao dịch toàn ngành - CafeF",
         "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNanl4WUQwYjRjS3hLYlpKYmZOQ0JlUF9yZTVEcV9mU0ZQRDAxMHZPMzRPN296ZVdFdk9wUG91UENoMUMyQ21qYjYyenBMZEVaNjNWdmlCUWlueWtwS2N6QWlVTVJWRmZHdUdHSFlPekxIdEJUeUExNUxpcDRaNmxybWFQNEg3ZjVGRDVZMDVUQllXbVk0ejhMeUxxa2ZvNW52aVhiallISTM2dmhhVS0yWVdiMXNpaHl1aFB0emZUUFQ3X1FiRE5WWlhpQTNsTkpPNEExcU83ZDV1V1J5OWUzLXVmX01ib2UwRUpNalBCZklWQTBaZE5wWg?oc=5",
         "published": "Sun, 01 Nov 2026 07:00:00 GMT",
@@ -2470,6 +2426,17 @@
         "query": "\"TCB\" cổ phiếu"
       },
       {
+        "title": "TCB: Ngân hàng TMCP Kỹ Thương Việt Nam (Techcombank) (HOSE) - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZTRqR1UyaW0tbGZrbXQ5MXpMNmo0eDRFWVVsblJCRkU0ZWtJU1hjRU1YZlJyY2Npb1BzbXJWM3ZFc1ZqaU9DRFBXUkgxVXJ5ZUU3R2tDTDNiU0tKckVuVFRlTnNKalhiaFA5aWJpakdCZy1XOVd4eThHc1o4Z05EWTNTRVU3ZjlrSXFR?oc=5",
+        "published": "Fri, 02 Oct 2026 07:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"TCB\" cổ phiếu"
+      },
+      {
         "title": "Cổ phiếu TCB tăng trần sau hé lộ thương vụ tỷ USD - VnBusiness",
         "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxObTVOS09zRl9rUzkzZEl4Q1ZrZWlQeVEyZXcwZTc5YUg2aC1PcnM2Wm9HSndZRjVxTE1SbDdqcFRxbm9uR1NOUGM1eWFWaW5ySlYtbVhENnlmM2dELTFZVFhqQVBFMjNLLUlGUnN0bVh1SnlZT2EzdzJtemc0STlMUExB?oc=5",
         "published": "Wed, 26 Aug 2026 07:00:00 GMT",
@@ -2478,17 +2445,6 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"TCB\" cổ phiếu"
-      },
-      {
-        "title": "Techcombank dự tính điều chỉnh kế hoạch tăng vốn, hạ tỷ lệ chia cổ tức bằng cổ phiếu còn 50% - Thời báo Tài chính Việt Nam",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOdUt6UkVISkxsTGQ5SE5wN0ZwTEpyUXNzZnlzTHlCSUVSTFpxa05FSjNQelh0Vkh0MFdjeDFJdXdlVjNPUVpRNS1JbmlGSnBnYVRlZnJxNm5pWmJhNV9YQjR3TmhqVXUyNXFHOF8xVFlmR09HR25QMzN3MVU5eFRFYU5hYThnNkpFTmZMUFZZTG1aOEJ3SDlCX3BYS2hrZkM0cjc4dnFSeW11b3k0RV82R1pndDZBSXg4V1VQamRsYWwxdnVUaUx1eVYwVHZVZGtsQWc?oc=5",
-        "published": "Mon, 24 Aug 2026 07:00:00 GMT",
-        "publisher": "Thời báo Tài chính Việt Nam",
-        "sourceQuality": 0.65,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 0.9,
         "query": "\"TCB\" cổ phiếu"
       }
     ],
@@ -2780,6 +2736,17 @@
         "query": "\"VPB\" cổ phiếu"
       },
       {
+        "title": "VPBank tăng vốn điều lệ lên 106.200 tỷ đồng trong năm 2026 - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVnU1ZlZHM0JkSlFKYTRmdmVCaVFwVlh5SWc5cDU1aThsNlBjZ2NlNzhfeURiejI3R29Ib09xaFcxZ25BT2ZKeTV3RmlIZHZXVzJxYzRkT2ZlMXJmS1BxUnZzN3o2TDVnM0N4ZXJ6YnMzZEktTXRiUHM2ZlJXN2FIcHpBeTFpMG9UQ1E?oc=5",
+        "published": "Mon, 20 Apr 2026 07:00:00 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 0.9,
+        "query": "\"VPB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "Con gái Phó Chủ tịch VPB mua thành công 20 triệu cổ phiếu - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdHdSTTJOb0NFMUpHZDNtR2w3NndIT1QtX29uTlUtWFhTc1RteHdZYWI0VHVJQ3FuaDdKdHl1Q29OM2NnUmgzd2pRcnExWWdYYkpwWHZ6M3hjT01JWEdBOTZ5WHFudDRlME4yS3ZjeEVIXzBqWkhtZjJWVW1yUjdabmpiQjJENUw5aWc?oc=5",
         "published": "Sat, 30 Aug 2025 07:00:00 GMT",
@@ -2878,18 +2845,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"ACB\" cổ phiếu"
-      },
-      {
-        "title": "Lãi suất tiết kiệm ngày 28/12: ACB, VPBank dẫn đầu với mức cao nhất 7,6%/năm - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVW5LVldDZzY5RTUxWWJwX05aYThsR0FjREgzRnVtb2M0NkNmcHAxRXR3VnE4TGhnZEoyLV84WEc2Wmc3UFVsaF9NaG9NZ3h3SWQtbUdlQ3VhVDJGUUpGZktFNXJ5QWVkLTgtUUo5emtNNEN0UmJwaFp6T3d6QzBIcll3Nk83TVQxSXRQbEpadGYtMWw1ZnJVQTdqOHdsbWZSc1JISFpBVVU3OHZKaHc?oc=5",
-        "published": "Mon, 28 Dec 2026 11:07:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"ACB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"ACB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "So sánh ACB, SHB, HDBank và Sacombank: Ai đang dẫn đầu sau 9 tháng năm 2026? - CafeF",
@@ -2927,7 +2883,7 @@
       {
         "title": "Buồn: Cổ phiếu MB, ACB, VPBank, Techcombank, HDBank đều xuống dưới 20.000 đồng, chỉ còn 6 mã ngân hàng trên mức này - CafeF",
         "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOaEhuOF90Tmo3cTlvejdKbkRFMzRKNmFrWmZVWHl5U0RNbVZPYk1HcmlDZThXMGZQdDF6cWpIS1ZKcEtFeWljdlBaQ2d5V3NFQWRpX3gzM2lCNUVXT2VHRHR4REFKTHdtM2g5MHJPNjNjMkl4eFMyZjU1WWFUM3JWYldiczVYcHlMdk9LT0kwNGZJQ0taa081YmFDQ1V5ZkVoZkRFaHd4VGc4eXRTLUZvYy1naE41aUdTNHgyVmE5WkVJNjlOcjBjUEQyVmtPdldjUEpBUlVCdHdlT3RhTXV5T3V3?oc=5",
-        "published": "Thu, 24 Dec 2026 03:41:00 GMT",
+        "published": "Thu, 24 Dec 2026 08:00:00 GMT",
         "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "General",
@@ -2944,7 +2900,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"ACB\" cổ phiếu"
+        "query": "\"ACB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "ACB: Khuyến nghị KHẢ QUAN với giá mục tiêu 29,700 đồng/cổ phiếu - MBS | Báo cáo phân tích - Người Quan Sát",
@@ -3010,13 +2966,13 @@
         "event": "Ownership / governance",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"ACB\" cổ phiếu"
+        "query": "\"ACB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "Một quỹ ngoại bất ngờ bán sạch 51,5 triệu cổ phiếu ACB - Tuổi Trẻ",
+        "title": "Một quỹ ngoại bất ngờ bán sạch 51,5 triệu cổ phiếu ACB - Báo Tuổi Trẻ",
         "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSkItMzkybHlKZVhIMHJ2VXg3TldDbTJYU0s4WnRQbWVCdU9KWUdqbEluOEp0ODNiSmFhSmJlZUdBTmZLTGlXZ09qeWhnSHhoS3BjdlJ1ZURCS1hrWl9KQkh5SzdYRU5hNGszeHgwU0s5Y2dXbDFXTHNnUjYycUo0VHJka3JRY1d2bXR0MHVsSGxWRW5CTVN2eXJTUQ?oc=5",
         "published": "Tue, 17 Nov 2026 08:00:00 GMT",
-        "publisher": "Tuổi Trẻ",
+        "publisher": "Báo Tuổi Trẻ",
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.53,
@@ -3098,7 +3054,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"ACB\" cổ phiếu"
+        "query": "\"ACB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Cổ phiếu ACB còn bao nhiêu dư địa? - Tạp chí Kinh tế - Tài chính Online",
@@ -3210,7 +3166,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"HDB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+        "query": "\"HDB\" cổ phiếu"
       },
       {
         "title": "HDB_BCCapnhat_20261230 1 - Vietstock",
@@ -3221,17 +3177,6 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"HDB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "So sánh ACB, SHB, HDBank và Sacombank: Ai đang dẫn đầu sau 9 tháng năm 2026? - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVUk4bEc3UEt4Zk1ZUzdKazk5SldEZzRzNnVPYlBVbFRYN3YtUnpScHdoakpyaktnOXpjX1NPc0ItLUxBcW9IZnlxbDlRWThMQnlYRkI4YU5aUzNvUkIxMXdXd2tCcFluaWVSYVNNNkxiejkwVU9YMVh6OGlYZE5UbXN4cDFrd29JVTFaQTBvQVBlSG11S3NDWlBvUm5IMWNsajB1YzhWMkxodUU5ekJkMGRn?oc=5",
-        "published": "Mon, 28 Dec 2026 03:34:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 0.9,
         "query": "\"HDB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
@@ -3301,6 +3246,17 @@
         "query": "\"HDB\" cổ phiếu"
       },
       {
+        "title": "HDBank (HDB) lên kế hoạch tăng vốn tối đa gần 9.769 tỷ đồng qua chuyển đổi trái phiếu và chào bán riêng lẻ - Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOSEpmeVZjemRWck9VYk93dExXZDUyeHo3NUNsaU1DaEg1TGxkUVFnSmdjeVpxZmV2VUZXX0FKLXdSOEk4WEg2c0FFeUg2dmxnczUwWm53ZDdscWx3Qmp5TFVwT0szN1pvMmc5aGwxRk1PQlBxdTZQYWFnNVJwXzFmaDhLVmdNdXFxY19QYmZlVHo0Qml4T2dTNUR2a2JPaTU1X3dIUS1OQUJidEtfY0cySzNBVDVUWUFpbDFzc2lKZW1ZNjg3alBYR3h4SUpFSWs5Y19FQ2hCWENwdw?oc=5",
+        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+        "publisher": "Báo Pháp Luật Việt Nam",
+        "sourceQuality": 0.65,
+        "event": "Financing / leverage",
+        "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"HDB\" cổ phiếu"
+      },
+      {
         "title": "HDB và MSB ghi nhận giao dịch thỏa thuận tổng gần 2,000 tỷ đầu tháng 12 - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNN0ZjaXRJTkJzZ0RrZ2R3M2NGLVp4dnhQRFRmbjBqQ3Y5SlYwRjE0T2Y4UF91a2NsQnFpUjJ4TGNDek1ucXZzdWlwZ1ZCaTU3a1hjQ2k1aXY3ZXlUNFhkNzkwR3BIOVc0ZWotT0w1Z0RNNGtxYi1ESndmUHQ5UWg0SmpyWnpLRlpDZnM4bUpiNzZaQk9FQkkwanBKRFJydHJQS0dhRWhrSV91UVAxZkp1UEdpYWJJQQ?oc=5",
         "published": "Thu, 03 Dec 2026 08:00:00 GMT",
@@ -3312,26 +3268,15 @@
         "query": "\"HDB\" cổ phiếu"
       },
       {
-        "title": "Gần 2.000 tỉ đồng sang tay cổ phiếu HDBank và MSB giữa phiên chứng khoán trầm lắng - Tuổi Trẻ",
+        "title": "Gần 2.000 tỉ đồng sang tay cổ phiếu HDBank và MSB giữa phiên chứng khoán trầm lắng - Báo Tuổi Trẻ",
         "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSFhBdlpWVk1SLTlLeGNrQXJmdGwzN2FBdUtfM2dGdnlHdnNMRUM5RkIwckRfT1RSdTVOOFBMV2pGeEVwODQ3RzR4bjZLUm9TR19sQ3hFZkZvSFFUQ0F5MFhyNElwTWQydE8yNkxfd2RHTW1id0p4d2JRNzhYNGtub0hlQlBqNEdGTjE5djRCbmlMekxJek1kSzRJMkxyTXhkME5PSE41UlJRV0NOVTlqWVp4ODFMUGstbDdzRFlsZXE?oc=5",
         "published": "Wed, 02 Dec 2026 08:00:00 GMT",
-        "publisher": "Tuổi Trẻ",
+        "publisher": "Báo Tuổi Trẻ",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
         "relevance": 0.9,
         "query": "\"HDB\" cổ phiếu"
-      },
-      {
-        "title": "ÿþ2 0 2 6 - 1 1 - 1 2 ( 1 ) - HDBank",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbklxUUhpaHMtR0RjS2F4dDltU1lSYjRxWFJnc00wcnRnZWh4MnFZVHRieVR0M01SY05Jb3BDampnRWRGeHppaElfY2pQX3lXSzBhdnFUZkNFMzFXUlN3WExqYllSZmdTRXhBZ2F0MnFNaDRLV0IzNmNtMFN2NUVJMDN6S1kydlpFaGt3bGFjLVQzT0NzVlMtQlFJUHdYdGd4NkxjdmwybDhuUEw2WWdDSDRveFNCRXRJbUxlc1NzUlJOVkxreE52MHVOeXczdG1MR3pCLXlwMnNuSmVvWTdpM3J3?oc=5",
-        "published": "Fri, 13 Nov 2026 08:00:00 GMT",
-        "publisher": "HDBank",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 0.9,
-        "query": "\"HDB\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
       },
       {
         "title": "HDB niêm yết bổ sung 1,5 tỷ cổ phiếu từ 20/11/2026 - 24HMoney",
@@ -3400,17 +3345,6 @@
         "query": "\"HDB\" cổ phiếu"
       },
       {
-        "title": "HDBank chốt quyền nhận cổ tức và cổ phiếu thưởng tổng tỷ lệ 30% - Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbGM5XzcxaWJjSlFCSVJGWHpGVGFQcXVwbHhxR1V2Y1F5c1lOSl9KUjZPMXI3TFFjM1FOcTZySF9ERmRDd21qNTRreVZubWphUkhpQnNKa2N1aHNoTjNWYWNVRnZabnV0T1k5SGVycEpUWVNzUnZ5Tm5NYmg1dVlzSURsSmw2ZFZGYk5iYVppTDl2YjZKMTIzWExGcEE?oc=5",
-        "published": "Thu, 01 Oct 2026 07:00:00 GMT",
-        "publisher": "Mekong ASEAN",
-        "sourceQuality": 0.65,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 0.9,
-        "query": "\"HDB\" cổ phiếu"
-      },
-      {
         "title": "Cổ phiếu HDB: Phía sau “bức tranh màu hồng” - Tạp chí Nông Thôn Việt",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUloYU1ZZDFiM1R3S0NFYVdqVGk4VTIzNGx4dXBCT3pvZkJMbE5ZdWFGa2VvY0JEOEFxd05PWnFZUnBSV196X3NDNFlYVDdpTDk1UE9xVnB4Zk4tUDVPT2hfblVmNk5hcUpncnJIVW5Kb1BoNUJfNUlsWjFCWW1hbQ?oc=5",
         "published": "Thu, 24 Sep 2026 07:00:00 GMT",
@@ -3430,17 +3364,6 @@
         "event": "Capital / corporate action",
         "materiality": 0.78,
         "relevance": 0.9,
-        "query": "\"HDB\" cổ phiếu"
-      },
-      {
-        "title": "Xuất hiện loạt thỏa thuận gần 1.400 tỷ đồng cổ phiếu HDB - VietnamBiz",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYW01bXM0WkFCUVZoRG8wUUFMWVI5RXZiRVBUdWtvZnB5TkVLMmxQMzRNY255Q3RMZC1QUnVDX0cwb01hdHdNSHJNZTJlZ2lBak1GOWVySDZBRklxMk9jLU1MT3loaVp5djJoOVc3a3VReThnclN6U1lpWmJnWDBNMWlYU21WSlVtRDdKZ2dTLTBhb1FNWDJrRDJ5elJVUQ?oc=5",
-        "published": "Wed, 19 Aug 2026 07:00:00 GMT",
-        "publisher": "VietnamBiz",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
         "query": "\"HDB\" cổ phiếu"
       },
       {
@@ -3553,17 +3476,6 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"STB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "Tìm kiếm: Tổng Giám đốc SACOMBANK - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLRENodlAzNlNGdW9FWkRfdGRadzZPRHFXM1ZqQWRJSGVEUGpPNkRmWlMydnFKMHYzb1FWSko0V3k4TmxRVHdPeVVvcVAwQjNnRklFZGstOTdhRTMzSWZ3a1hadmxXS3lidlRSRFVxVmhIV0VfMDQ4LUtUZWpZdWs?oc=5",
-        "published": "Mon, 28 Dec 2026 14:42:26 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 0.9,
         "query": "\"STB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
@@ -3710,10 +3622,10 @@
         "query": "\"STB\" cổ phiếu"
       },
       {
-        "title": "Một tín hiệu mới xuất hiện với cổ phiếu STB? - 24hmoney.vn",
+        "title": "Một tín hiệu mới xuất hiện với cổ phiếu STB? - 24HMoney",
         "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMmVOVGZjRU4wa1R2X0lyTHhpSW1EU3dGbTZ3eXE3MWdBUlpNQVBQUmZUZm94M2ZHSjZ1VXBzZzUxN3paVVJXOU1HbVU2akRxdjlwSHdOWGcwclM0VFdvX2o2eS1OeHExTzdfcjl3MHQ2MEZPbTZseEVnQTlQZkZadWJZVjRDZDJWckJBbQ?oc=5",
         "published": "Fri, 30 Oct 2026 07:00:00 GMT",
-        "publisher": "24hmoney.vn",
+        "publisher": "24HMoney",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -3728,6 +3640,17 @@
         "sourceQuality": 0.65,
         "event": "Earnings",
         "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"STB\" cổ phiếu"
+      },
+      {
+        "title": "Cổ phiếu đáng chú ý ngày 26/10: STB, ACB, VSC - bnews.vn",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5fSU1kcmtLVWVpbnZ3QXNCN0UwbXcyMUptcmE0MVo1SzVwTWlGOGtFYWFiNHA4NVI1VWRnSDZUTE9NY25tN2VWN2hFZDZ1aEM1clp6UDB1aDBoWkFKZGVoakhxckIxTlZMMjFNQ1VfLUZvUXRWV3MwSndHdw?oc=5",
+        "published": "Mon, 26 Oct 2026 07:00:00 GMT",
+        "publisher": "bnews.vn",
+        "sourceQuality": 0.65,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"STB\" cổ phiếu"
       },
@@ -3783,17 +3706,6 @@
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.6,
-        "relevance": 1.0,
-        "query": "\"STB\" cổ phiếu"
-      },
-      {
-        "title": "Chứng khoán 1-10: VN-Index mất hơn 19 điểm, STB giảm 5% - Báo Hànộimới",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQU2lobnNpQVN2R3FVS194YXVhRGxtWXE4VDhqVkY0RDl5d2kxZ1VLbUdHQXU2eVBfcUhva1p3M3F6ZWVMbE1nZGJES3haaDc2Z2dZS0VOZ1d5VmFqc3VNREdVd2JDc2V2YmM5SzMteHpaTVNuNmRENFRLdHhxSVRuZVNhSXZOQUR1VkVZdi1B?oc=5",
-        "published": "Thu, 01 Oct 2026 07:00:00 GMT",
-        "publisher": "Báo Hànộimới",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"STB\" cổ phiếu"
       },
@@ -3998,17 +3910,6 @@
         "query": "\"TPB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "TPB: Báo cáo cập nhật KQKD Q3/2026 - TCBS | Báo cáo phân tích - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE96Yi1aR1hJNWhaRl9BeHdpMEpSdnk5YlFWVG5fZkhGLVpTMnJaU0tleElJTFd5d1pyU3BnaG0xclFPMEktekpNdnY1UU9qY2pwSkZWTnRucWd6MW5EQmxNaENsZktZcXZSTjZCQmY1Tk03SXJESmxhOW91WFNqZw?oc=5",
-        "published": "Thu, 17 Dec 2026 06:11:02 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"TPB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "Ba cổ phiếu TPB, HSG và GEG được khuyến nghị tích cực - bnews.vn",
         "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQmpuWHBOWWpTQ0NaZWl5NERqTzZZQnJCYkZieUQ2b0hJZ0c2dHhCS3d2ZGEzbXlaZlJuTzZ4TU9LWXdiUmhiQlRyXzJ3LW5qaUtXMTdhV0VFY1ZSNVNuaWN1M2JtaVZHTDEzM0JzM0ZmVld5UzBNYUd1d2c1azZpR1g0Z2ZPV3hl?oc=5",
         "published": "Fri, 11 Dec 2026 08:00:00 GMT",
@@ -4044,7 +3945,7 @@
       {
         "title": "TPB: Khuyến nghị MUA với giá mục tiêu 14,000 đồng/cổ phiếu - 24HMoney",
         "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbURLaUQwMUdkQml1Nk42aDNsMW96bC1pSGFFbzdfNF9GbjJUellJMWtzRDdoRUVXbFJXNmxoVU5uTjFQVmRja3ptQ041SkZqSVZHcm1PbnZPSVRtZHNmY3o5d0RtME9JMWZvcFlBS0JTWXJMQml6emlBMXo3ZTNkWTM1MXRFdnVTRExQVDFKM2NmYnpWM1lMZzBOOWVWZlVYeGJDeWhDR2NhSlg1bXc?oc=5",
-        "published": "Wed, 09 Dec 2026 14:41:05 GMT",
+        "published": "Wed, 09 Dec 2026 08:00:00 GMT",
         "publisher": "24HMoney",
         "sourceQuality": 0.65,
         "event": "General",
@@ -4152,10 +4053,10 @@
         "query": "\"TPB\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu đáng chú ý ngày 6/10: TPB hưởng lợi từ tín dụng, VNM chờ sức bật tái định vị - Thuonghieucongluan.com.vn",
+        "title": "Cổ phiếu đáng chú ý ngày 6/10: TPB hưởng lợi từ tín dụng, VNM chờ sức bật tái định vị - thuonghieucongluan.com.vn",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQazVHSzYtaFB4eW91ajVjcFc0X3pNVFVMUWhjVW8zcl9IcjhuRnRmYWdiMmlBUU4xZy1vNldkbWNiZktPVlg5LU9kWjdZRW9BdFotbDdLallKQmhqQTJ5QVVLYXluTmR2N3BxekgwWEFTZWItNFhUaWMzdHVUVWdLYlE2bGIyUFpPc2pteG9OMy1UT0FsQmdfQjlKSVBtSVdBNm9ncnlTOXE2U0lRRHBpd3hPTV9JODdKNTdRZzlZSEJkcUJuM29rZ1Bn?oc=5",
         "published": "Tue, 06 Oct 2026 07:00:00 GMT",
-        "publisher": "Thuonghieucongluan.com.vn",
+        "publisher": "thuonghieucongluan.com.vn",
         "sourceQuality": 0.65,
         "event": "Financing / leverage",
         "materiality": 0.53,
@@ -4185,17 +4086,6 @@
         "query": "\"TPB\" cổ phiếu"
       },
       {
-        "title": "TPBank chốt quyền trả cổ tức tổng tỷ lệ 20% - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRHFESUMwTXhpRlhnemtfTEpSYmZtWEhyWkVyS2ZjMXdZd1Y3TUtpZjVxOEZSWVZMSmtGWXNZUXZfdHhlNkU5VldkcjBkTE53R1pnX2dBTGdYMjl4bW5XaWFvTF9mMkhvcUNoMl96WkptMU9qd0RBT0cxNHNsanRjazdWVU41V281UnZmcTQ5YW0?oc=5",
-        "published": "Wed, 23 Sep 2026 07:00:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 0.9,
-        "query": "\"TPB\" cổ phiếu"
-      },
-      {
         "title": "TPBank (TPB) chốt quyền chia cổ tức 5% bằng tiền và 15% bằng cổ phiếu - Tin nhanh chứng khoán",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTzZGLXBQWEstY3RDTjhxM0dJOUw1MTJuSkZwNG5xMnRLT0p2aDNEb0NqeVJWOC01Nmlydi1kOFhwS0FxMkNBYkp1dHJMSllsTGYzeUk0ZlNBN0ZoTVBJSjNlS1RKYWZrZ0NrY25OdzhoWDJDM1AtajlsTXVmclNvZDdGNll4ZUtqQzdRRktsdnd3X21OVF9QWU54OUlFdG4wSnV1djgyeG5EaC14cUxwR2N4YVYtZ9IBsgFBVV95cUxOMjhxY3F2ZFlNUmNUTjJEYzBBcm1Eei1RazZBWTQwWThNa3NpcGNHbDNpTllneDBOYW1wU1hoZUtIZHA3ZzF2SzhXVk0wLVhxM25LMzZkbkljRklYLU5uQ3A3REVscndFSVQ3TzVXTzhuX1gwNmVfbU5LMXh4bkdhSVFhM0lpTmhyUGJjUEhtUzVjSkxObzJkNE1sYzVBZHBDMDNreks4TjdUVVJUOXJ3YWx3?oc=5",
         "published": "Tue, 22 Sep 2026 07:00:00 GMT",
@@ -4215,6 +4105,17 @@
         "event": "Capital / corporate action",
         "materiality": 0.96,
         "relevance": 0.9,
+        "query": "\"TPB\" cổ phiếu"
+      },
+      {
+        "title": "MB, MSB, TPB… sắp phát hành hàng tỷ cổ phiếu - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVWo4cFNTaGdLNy1sY3kydU9YbTEtbWpFY2N5bFZrTjlWbUE3cDFnRGZFV3BlbHpEQ0ZKc2ZiT2FRNmNmelBpZTBuRjFQVzVDVWlqejNuby1ybUg3SlBlNXE0S1VRY1BWUDBQLWZLUEFmd1R6NDdwZnZCUlctS0dWelBjRQ?oc=5",
+        "published": "Mon, 17 Aug 2026 07:00:00 GMT",
+        "publisher": "Người Quan Sát",
+        "sourceQuality": 0.9,
+        "event": "Capital / corporate action",
+        "materiality": 0.78,
+        "relevance": 1.0,
         "query": "\"TPB\" cổ phiếu"
       },
       {
@@ -4249,6 +4150,17 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"TPB\" cổ phiếu"
+      },
+      {
+        "title": "Cổ phiếu đáng chú ý ngày 29/6: ACB, BCM, TPB - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT3JBTkhNTGF2NmJzU3B2UlVhUXk3eEs2TzBFQU1pTEJiaHk0eVRSMmgtemQ1a1U0OWZKSVZUYlMzMUg2WldPZ1pscmtJVEF4NFhrWmpwUnBmQUN5OEZmN3NUT3Q3bVptd2Zqei0yWlpodVAzTEc2a0t4OTlyVW5aRGRDdw?oc=5",
+        "published": "Sun, 28 Jun 2026 07:00:00 GMT",
+        "publisher": "Người Quan Sát",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"TPB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "VPBankS khuyến nghị mua cổ phiếu TPB với triển vọng tăng trưởng 2026 - Báo Sức khỏe & Đời sống",
@@ -4296,6 +4208,17 @@
       }
     ],
     "VIB": [
+      {
+        "title": "VIB: Khuyến nghị KHẢ QUAN với giá mục tiêu 16,100 đồng/cổ phiếu - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE51cVQ5bmh1TkJzV01UTC1WTll2NVJxeUFXQ2c0NEJFdUlBMFRVYmhvVjBoMmw0QThfLTIza3VlT2hSbXNjdFNIV2k5UlhuWXVybGFiOFJZaDNiYW85dy1hZHBDVjdmb0lGM1E?oc=5",
+        "published": "Fri, 01 Jan 2027 08:22:12 GMT",
+        "publisher": "VietstockFinance",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"VIB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
       {
         "title": "VIB: Khuyến nghị TRUNG LẬP với giá mục tiêu 14,600 đồng/cổ phiếu - VNDS | Báo cáo phân tích - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1iUVYyMFEtMERWRXdCVzhDOEJUNzltQ0pfN210Z0lNVC1OenB5dEtQcHdBZlFhekNpUDNtWnc0TUg5YmluNlJuU2Z4UHNsTWtEeDVncUhJQ0l5cVBpT0xHRmxwdU92YmJKNXMxaDgtRmFVNkdrYnRiVUFLZWU?oc=5",
@@ -4356,17 +4279,6 @@
         "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPNnRYRFZXTlU5SzFvVXRQSXJzczg4TE1qbFVMSkNCTksyRjZlNTloaTd1ejJjMFh5TnlYUmlYVHR4Vi00UWZBNllKc3ZIeGhSZTNqa1lwZkNPNUgwaUczWTNMeXVMWUR1RWFqdE01Vk5UMDVfYXNnVEdHV3EtWHlWZXV4eUwwRXoxSEpubw?oc=5",
         "published": "Tue, 22 Dec 2026 05:45:16 GMT",
         "publisher": "Tạp chí Doanh nhân trẻ",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VIB\" cổ phiếu"
-      },
-      {
-        "title": "Bà Nguyễn Thùy Nga bán gần 97 triệu cổ phiếu VIB, hai cái tên xuất hiện! - 24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQThlWG5rWmJqR1lmQmt0bDVJQzk3OHNJMjJvSTF3OTBUbnNUR1Bsc0hvWmd1UTNfNWNyWGRlVURHZnZjYjh2UDd4QmtaaXJieU5WV1YzUzc5YW5KMmZJNmNMTlZ4LUlsb0xfaktteWlZYjRmQjNnYlViSWhKN1JmSk1pRXhremNackVLUGowSEhqenpCVnIzQnRnLTAzcktuZlZCUTk5bjMzMWxfUF9UZg?oc=5",
-        "published": "Tue, 22 Dec 2026 03:25:48 GMT",
-        "publisher": "24HMoney",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -4484,6 +4396,17 @@
         "query": "\"VIB\" cổ phiếu"
       },
       {
+        "title": "Tiếp tục kế hoạch tăng vốn, VIB chuẩn bị phát hành thêm cổ phiếu thưởng ESOP cho người lao động - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZ3FWZk5WTWI3TjJuWkxadDdvZW1OSW43bUV3a05nOFRMWjAyRjRtc3hMT2NCaFgxd3ZQdFd2Yk5kQ0tVcDVmTGR0aFpidTA5UkdvQmxPSnRxRXJqQWgwcHJuSkNqdU5WczlLSlBib0MxZ0w1RUdQd05kaW9TQV9pZ3VGT2QtdWIyTE4yQVR3RHFST3VjdlQyaTJrM3lBT3JabFhBZjM2eHRjZlFFSnkteUNxOEN0NTdOQkRoZ1BiUnZSUDU2bjJ2WDJyZTJnVjBqbGRTdGhB?oc=5",
+        "published": "Fri, 21 Aug 2026 07:00:00 GMT",
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
+        "event": "Capital / corporate action",
+        "materiality": 0.96,
+        "relevance": 1.0,
+        "query": "\"VIB\" cổ phiếu"
+      },
+      {
         "title": "VIB phát hành hơn 3.233 tỷ đồng cổ phiếu thưởng cho cổ đông - Báo Công Lý",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOd05mOXhBSnJfSGxnUVh5YTZyck1CVjdQekxhMXlBc2puRjZkTlZOSzVVSWszNHBDOUs2SFVwYzE5WjY1WmJnOU1XcWNQV0xtOUFCa05QMF9teDRoUjZvWUJsa3Bvcmc2TXNsMy1NNzU3MHlVNllVT2M5MTlWeTMzeVFxcHh0ZW5CdUlnMU5YeDZ2U3RLZExV?oc=5",
         "published": "Wed, 12 Aug 2026 07:00:00 GMT",
@@ -4539,6 +4462,17 @@
         "query": "\"VIB\" cổ phiếu"
       },
       {
+        "title": "VIB chốt thời điểm phát hành hơn 323 triệu cổ phiếu thưởng, tăng vốn lên trên 37.200 tỷ đồng - VietnamBiz",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOY2hMVDdQNHIwZVRnUWJ4Q3lFOGJHemFjNXBPWGhDYWtzbmdDX3pFcjVDNmRjSmZYNW1uQTV0LUI1RzVweFVBdGlLM0hGT0llSVlrRWZTN08wZUV4Rmx5bTRJa1lidmtjSGRqZENFOTc2WWNaSUIzWU1RVWNIWGM1V2xVNTVkc18yeHExODIyRmprUUpNTTNHNk1FZTRFX180NE8xVVd2Rks1Y0o5TnJkUmRCeDdyUTk5TVFaTHJoQXRrR2x2enVTLXplWHQ?oc=5",
+        "published": "Tue, 11 Aug 2026 07:00:00 GMT",
+        "publisher": "VietnamBiz",
+        "sourceQuality": 0.65,
+        "event": "Capital / corporate action",
+        "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"VIB\" cổ phiếu"
+      },
+      {
         "title": "Nghị quyết Hội đồng quản trị thông qua giao dịch vay 2026-2027 VIB CN Sài Gòn - HNX",
         "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ITmpJZTNEaHctNm1XUXcybU9sX2VRQ1l3S2xBTmdHLVRCcTd2bWJDX0JZWGs0T2oyNE43Y0lkMW5FSzJ0a09JZzgwd1VPcXFWengwRjh5WWVETUxLNEszdW9ObGJwUQ?oc=5",
         "published": "Tue, 02 Jun 2026 07:00:00 GMT",
@@ -4548,17 +4482,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VIB\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
-      },
-      {
-        "title": "Nhóm Unicap mua ròng gần 31 triệu cổ phiếu VIB, cổ đông Nhà nước hoàn tất thoái vốn MSB - thitruongtaichinhtiente.vn",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVXBocTR5LXFNdWhpOFpWTDZVOE41T0FIWDJqM3ZmWi1DUnlZOF8zTHNpdTMtQ0hLcXJvcDZpZWY3MWxLUTVaMlNwUlA3ajVzY0ZYdnNEM3hFNVlNSm9TMm16RlNaWXlZZ251dUNhNWNhR21hYVJXdVpvT2hsR21jR3JVVEhsdDB5Qnk5QWNPbGVWdkc5UV9ncG9aLWdsbU9GejhEX0NGc3NlREFGTGRvekUxSUJJMzltOVF1dGFxaXF6X3ZwLTdBakd6V1o?oc=5",
-        "published": "Sun, 31 May 2026 07:00:00 GMT",
-        "publisher": "thitruongtaichinhtiente.vn",
-        "sourceQuality": 0.65,
-        "event": "Ownership / governance",
-        "materiality": 0.78,
-        "relevance": 1.0,
-        "query": "\"VIB\" cổ phiếu"
       },
       {
         "title": "Vợ phó chủ tịch VIB gom thêm 3 triệu cổ phiếu ngân hàng - Mekong ASEAN",
@@ -4684,17 +4607,6 @@
         "query": "\"SHB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "SHB ghi dấu với cú đúp giải thưởng từ Mastercard cho thẻ tín dụng cá nhân và doanh nghiệp 2026 - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOak5KaXpJLUk1VEFIQjg5SWxCbXBwd2FQUEtBWmoteGxHR1dUdzdWcENJMEZEWG9TUmxMcWN1YkNIVVhzYWtiVWhWR3hiVF9hMWJnOF81MDB2eE9Yai1EZlZYZmtDU0hJT1g0S2M3azFxcmxYV3BDd2lLRGpIdEFnN3BpVjNicWxKZHQ2VzVEckdHRTl1NHdPTVFySFZTY2hVTU16U25SWGlXenRHU0J6b1F1RkFuM2ZLb2Nhb0hERldwVmJQR2sxRy1mSUVCMnRvM3JJUm9n?oc=5",
-        "published": "Mon, 28 Dec 2026 05:44:49 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "Financing / leverage",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"SHB\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
         "title": "Cổ phiếu SHB, MBB, HPG, TCB - Có nên mua? Thanh khoản THẤP KỶ LỤC cho thấy điều gì?. Thanh khoản thị ... - 24HMoney",
         "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPNGhKTGFpZ1VTNFlVeUNLd2ZWbzI4VmhsV29iR19BNlNGdS1uVU5hbHdwdXhtemdiRGVjdlQ3ZXgyUE5WRGN3dk92eU5nSGV1SFFiYXBOOU9lemxYX1owb3BIM2Nva1YwN0ItMmgyLWpKbUxsSDRvcXJ0VmlVUkZ1cnFkcjh5TzM4a3BSN2NsaWJ3TnphRFVFdVVyZWNGRFlGNlh5QUMzRDdSeFd2WUxkbzVFOVlWUmM5ejk0YmVjdzloUU1VSHFEenRRaGdDT1ZtQ1JSenVPYmNzd0pjQ2R6TGpLVmVuVWlu?oc=5",
         "published": "Mon, 28 Dec 2026 04:05:39 GMT",
@@ -4736,24 +4648,24 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"SHB\" cổ phiếu"
-      },
-      {
-        "title": "Hơn 434 triệu cổ phiếu SHB sắp về tài khoản nhà đầu tư ngay trước thềm năm mới 2027 - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcllDdG0wSU11Vkt6V01RLXJLNXZrVERUc1lJSUtkNkNWV1doSXZDcnJkUVI0NE5kR2RXMG9Na2VfU21CbFFRU2QwVGZrN1d1QUp5V3U2WXN6Sy0wM2FSVGJVT2V4ajJQSEFWczNsUUNtZElXTkFxcXp0b0ZBdUxWcVVfUEhuYU9BczBaWWpiSS1JV2t4SzltTDNqQUNCTTRnT1JucVFZdWpfTUlVMGpSM083NXZhQ2tGSGlvSjVramc?oc=5",
-        "published": "Thu, 24 Dec 2026 08:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"SHB\" cổ phiếu"
+        "query": "\"SHB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Hơn 434 triệu cổ phiếu SHB sắp được giao dịch trước thềm năm mới - 24HMoney",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMDhCRWRQU0lTNV9hR3dBRlhXdzVqZkFhUnlsT1VuS2pWaTdURUhIaE9tMVh1enpEd2xGbWFmbDBUbl9jUHVZMXhfekp0YmRoWHhvTDdqMmlrOEhyU1NPWHp3OVpDSzNoYW1kT29Mb09fVm9FTkVIUXBaVnZOYWg5eVJiWGFaRkxCMm1Ra3p3NEdaVmI4TXBjQ29OM0VGdDJTMjJyZGh0SnU?oc=5",
         "published": "Thu, 24 Dec 2026 02:31:22 GMT",
         "publisher": "24HMoney",
+        "sourceQuality": 0.65,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"SHB\" cổ phiếu"
+      },
+      {
+        "title": "Hơn 434 triệu cổ phiếu SHB sắp về tài khoản nhà đầu tư ngay trước thềm năm mới 2027 - An ninh Tiền tệ",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORVlXNjk3S0VYMllSRUozNG1Fem52SjgzQ0JjYmlTZkVGR2FwbS1GaEZUbTNYSnMwbW5kOEtnVVhZbEtEOHJYSHMxc0RxcWxWREYwbll4Zy1SMFo3bjdkSkU4d1VyUEFVVHZmaGVFQ2tNOEV1VE9nWHNlbjVSNUlTSGdWNjJZc2JzWWo5eFVwSlJ0eDI4V2RNaFd0dmZBSTVHdWh6VEFtT0s3X1M3SHg5UFVSbmc1MGZtR0pQdnRTdF9nVGZDTURXS0xSbUNjRE0?oc=5",
+        "published": "Wed, 23 Dec 2026 08:00:00 GMT",
+        "publisher": "An ninh Tiền tệ",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -4860,10 +4772,10 @@
         "query": "\"SHB\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu SHB hút tiền giữa phiên chứng khoán trầm lắng - Fili.vn",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObGJrLXduWFl4X21zbVlNX2FWY29kWk5QWkpEZXpPMEFMNUpqZWdYUkd1cXB2M3gycGZ2c3RnMXJHSk9Ga3JZekM3aEt5QVJ1OG9LQzBoTWtDc2RjT2pja2JqdDNORW1TTjNNNGZRZWY0b1AyNUlEWENFUXJ1cDhxZTNhUG5xekctY1F1RnFlNHlJTU1uY1BmLWVR?oc=5",
-        "published": "Wed, 11 Nov 2026 08:00:00 GMT",
-        "publisher": "Fili.vn",
+        "title": "SHB tiếp tục tăng vốn, hướng tới mốc hơn 58.000 tỷ đồng - baochinhphu.vn",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMjZBLWtnb0RzTjd3cVpndDhpLXotbV9ZeGFnd0xaRnFiMDZQbDQ0cElBWGhXTlQ0dE5yTm0xbnRNQVQ4cGhfekpEOGlocUFZdXMtMEFkemFzdVpRUjlXYjdUSXJ1eGI5eEVxd3JkVlN0N2V2dTdNblkwVmVQRFgyNXFvSmdhYUZKVk1PRkZpX3RKWjU1WU91dVM2cHdGMFZm?oc=5",
+        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
+        "publisher": "baochinhphu.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -4871,11 +4783,11 @@
         "query": "\"SHB\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu SHB hút tiền giữa phiên chứng khoán trầm lắng - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV3hhNEMwR2hlUEZDRHN6eFh5Q2NBZDVsZ1B1cjdFRDJ4UDlQWXZidG5zVE1NaDdZM1lZbV95NzRKNmFsTnhvVkdScnA2bXJpVlJOb1kzU3BnbGpHbWhNY3luVFNoZ21KQ1ZpaVo0cW1zRVBweXlCcU1hNnR0R2k2VVJaSlFKQVdWLTZnMGEwQkVxa1hwcFVxRHd1WnNiMnhp?oc=5",
+        "title": "Cổ phiếu SHB hút tiền giữa phiên chứng khoán trầm lắng - Fili.vn",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObGJrLXduWFl4X21zbVlNX2FWY29kWk5QWkpEZXpPMEFMNUpqZWdYUkd1cXB2M3gycGZ2c3RnMXJHSk9Ga3JZekM3aEt5QVJ1OG9LQzBoTWtDc2RjT2pja2JqdDNORW1TTjNNNGZRZWY0b1AyNUlEWENFUXJ1cDhxZTNhUG5xekctY1F1RnFlNHlJTU1uY1BmLWVR?oc=5",
         "published": "Wed, 11 Nov 2026 08:00:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
+        "publisher": "Fili.vn",
+        "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
@@ -4937,15 +4849,15 @@
         "query": "\"SHB\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu SHB giảm về 10.050 đồng - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPeFNubGtPX1o1OEFUeVRMcUFlenV5U2l5ZnVmUkt1dEs4b3BKdVFPV0o1OGZfMGF1cm1IVUJWM1RqbHgxeEhHMkVhclJreVhubjk4UXlldDVFTFNXQnRjTThkeUVuaWZNQllyTW5aUlFPY0xnUTFDTmZnTUhCZk1EdlhHeHZiN0I4bDM3aE5SQmRXNWxoN0M5Y3hwdklfMkNkdl9QUEF2dDB3UGliYTRWTXpib19Nd3VvZjZyQUpCNG1OcThVelFPd0RZczl1QWUtSVlKS2N0ZGQxYnliSmtKWTMwcHAwSmw1OXpQeUJjLUc5MEE?oc=5",
-        "published": "Thu, 08 Oct 2026 07:00:00 GMT",
-        "publisher": "CafeF",
+        "title": "Thanh khoản bất ngờ tăng mạnh, SHB và HDB là tâm điểm - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPOVNDeVA4OW82azFYZGZSY3pRWHozNGlYaWV1Um1tQ3U0MG1FOXdBb012TlpSNng3TG9XVnVRanNBUEtqY3hsdkdVM3NDVVVka2FESnJwVjY2UnRWbmozUFNlUUNyZ2NjMHgxLTRtdGhhVVhGcERCeVFsT0lmU3B6WjFLNA?oc=5",
+        "published": "Fri, 09 Oct 2026 07:00:00 GMT",
+        "publisher": "VnEconomy",
         "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
+        "event": "Financing / leverage",
+        "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"SHB\" cổ phiếu"
+        "query": "\"SHB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Công bố thông tin Quyết định Hội đồng quản trị về việc SHS cung cấp cho SHB dịch vụ liên quan đến chào bán Trái phiếu SHB phát hành ra thị trường quốc tế năm 2026 - HNX",
@@ -5016,15 +4928,15 @@
     ],
     "HPG": [
       {
-        "title": "Hòa Phát (HPG) bước vào cuộc chơi năng lượng, tận dụng nguồn điện 0 đồng cho loạt siêu dự án - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUjVWR1Y2RjlqWmlaSEZUY193OVB2N1hQbjU0NnZsc0pDcXZoOGsyMHdNbEdHMDIxM3h5eXZ3RXRodG9NWG5BOERQMFJ0TkhTVXVLaWhyMGthUVRwNmVYOGtab3dOTFVNYjVNWTEzeHQtOGxpUmhEdXdyVzhkRDRMUWMyQmZza2NKb09xRXF4blRaQ01Rbk5SQlF0TE0yalRUWUdEa3A4cDhQczc5TmswTTZsdWVGb1p4NjBsazBGb1dEU0k?oc=5",
-        "published": "Fri, 01 Jan 2027 06:58:01 GMT",
-        "publisher": "Người Quan Sát",
+        "title": "HPG: Khuyến nghị MUA với giá mục tiêu 39,022 đồng/cổ phiếu - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QeUM5M1IyMHNKVExSTXpEcmN0cG4yN3l3cFkyNVhIUlgtcm83N3ZXMk5UYjk5dFZIbk5Ia2FCODlNTThoeXhPeDRDd0VfMGNwM0hsUFZnREtySHZWbFRsNnVlMFJabUJaLVE?oc=5",
+        "published": "Fri, 01 Jan 2027 17:55:34 GMT",
+        "publisher": "VietstockFinance",
         "sourceQuality": 0.9,
-        "event": "Operations / M&A",
-        "materiality": 0.53,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"HPG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"HPG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Hòa Phát được dự báo lãi 31.000 tỷ nhưng HPG giảm hơn 30%, tỷ phú Trần Đình Long từng tuyên bố không bao giờ khuyên mua bán cổ phiếu - TradingView",
@@ -5047,17 +4959,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"HPG\" cổ phiếu"
-      },
-      {
-        "title": "HPG: Khuyến nghị MUA với giá mục tiêu 28,200 đồng/cổ phiếu - VietstockFinance",
-        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVnRFYkpnU2pmbkZ6OFVoTTgxcFJ5RktzanpxbDJBRFZlcVZPVUU0aEtLai1wQW1velNoNHJCbnZMTDREalJzVUpmNTAtbDNyWnE0c0FzdW9Fd05IS3B5VW90QVhPaHI1WWpkSmp6UEQ0TDE3aU96Y0VlSnllUWUzZml0eXNrS211Y0tza3F6Vk5mT2xYaHFia3RnampZQURVanQ2dlFSc2JoZU9vWE80SXE3ZmIzS2w5aHBRa1Nqa093SGM?oc=5",
-        "published": "Thu, 31 Dec 2026 02:18:44 GMT",
-        "publisher": "VietstockFinance",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"HPG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Cổ phiếu SHB, MBB, HPG, TCB - Có nên mua? Thanh khoản THẤP KỶ LỤC cho thấy điều gì?. Thanh khoản thị ... - 24HMoney",
@@ -5414,6 +5315,17 @@
         "query": "\"DGC\" cổ phiếu"
       },
       {
+        "title": "DGC: Mẹ vợ ông Vũ Văn Ngọ - Thành viên BKS đăng ký nhận thừa kế 11.701 cp - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcmljV3VoVFdFMmRHQzREZ2xIT2YtQ0JjT043Mndna0RCRTNPSEZVWTYtZmUtYmVhWjl2MFFFU3dXSzNDU2lobXBVR25VdXhBM1IxR3NXRWVZV3kyYTFqMTBnaUdGZ0plSkZiQS1pMk1zSnJkbVgyVk5xUUFNNnRYMmxPdHpWS2pKRS1wZlhPNmJuUjd2eEVLUnhxa2J5dE5xTTR4ZktVS3RkNDBSdFpn?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"DGC\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
+      {
         "title": "Người nhà thành viên Ban kiểm soát DGC nhận thừa kế cổ phiếu - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQV3haNnF0clZ4cmJSSjVNLUU5dVNVNklhaGxkMkdPeGV2WWNlSTZtNjE5cEtsckl3Q1licDdETE1NQmlhODVRdUFwcm5IZy1seENJa1gyWTlqcE1ZdEM0ZVUzUUpHQ3VWbjBOOUx2TW1lOTdzUlR4MXA0Y3h1RjZQdVA4eEpSTThtT0tpVzF3?oc=5",
         "published": "Tue, 01 Dec 2026 08:00:00 GMT",
@@ -5676,17 +5588,6 @@
         "materiality": 0.78,
         "relevance": 1.0,
         "query": "\"DGC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "‘Giải cứu’ DGC bất thành - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORWhDUFdCd21TR3dORTRTSF8tOGpPcnp6Qms3eTJOMXZvTHZmSlFTUmNIN3VvSmY0TFZsdlVwTERQUjJoWjNZbXkxRjY0Q1cxU0cybVRmWWg5cGRmZk9wZWxnWFktcmJXSmtMcjMwRmN2MXptbXJhaXNNSlpTSVNQUA?oc=5",
-        "published": "Fri, 20 Mar 2026 07:00:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"DGC\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "DGC triệu tập đại hội cổ đông bất thường 2026 - VnEconomy",
@@ -5966,6 +5867,17 @@
         "query": "\"GVR\" cổ phiếu"
       },
       {
+        "title": "Cổ phiếu đáng chú ý ngày 13/10: DCM, DPR và GVR được kỳ vọng tăng trưởng - thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdzI4dGt3ZmxwNTFack5FakVaTlVUZzIxVzdFa2lqbnkzYlpMV1pnUl9MSnk4VGxFZlhpb1ctZ0Z6WDJzTmRTdzNhOWkxSy1TSk94S3NLa3JPWjhETXUtdUpWQXAtWW1BTXo1SDdJREhHay0zRVhncHo0NmUwUEU1d21KYlljQkZXTHdfWl9hWUZGZUc4VTQ0WlNxVk5ucUV0eWFhT1pGWXJEMGpRS1ZlS3FiRy1rSFhN?oc=5",
+        "published": "Tue, 13 Oct 2026 07:00:00 GMT",
+        "publisher": "thuonghieucongluan.com.vn",
+        "sourceQuality": 0.65,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"GVR\" cổ phiếu"
+      },
+      {
         "title": "Loạt cổ phiếu GVR, DRI, PHR... tăng mạnh theo 'sóng' cao su thế giới: Tiềm năng tăng giá đến đâu? - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSG9TU0F0V3o1T0laTnI0MWZjWVdqUHo3NzU3akZ3QmJQQUZBbTF3SXFaNjM0cGtERTZySXN4LUpwZks2SzJ5V25LTllNLWN6UGxsNWZMdmd1bk1qdEFfY0U3ZVhERktscmhPNlFCMHNkWjlEaG5oOHBhQVFOYVBtRzEzUUc5Y1lwTFlTaElEd3UtTGppdTN2YkRIZVNvYTZoZGptUkJBN1psb1FqdDQzSGxfT2pYSDJTQUlRUVNwZVZfdw?oc=5",
         "published": "Fri, 25 Sep 2026 07:00:00 GMT",
@@ -6100,17 +6012,6 @@
         "query": "\"MSN\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "MSN: Báo cáo phát triển bền vững năm 2025 - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYTkxQ1BaMnNVbGdLYWUzdWZZbzNsNGZtMnFDSTF6UUozeS1ZMEt4b215c0Nndm5pZ1ZRTThqVFBETVFLYWFpczFkWFktNjdXVTItaXFWRVNpaFVBSVlwM01lc2k3SHlOQWdla1k2NXNTVlpuN2wxRUhDWlV3aXVFT3lYYUNfVWsx?oc=5",
-        "published": "Wed, 30 Dec 2026 11:15:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"MSN\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
         "title": "Tập đoàn Masan kỷ niệm 30 năm và đón nhận Huân chương Lao động hạng Nhất - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSUFEWHpNMGw1U2x1WUNCY2tiZFQ4QzVfM1JNak51LTFpTlRPMFF1QVRFSktWVTh5ODRhRVlZMXVKQ05BRkw1OEZNZ0wxSlFyTXhhbTZuWk9XU1BQSXRlS202QzBPMnhrOHRBZGVoSkFCVmdBSWdWMGxMSnR0S2hJZzU5M3ZnZE1kZFN1SEtldEc3WmlwUE5RellBdTlORDJFZjZ2TUhnVnEtX0t3RkxoRjZ1LUx0aXVf?oc=5",
         "published": "Sun, 27 Dec 2026 03:48:29 GMT",
@@ -6135,7 +6036,7 @@
       {
         "title": "Masan (MSN) báo lãi hơn 13.300 tỷ đồng sau 11 tháng, vượt mọi kịch bản kinh doanh - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYjZJYWpsVFU0UGJCYkdlTDh0QTlMbzVScXBVMmpKTHRTUGVva2VMOW55eExiWnkzZHdhWVVINVU3YmN3OUtHOUhJV1ZnSUJGdFVzTHRDRnpqVGpLV3U0M3dpZlgyN2JVOU0wN2JlWFhmaWNHXzRGbEhsWmVIWUxIcmxMTTlYc2NHSXFCZ3ZnTzRDdVRtbmtxTjhuMmc5dTlkaGtpNVdDd2dPSG5lcV9fcmJKMmM?oc=5",
-        "published": "Tue, 22 Dec 2026 07:59:01 GMT",
+        "published": "Tue, 22 Dec 2026 08:00:00 GMT",
         "publisher": "Người Quan Sát",
         "sourceQuality": 0.9,
         "event": "General",
@@ -6476,10 +6377,10 @@
     ],
     "MWG": [
       {
-        "title": "Một số cổ phiếu cần quan tâm 31/12: Cơ hội tiềm năng với CTD và MWG - Việt Báo",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcG5uQXhzbHFqa20taF9vMU91dnY2aXdQdHI2REw0MUt2WnBIVTZkc2VmWmRCa1lEak1KWjJmdVd4QWNpVklVaTZRVGw3dUZIc01WekN6QmluR1dkZjJuTURxWlFnN1lLdUdrX3hpOW1LUWJEYVpzX0lPaEJsd0xORjF1cXBELUhZemtUWFRpZjBhZlFGcmNJTG8ycXM?oc=5",
-        "published": "Wed, 30 Dec 2026 22:33:39 GMT",
-        "publisher": "Việt Báo",
+        "title": "Một số cổ phiếu cần quan tâm 31/12: Cơ hội tiềm năng với CTD và MWG - VOV.VN",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOODhla1pkTEJVWElIN2FSVEhrOWxCOFJyV2ZDZVlHdklxQUdwaXR5Ul9iRjNWeW9vYU9rRGtjMThHSGFEbFA1dGJ6Vkc3SF9HOV9OMmNIMGxxZlM3R0xNNWpZU2tlbnZmdXk5YUNmaUVQV0NYQnhSTmdoc0JoVWQ0NzVGeDVJS1VkYWJDeDg2VjN3b3o4c0pfNEpnVmRBUjZseU9OX0ZvQ3A5VGc?oc=5",
+        "published": "Wed, 30 Dec 2026 22:00:01 GMT",
+        "publisher": "VOV.VN",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -6608,10 +6509,10 @@
         "query": "\"MWG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "Cổ phiếu đáng chú ý ngày 14/10: MWG, GAS - Thuonghieucongluan.com.vn",
+        "title": "Cổ phiếu đáng chú ý ngày 14/10: MWG, GAS - thuonghieucongluan.com.vn",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQTJXR1VHU1ZmQVh4OW5TUWd0azlhVHc5TVFHSkZpTHp0M0wtc1lpOFp5RVY4SWNPY0VTY2RRa1NjWlh0SnE3Y00tR1k0em12WGRMR1BHN2NoZEg3Wlh4WkFtTk9wZnZBbHJ3eEg1N0tpTFZSM0RjZ1VnY0U1RnY5ZklYRTJPVWtSR1lFOG5R?oc=5",
         "published": "Wed, 14 Oct 2026 07:00:00 GMT",
-        "publisher": "Thuonghieucongluan.com.vn",
+        "publisher": "thuonghieucongluan.com.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -6707,6 +6608,17 @@
         "query": "\"MWG\" cổ phiếu"
       },
       {
+        "title": "MWG mua lại 71.560 cổ phiếu quỹ, nâng cao giá trị cổ đông - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VWowUmFqdjlUSjNtUHlIOXJLYWtyNk11bzZQeEp1RTREdWlEN3BnVnNvdjA3R0tqNDZjOFNZc0NJbUNsbFJqTUNXOWxmWkpudnpNMlhRa3Roenl4Y2pTWDY2OTBuUQ?oc=5",
+        "published": "Sun, 16 Aug 2026 07:00:00 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"MWG\" cổ phiếu"
+      },
+      {
         "title": "Thế giới Di động (MWG) sẽ không mua cổ phiếu quỹ trong năm 2026 - Tin nhanh chứng khoán",
         "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWWZRYWdoU1U0SlFpQ1RkYlA4TG9FWTZmLUNsZFFSQUtqLXhUT0JLbktaZU1Jd3BsZlhHODhxb1IwVHdVTGNyU2k0WGx6aDFHQy1aQXpSVFBlRmNNb0ROMF9CUFdNa3BITWE4eElBbS1TSjZXaWpPdkw0MTF3MWoxcW9PQXFFZkc1Tk1QbmV3TEhESHE3MTdhaGljM0tISlZpZHFmdU03OWU1c28xbURObNIBrAFBVV95cUxPaVQ4Nm1tVFB6NXBMRExVVEdHNW5FWXBBZGZ1VmtTNWhDa3dnODNnczFoRVlnR1liRWxqWTY5T3VRandnSzREdXNKRm5BdnU4T1NHVy0yZ2V5YmQ5SV9fdi03M3ZQOTM1Z0VHdUhsVEhCMWg2ZWVaam8yMTlCVFkyOHBicVBFQ3JrS3FtTE9NY1EwenJhS1hOclRUcG5nVjh3bXJ6bzdURXVYT0h1?oc=5",
         "published": "Tue, 04 Aug 2026 07:00:00 GMT",
@@ -6722,17 +6634,6 @@
         "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdHZrcmxWODJYc3AzRzdFWG1BLThfX0JUeGZWc3dKUU1wWEpPc1VacWsyRzc2MmRGb1o1TmJ0RDd0OVlrMjhBZ0oxWUViWjVJVjRCempWcHI4STE0dkdJUWRNVzBrdi0tdHdFR2dnbFE1dkhRSHR2cVBVdkcxZWpGUm91SnhpVzQ4YTd6eUpGWjEwMl90WFo4ODdqYXpjckdjTTJVY2cwWG1PRnR6X0RaY2liUk5yUk1sazNxSGpac0tqQVIzeEtqMHN2QXRrVEY1RTlSa2x5OW44bm1XRnoydkt30gHeAUFVX3lxTE9oeHZfdFZwaWFkcDl4eHRTa0NuNDdQNEQ4Nk0yQzZtMm1fSTMwNE1kdG5JWFJCVnhpYkRySjlwU0pkN2FhbFkyNnlmdVR6bHBCQ2tXbzRwMnE4TWNxMzc5M1gzNVh6OEhYNW95TDlTUjBPVnBEYk9kSGIzRy1uSjJzbEx3MVNwNGRILUZ0TTAzLTJ5T0p5cXRDU0VveWZGWjhwMVVBbjBGckZLWmZ2VXdnc25EdHpNQnZUZHBIbGlwSzB4QS1CRFRFalVIek5BWnZOQnVzdW5SSzlUcHRUUQ?oc=5",
         "published": "Wed, 29 Jul 2026 07:00:00 GMT",
         "publisher": "Tin nhanh chứng khoán",
-        "sourceQuality": 0.65,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"MWG\" cổ phiếu"
-      },
-      {
-        "title": "Chủ tịch MWG đăng ký mua cổ phiếu sau cú giảm hơn 30%: Vì sao thị trường chưa \"mua\" câu chuyện Điện Máy Xanh? - VnBusiness",
-        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNOFpJZmZGZ1RUUkw2RzRPYUNFMzNwbU1IeGVqSWtWeFo4TUhkVjRnVUZsd1hEY01RNmtzRFdNYjRxYUo3TzRrNDQ2X2VjYW9YUWNncndWS2hOSjA4SGt1RU43ZmNGWjBPNmY2bmtGcU9aNk1pQW9GVmdEU05MT1BGeTlXWnNtMVVlLUFEdEI3cDlBWlBFSzd6YWFCWU1mbW5nT0lJUUE1dUdPdG81N1YwdzVBVGtaYVBOS1RmYzRfN2NrOXh3SWpMaUhDNA?oc=5",
-        "published": "Wed, 29 Jul 2026 07:00:00 GMT",
-        "publisher": "VnBusiness",
         "sourceQuality": 0.65,
         "event": "Ownership / governance",
         "materiality": 0.53,
@@ -6780,17 +6681,6 @@
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.89,
-        "relevance": 1.0,
-        "query": "\"MWG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Quỹ ngoại Dragon Capital quay lại làm cổ lớn tại MWG - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQc2ZHdXlINC1NcHlFT3Q1RjFBeVNnc3ZzcGlab1dxdmZOVzdnOUVXekRsbHdhcWdDcWhsZXlvSm96QXpYMXpXOVJBaVItT2hKQ25IUGRCVm9QYjFteVNUVHctMDk2OXUtNDBhZDhnZTJPbjJkbjMtbHJCRGoxTEtEQVNtbw?oc=5",
-        "published": "Wed, 24 Dec 2025 08:00:00 GMT",
-        "publisher": "VnEconomy",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.71,
         "relevance": 1.0,
         "query": "\"MWG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
@@ -6929,6 +6819,17 @@
         "query": "\"VNM\" cổ phiếu"
       },
       {
+        "title": "Bà Mai Kiều Liên rời ghế CEO Vinamilk - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBOa2FJYm1vZGhGUHJ1NnFfVmJrQUREaFN2M3I5bzctQW5pbUxfcmIyNjFfd3V0c2FTbEFXekJqWXRtTHp2THBsN2hKeTBGSGFxSC1MQ2RQcUtNRHJUNUJXWnJ6NkRNTWF1UngwYkNRM0NLQ1VkWG16UURmcEE?oc=5",
+        "published": "Tue, 29 Dec 2026 15:26:06 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 0.9,
+        "query": "\"VNM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "BÁO CÁO PHÂN TÍCH KĨ THUẬT VNM: MUA – 58.000 VND/CP (+7.6%) Đà tăng được củng cố nhờ lực cầu ổn đ - VietstockFinance",
         "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03VWVqdVQ1S2ZVaGFycThHUG93cTNmcTZsNlc5ZGR5VTBobzhjWWd6cTVhV0p1ckVDVE1YRWFmclRLd2xTTDV6ZWlvNXNoczYyMHBLSnItNlBacmM?oc=5",
         "published": "Tue, 29 Dec 2026 10:39:14 GMT",
@@ -6984,10 +6885,10 @@
         "query": "\"VNM\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "Cổ phiếu VGC, VNM và HAH được kỳ vọng tăng trưởng trong năm 2027 - Bnews.vn",
+        "title": "Cổ phiếu VGC, VNM và HAH được kỳ vọng tăng trưởng trong năm 2027 - bnews.vn",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQR0YxV2xEdWQwbDJBNC1WcEtXNU1odHhpMDFoZ1ZzVXFoakVpX1ZjUXFtU0lWOTBUenhtcVpKR2ZfLUxZaGVaVTNVS3o0cEtNY2Zpb1lwOFUxYmctLUVSQlk4bWdXcDlzci1nQ0NFd0czeEJEMV9iOThfeVRwTjhsR09BbHNzX0F5MWNBRFNBaXlmNTlINjlr?oc=5",
         "published": "Tue, 29 Dec 2026 01:22:45 GMT",
-        "publisher": "Bnews.vn",
+        "publisher": "bnews.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -7036,7 +6937,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"VNM\" cổ phiếu"
+        "query": "\"VNM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Cổ phiếu đáng chú ý ngày 14/12: MBB, VNM, HHV - Người Quan Sát",
@@ -7072,10 +6973,10 @@
         "query": "\"VNM\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu đáng chú ý ngày 30/11: VNM, BVH và VPL - Thuonghieucongluan.com.vn",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbTF6c1U0ZmZVREJ1MGJSMmtPU2o5SEZsaUY2ZnBHa2VIVFUtNFJ3eWxvYnN1ZjRLOVM2amoxQjRqcTFjZEI5RDRvQ0lmSEl1alg0Sk5yWTVQeWI0c2JMV2Zpb09rRHhaWGpfOHAwOURBa1kzdlJUTVpuellMbFF5Y09ua2dyTFRBbHFtTkNhZHlhQUlhZTgw?oc=5",
+        "title": "Một số cổ phiếu cần quan tâm 30/11: Cơ hội tiềm năng với KDH và VNM - VOV.VN",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUWRLZGRmYVpMRGFyZFllVEpMQzBidmFNWjFLV1ZndzFUWWVET05qNFZfdW9DNVRxR0xjWWEyX2ZMRkFwdkRrWko2WERNbDVGM1gxYUpqLVQ1Q09FZXF6SDdRdWJaWWRpRXpOemkwYmNFTms3aFFCN1NWQXdRdkNyd0QzQ2JRYmhwdXpnVHdFWGl3UXBjakZzNWtDN1cyMG9rMVF2YTZDeWVzZE0?oc=5",
         "published": "Mon, 30 Nov 2026 08:00:00 GMT",
-        "publisher": "Thuonghieucongluan.com.vn",
+        "publisher": "VOV.VN",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -7083,10 +6984,10 @@
         "query": "\"VNM\" cổ phiếu"
       },
       {
-        "title": "Một số cổ phiếu cần quan tâm 30/11: Cơ hội tiềm năng với KDH và VNM - VOV.VN",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUWRLZGRmYVpMRGFyZFllVEpMQzBidmFNWjFLV1ZndzFUWWVET05qNFZfdW9DNVRxR0xjWWEyX2ZMRkFwdkRrWko2WERNbDVGM1gxYUpqLVQ1Q09FZXF6SDdRdWJaWWRpRXpOemkwYmNFTms3aFFCN1NWQXdRdkNyd0QzQ2JRYmhwdXpnVHdFWGl3UXBjakZzNWtDN1cyMG9rMVF2YTZDeWVzZE0?oc=5",
+        "title": "Cổ phiếu đáng chú ý ngày 30/11: VNM, BVH và VPL - Thuonghieucongluan.com.vn",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbTF6c1U0ZmZVREJ1MGJSMmtPU2o5SEZsaUY2ZnBHa2VIVFUtNFJ3eWxvYnN1ZjRLOVM2amoxQjRqcTFjZEI5RDRvQ0lmSEl1alg0Sk5yWTVQeWI0c2JMV2Zpb09rRHhaWGpfOHAwOURBa1kzdlJUTVpuellMbFF5Y09ua2dyTFRBbHFtTkNhZHlhQUlhZTgw?oc=5",
         "published": "Mon, 30 Nov 2026 08:00:00 GMT",
-        "publisher": "VOV.VN",
+        "publisher": "Thuonghieucongluan.com.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -7160,11 +7061,11 @@
         "query": "\"VNM\" cổ phiếu"
       },
       {
-        "title": "VNM: Công ty Cổ phần Sữa Việt Nam (HOSE) - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE94YnBGRmNtUmlUaktGTjhQZnZiOHo4cW0zbUxCa0Q4U3JHY0VVeWNtZHpmaFZtWXlQT2VPekNCSmR1SFJMdzlkb2l5WTVzd0Vqb3RNZk9aZFJ0VHFUVUJmc1pMcGNqd0lGMXByOEY4UTFQZTlT?oc=5",
-        "published": "Fri, 02 Oct 2026 07:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
+        "title": "SIC không mua hết lượng cổ phiếu VNM đã đăng ký - Mekong ASEAN",
+        "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPT0RLNDlvTjZjTHg4SjBkMDdlTnpZa3RDc3l2bVA5U0t3aWM2R0dSY0VWRFlscjNJZmdTOEVOb1U3V0wyMlo4Zk5jcnBFVl9Ca1FsWG1xcHJTSlVkeGw5dWVGaDdQV2RTUk5BZ2dkYV8zUG1icmRITFI4VWJ5Wmt2dHBYQzhyeTkx?oc=5",
+        "published": "Mon, 06 Jul 2026 07:00:00 GMT",
+        "publisher": "Mekong ASEAN",
+        "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
@@ -7206,10 +7107,10 @@
         "query": "\"VIC\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "VIC: Báo cáo kết quả giao dịch cổ phiếu của Người nội bộ Dương Thị Hoàn - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdlZXWjllNmx5Wk1RcFNmZVNZdW5DbmhmZjVhZzFVLUplYkVIV3ZqVlFGeHA1Z29UV052SGh5b0VVY0ZTWktDc1Z2QURyTDdSZWs5WXRvc0JNWmltRXVnWms4SmxFaHFsTFBFc2g0UE5SVU9DT1NBajEtVVduUjVJTDhnSXM2TkE5TEt1aGJMYWs1MTJWTElOeFRLal9LaWdYX3VpTmhpZHBzWGFDZnlWMQ?oc=5",
-        "published": "Thu, 31 Dec 2026 09:40:00 GMT",
-        "publisher": "CafeF",
+        "title": "VIC: Báo cáo kết quả giao dịch cổ phiếu của Người nội bộ Dương Thị Hoàn - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcm03NDhhNXJ4MjVpTzE4amVsUEYweFo1Y2JwWWxnaFhvWk9TbXRWTDY0RnNsUXRqWHItY0E2dGpnUnhWbEcwczl5bWlCUUV3Q1liNXl1OGM2bE0wQVExRmxORjZTMkd4SjROeG44VG1Bd0JlNTBjaWVsYmR6M085RlRjaHVwOE4wZUtrQ25aUDRWRTl3T0RMMEVnanFKdjJOMnhwUTU1ZEpJMUV4bHlMTEE0bkFwQQ?oc=5",
+        "published": "Thu, 31 Dec 2026 09:40:06 GMT",
+        "publisher": "Vietstock",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
@@ -7294,22 +7195,22 @@
         "query": "\"VIC\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
       },
       {
-        "title": "VIC: Thông báo giao dịch cổ phiếu của người nội bộ Dương Thị Hoàn - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNN2ZFLWR0NjN2N0JIZ3FETDVKQ25uRFZZLWlZZFRrbHAyQ3pkUVlwV3F4d3dMZUVqTUpHb1d5OERPUGZzWUhJeUpUZGJpLWtzbW83b1ozZnlSRTFQUXR1bG1HM3I0SUpGRmhJdFRYNGhXR3gtQXI1clVVZzZWdF9VdDREV21pNEZTN0JRY3kzN0g5RnoxZ0ZsamhTNDB1RjJ3bTlUMWpObDFBekVhUUE?oc=5",
+        "title": "VIC đăng ký bán 344.644 cổ phiếu, còn nắm 1 triệu cp - 24HMoney",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcFRqQV9mVnBidzY1QjdWdWF5djZfSHBDbnhRT01fY3pieWdWamVrdnFHUzJsQVdiWUd2X3d3NjhkS0hTNlEybGFYVWtwYmN2cVRVRTZYS3JqRVpVTXF0WnkwWmVQREF3eWxuUjVMOFFOWHQyVC1IUmU3ZjFBZk13dmdwZjJpZTZjSnFWRHFXdGF1SXJ6SzZiVWZLX1Zzand1UGlEbE9NQW8?oc=5",
         "published": "Fri, 18 Dec 2026 08:00:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
+        "publisher": "24HMoney",
+        "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VIC\" cổ phiếu"
       },
       {
-        "title": "VIC đăng ký bán 344.644 cổ phiếu, còn nắm 1 triệu cp - 24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcFRqQV9mVnBidzY1QjdWdWF5djZfSHBDbnhRT01fY3pieWdWamVrdnFHUzJsQVdiWUd2X3d3NjhkS0hTNlEybGFYVWtwYmN2cVRVRTZYS3JqRVpVTXF0WnkwWmVQREF3eWxuUjVMOFFOWHQyVC1IUmU3ZjFBZk13dmdwZjJpZTZjSnFWRHFXdGF1SXJ6SzZiVWZLX1Zzand1UGlEbE9NQW8?oc=5",
+        "title": "VIC: Thông báo giao dịch cổ phiếu của người nội bộ Dương Thị Hoàn - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNN2ZFLWR0NjN2N0JIZ3FETDVKQ25uRFZZLWlZZFRrbHAyQ3pkUVlwV3F4d3dMZUVqTUpHb1d5OERPUGZzWUhJeUpUZGJpLWtzbW83b1ozZnlSRTFQUXR1bG1HM3I0SUpGRmhJdFRYNGhXR3gtQXI1clVVZzZWdF9VdDREV21pNEZTN0JRY3kzN0g5RnoxZ0ZsamhTNDB1RjJ3bTlUMWpObDFBekVhUUE?oc=5",
         "published": "Fri, 18 Dec 2026 08:00:00 GMT",
-        "publisher": "24HMoney",
-        "sourceQuality": 0.65,
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
@@ -7364,17 +7265,6 @@
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOckxURlVsclhEZFlDQWpiRXBKQlZvdFgzSkN4czNVUWhfZ0d5cFBrc2p5aGJnUzFDcUx3TWthOUNWNHQyOWlkb2ZSQ1h3Q0hDQ1NQMkdIRzQya19OejFLWGNQek0wZmRWemNlNkVhTDc3QWg5OGtwYnZnU1V1ZUFsN3pTQWYyclpWREZGUzcxY3VDa0stSjJ0S0N3emR0dE5CRE41YUNSNnFlZTFf?oc=5",
         "published": "Wed, 09 Dec 2026 08:00:00 GMT",
         "publisher": "Thời báo Tài chính Việt Nam",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VIC\" cổ phiếu"
-      },
-      {
-        "title": "Cơ cấu ETF tháng 12: Dự báo ba cổ phiếu bị loại, VIC chịu áp lực bán ròng lớn nhất - Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOM3NZbUhNSkF2ZTRDZWZoVnpScVBVdFRvU3IzdG9ybFdZUXc5WlBLRWxtU2JCb0xVby1ZODVYRXcyNXdWcVk0OHM0bFdqeE1DcmVPaHltbHhKbS1zNlJHb2E0el9JNnh5Q2RzRnItRk1ZMTBJX29DM2dvWlhvY0hHRVMxTFc0ZHFKQ2Jzcl9hOXM3RTFINVZpVzU1SDFLRU5uY1pzTzVjWmhXcjZuekFEaFNDTjdmTEduWkhuRWtLRldCY1hGVXBCeXl30gHGAUFVX3lxTE1sQllnZ2dDWHE1Z0FiQ0xnbVpMUGRFWW9OX2xYZnl3MXVVeGxHbjFTdnZ1d1V2Y1ZLZFJFdzBWZkxiTkVteU93UC1YbGZLWVZVT3ZWMGRObWw1X3JnNnRyR0s1aGFhM2JfZkpVTDVIUnJKRlpDaXp6MVNWQnVnVEo1WUZwS0FFLXkyaUlmUTRfTE1OZ0I1akYweVRFSDE2ekdiV19BX25jM2VweFg2MEpwNGJidndIUnFjd0xkRm8zX2p2N3lMdw?oc=5",
-        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
-        "publisher": "Tin nhanh chứng khoán",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -7470,17 +7360,6 @@
         "query": "\"VIC\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu VIC lập đỉnh, tỷ phú Phạm Nhật Vượng áp sát Top 60 thế giới - Mekong ASEAN",
-        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVXhWQXNLT2VSbjh0Y01xM1lnV0tON25ZNnczbW5NY1ZiX1czV0ZDNjJtZDctc0VaMU0xaDV4cENNaUhickRRRDZ6MEd3Mko3bFBZcmVBdmFyb2pWTlVHZkkzd21DTlBlUE5vN2I3aEg5T0RscWpRZmg2Y3lTRk5QNTdjc2ktSWU0MXBpWlpGUVVra0tSMlhJRS1IM09MM2dQUmJ3?oc=5",
-        "published": "Thu, 27 Aug 2026 07:00:00 GMT",
-        "publisher": "Mekong ASEAN",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VIC\" cổ phiếu"
-      },
-      {
         "title": "TẬP ĐOÀN VINGROUP - CÔNG TY CP - vndirect",
         "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQYms3blNfMWhnUG9DY1BhSHYyVE5UNm52dVUxSFJzT3NuVVRXOXZ6X1daeHRJSHFBeG5CMDlzRk9Bc0Y2LWxqX0NkcmoxVkxMSm5hVGJ5TXFmV2xITG5reEJKdTNwdUJHeUY4dkxEdnd4T3J4OUtyQnp2OG9KVWdha0ZlZjVmQ0N0X0taSkxHM0M0dk1UaEtmRGRHZlkzdHNCRFQ0SGU0OFlRV0pwWEdxb2Iwal9ndlg5UEs1RjJ0Q1FSRFBicURhN1owOV9McTFDQ3BYeE4yajRFWUpxSkY1ODdhQm5UQVhKSHR0MXBMSDJCZks2UWgzc2FyenNubjJJTDhjTl9B?oc=5",
         "published": "Sat, 11 Apr 2026 07:00:00 GMT",
@@ -7489,6 +7368,17 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 0.9,
+        "query": "\"VIC\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
+      },
+      {
+        "title": "Thông báo chốt Danh sách cổ đông thực hiện quyền nhận cổ phiếu VIC - HNX",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9IaHp5TmNOSjdUTHJLNjZxREkwNlIxaWdyeGltNTZRSnVHM29xQjR4VjdCZEZ3N1oycmpnMUUzTGZ3akl2SENrMTBtTEJkZVFxbXoydHVxQzhCREs1U01BY0dhS3NrUEdf?oc=5",
+        "published": "Thu, 27 Nov 2025 08:00:00 GMT",
+        "publisher": "HNX",
+        "sourceQuality": 1.0,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
         "query": "\"VIC\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
       }
     ],
@@ -7547,28 +7437,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VHM\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
-        "title": "Lịch sử giá cổ phiếu VHM - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1SdkU3M1JRajZPYzZPblNSOXdzX2hsWlo5cDdVMDFGLV9Uem4ySlQ3ME9IMG9MVkZoSF96bExzV19LRm5Ja0RMVElWNF9yVTBTSzgxbWwtejMwbUZXRFJXeEVMTC1NT2pHM29kWVVYdERSZw?oc=5",
-        "published": "Wed, 30 Dec 2026 16:07:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VHM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Vinhomes (VHM) bảo lãnh 255.600 tỷ đồng cho đối tác làm 5 tuyến metro tại Hà Nội - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbnlZWFh4WWxLS3RSdXVKLVhLSzhkNW1NUVlnOEU2dVJsX2haS01TLTU1Yk81a2M5d1FwR205Wm1iTDJseGNaZF9LSVEzWXFmaUVhMUNKVHJyaDVKTmhkZWJZdHRWdE1RUUlNUWpRRE02RlYzYWNNbDR5UHdjS2phY25xSy1nc1NVMDZDa1I4R3lfVHFibUtyU0RiZmc2RTNCaUYwSWZoZHJ0UUt3Z2o3aWtSNnQ?oc=5",
-        "published": "Wed, 30 Dec 2026 08:22:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VHM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "VHM: Quyết định về việc chấp thuận bảo lãnh và bảo đảm, thế chấp tài sản bảo đảm cho SGC - Vietstock",
@@ -7692,17 +7560,6 @@
         "query": "\"VHM\" cổ phiếu"
       },
       {
-        "title": "VHM: HĐQT thông qua chủ trương bổ sung mục đích phát hành trái phiếu - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWjRodlczWUVkMzJ6anJtQWVuTFFEejM4aHBkWjBkU1Z3eFRWcGZkM0w0WlpRSTJlQWFvR2RaTzhCSUREWXVCVE9DRGhPVG5feFM1Mk8xZ01oNjR2MWItcGpOSjhGdTVxWGlnSFVZRjVxRWJ0ckNZV055TFZhbmN6OVdabzRVU2tOU3RWMmdJQVl0djVxdUV3bzZvZzNSeUFpRlhiV2tnbEhxMVFl?oc=5",
-        "published": "Thu, 10 Dec 2026 08:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 1.0,
-        "query": "\"VHM\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
-      },
-      {
         "title": "Cổ phiếu đáng chú ý ngày 10/12: VHM, SZC, VSC - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQN3hTZ0NXUVFBdHlfeEFGUlZJTkVXQndCcV9fWWtKWU43WUk3VThOejRLaHh2N3IyaHQ0Um9BVFZGMVFSYUQ5NDZxYmVVeW5aSDIyOUVSSGowMW9QSF9Yd18ySC1GY2xHTmlFN0U3dTA1bHNKZnhrbko4ZTRHYkVhZ0UtTjQ?oc=5",
         "published": "Wed, 09 Dec 2026 08:00:00 GMT",
@@ -7763,17 +7620,6 @@
         "published": "Thu, 03 Dec 2026 08:00:00 GMT",
         "publisher": "CafeF",
         "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 0.9,
-        "query": "\"VHM\" cổ phiếu"
-      },
-      {
-        "title": "Điều gì đang xảy ra với cổ phiếu Vinhomes? - 24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcFUweTZPZlk5SDdBclBCdFEwUEtUNWc1UkQ3SmhuRl92M1BLU1NHWUU5OG1mYUtveVlFWGRFSEJQbEU3dzBiWkxwNERDU3VZeU52V0NyN3RXY0swRjFhYV9GN1RfUkFVUU9BenlYdWozeDNRUjJOTGVheHI5RGtVZGhNLVlXQ3RsLUE?oc=5",
-        "published": "Thu, 03 Dec 2026 08:00:00 GMT",
-        "publisher": "24HMoney",
-        "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
         "relevance": 0.9,
@@ -7855,6 +7701,17 @@
         "materiality": 0.35,
         "relevance": 0.9,
         "query": "\"VHM\" cổ phiếu (site:hsx.vn OR site:hnx.vn OR site:ssc.gov.vn)"
+      },
+      {
+        "title": "VHM: Báo cáo Phân tích Kỹ thuật 01/12/2026 - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQWRjVzJWNWFxLVJYZHZFTlRYRkJFQ2p6QUxqcmtzWkdCVUVBSDJleklsLUxoMXFCRGxFejI5d1NHMjlqRU9MX1dXSkx1Y1laRHJkN2VHSEppTzJKQkl0dE8xSmxkMU5DVWZ6WGxfSW83RXVFMzB5bkcyMFJob2pxQWVlSVd4OGJDT0pKeGNIek1qdmdDRGQxZXRYaU5oM0Q5NVVlRkVHaWhRYUJ2LVE?oc=5",
+        "published": "Mon, 12 Jan 2026 08:00:00 GMT",
+        "publisher": "VietstockFinance",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"VHM\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       }
     ],
     "VRE": [
@@ -7892,17 +7749,6 @@
         "query": "\"VRE\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "VRE: Báo cáo cập nhật 06/10/2026 - MBS | Báo cáo phân tích - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE43ZUVCTHI2RTZMZGd3dHB3X044OUtSdWFDWnBFVE9DSThHeDdEYnlTMWV4NHREVzVuQ3NackxjekRPTThFMGhfSmR5RzRoSWdaQXhwSFpNUEF0OFp3RnZaR1ZyRThnUkZEVmFxQlB1SUZzcUdsV1ZBUktUbDI?oc=5",
-        "published": "Wed, 30 Dec 2026 18:43:56 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VRE\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "Cổ phiếu đáng chú ý ngày 24/12: VRE, SAB, HPG - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNejlPbG5wRGhadXk3amVkeWxzQzJfQWprOXRlRGJ2cGtnRktjc3VrV0hUV0JlSWo1enNsVjNrcFJrc09wN1FUZjRVZGdiSWVMeFItNXVldnRFMkxWcEZrM2JDdG5FWlBjc1lhUVJXVnNtd3d3U1AyWDIxeUFOX3pReGo5ekE?oc=5",
         "published": "Wed, 23 Dec 2026 15:00:01 GMT",
@@ -7911,7 +7757,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"VRE\" cổ phiếu"
+        "query": "\"VRE\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Sau nửa năm, VN-Index lại bùng nổ: Dòng tiền kéo trần VIC, VHM, VRE - Người Quan Sát",
@@ -8068,6 +7914,17 @@
         "query": "\"VRE\" cổ phiếu"
       },
       {
+        "title": "Một số cổ phiếu cần quan tâm 10/7: Cơ hội đầu tư tiềm năng với CSV, VRE, CII, DXG - VOV.VN",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY3EtRUpvZmZfMi1pNHk2dEVaLTBoNHk3RUVvSlgzTGxFNHJ2cUUyV0xvX3ZFbjR0cVJIdTgyaXJDM2MyZXh5emt2bUhwREJPTTBaNjljWm1TeHVoZS1WNkEtRHVvd0lYMGI3TzVqY0cxLW1Sei1ROWtSOWo3a0NFWjZyNHpDSUVLRUF6cDBpYkR5Xzd4eDRGVE4yTUxmUFdNTk16WlJkX1BWSWFtNkEwUTZCa0Y4YW9pcEE?oc=5",
+        "published": "Thu, 09 Jul 2026 07:00:00 GMT",
+        "publisher": "VOV.VN",
+        "sourceQuality": 0.65,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"VRE\" cổ phiếu"
+      },
+      {
         "title": "VHM, VRE, FRT đồng loạt chốt quyền, cổ phiếu nào đáng xuống tiền trước ngày G? - 24HMoney",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUHdXVjN3enp3MGZ4M25WekdDX3F4ZThneUpwV3Fzc29aU05uNUk2VDVmOWRGME13anRQSGM2VHgxSFlqTDlnN05zRmZ3VlNjM0lxS19LUFB2cEZ6d0luSE56NFJsUXY2TEdBWUlPaTNkTERMR3VXd1FJV0NmeERhRHE2bUtoZDMxU0E3ZGtnMmQxZFRFeVZ0TzZPS1JMZy1xUDF1STdMeUJNcWxhU00xQWxTaXlwUQ?oc=5",
         "published": "Mon, 29 Jun 2026 07:00:00 GMT",
@@ -8077,6 +7934,17 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"VRE\" cổ phiếu"
+      },
+      {
+        "title": "cổ phiếu vre - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9NQ3hhYzNmSmdvNDg1TUtVQk1CQjJRWnpyRnB0blRNM2JrdC05WDVORjZWMHpTWmlxczNHc0NxM05fZ1pSQWg1X0o1UkExRFJZQklGeGhLcw?oc=5",
+        "published": "Mon, 22 Jun 2026 15:46:07 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"VRE\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Vincom Retail nhận 4.000 tỷ đồng từ công ty con, chuẩn bị chia cổ tức - Mekong ASEAN",
@@ -8134,17 +8002,6 @@
         "query": "\"VRE\" cổ phiếu"
       },
       {
-        "title": "Vincom Retail (VRE) lên phương án chia cổ tức 10% bằng tiền mặt - Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUzlKUnM2ZTVqd0wxM3ZtdXA4RENId3JQVEl3YkFPa2NkN21lOUlMSGpnT3ZXaG95dWtHTGh4ZEFJRm5CejBYbkdIY2VLckhmQnFwUEhKMnZzam9UZ0hPMS1uOXB0UXE4djdfOUNqQ3JzRTlZSGtkOWt5RXpqY3FBcGZTRjZxMEFTczV3ZzV3d3ZoX0FLZFB0bERlTGV2R1VNMy1EdVJ1OGVndmZRaHVV0gGrAUFVX3lxTE01bEJ6azhDdDlra3c3LUY0RVZQLVNjbzZYX21POGNlQjBOeE5DNEZKcHhZWU5tVERTSTBWSGFNVU5vSEU2NFo5d0Vzb0duSnVCUFVpaXlhLTNPVkl1UTFKQVZIRlZWVURyZUVwQ21fbHJOOE90WFZrNDc0QlhQc081N3RRWnYwb0U2WDdDNVBOVWk5aFpiTE9RLW5rUEd6SGpFM2hQNFpaMEtROA?oc=5",
-        "published": "Tue, 21 Apr 2026 07:00:00 GMT",
-        "publisher": "Tin nhanh chứng khoán",
-        "sourceQuality": 0.65,
-        "event": "Capital / corporate action",
-        "materiality": 0.78,
-        "relevance": 1.0,
-        "query": "\"VRE\" cổ phiếu"
-      },
-      {
         "title": "Bộ ba cổ phiếu VIC, VHM, VRE hút dòng tiền từ khối ngoại - Tạp chí Diễn đàn Doanh nghiệp",
         "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPM1BfcnYtd3MyVVRpNUNzcjFxVHZWOGFjaFBWN3JJNmZQYjNIcG5sazFGY0NsTlFYNk9XaERMaEZNZ2cyRWVNVTF3Z0liR0dmcXdxNXAzdkJNSVdpSHp4U3l4amdnZkM3ak5Sb3ZISWRRVGxBV3BWUzRaSWVYeVZBcURjeWkyVXBUaHA3YmM1V24tdS04dTNxZWFpc0ZVRTg?oc=5",
         "published": "Wed, 15 Apr 2026 07:00:00 GMT",
@@ -8158,9 +8015,9 @@
     ],
     "BCM": [
       {
-        "title": "BCM: Báo cáo cập nhật KQKD Q1/2026 - VietstockFinance",
-        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VT3JHT0JHc2FPd2ZBN3NqUm1xVkV4VTNTbm9kdkNZZFp4bHpBcEowRGstbEZDQU5nYy03RkJQaDdKd21kdFpqejNDM3ZvR2JHaEZQZ1RPSWRsVUxjSm1fWXg3Q1U5SWlTMlE?oc=5",
-        "published": "Thu, 31 Dec 2026 23:22:55 GMT",
+        "title": "BCM: Báo cáo cập nhật KQKD Q3/2026 - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNXYyRFczalV6dTl3MDh4X1BoRi1DYkQyaHJVakg3R2NCMXpuY1MxNmUyN3k3NzdkSUhmV21nQzdrNjV1SUtzUWprVWlNT1V5UEVFbDJja3pHTHlwZW1RSzVvOENvOWloVjV5S2Y2emJJWWI0WE5TTnBhV0JsVnJONkRBRzJxZnhEM1MtamdLUnJVcldtaHNqZnhkU3JaZTVlNlZmTg?oc=5",
+        "published": "Fri, 01 Jan 2027 09:00:05 GMT",
         "publisher": "VietstockFinance",
         "sourceQuality": 0.9,
         "event": "General",
@@ -8276,7 +8133,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"BCM\" cổ phiếu"
+        "query": "\"BCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "BCM: Thông báo ngày ĐKCC trả cổ tức năm 2025 bằng cổ phiếu - Vietstock",
@@ -8286,6 +8143,17 @@
         "sourceQuality": 0.9,
         "event": "Capital / corporate action",
         "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"BCM\" cổ phiếu"
+      },
+      {
+        "title": "BCM: Thông báo phát hành cổ phiếu để trả cổ tức - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWnd6UG5idE4wbFhib3E2c3BUTUU2Yk9JWTlHcU9YaDg5S1Y5M1NhUURsLXJndUQwMGF6OHFva3ZVRjROelFKU2FrMll2VHpyTXpHWk96UXNzZ3AwWmZxenZSa3Z6SjZ2bGhDZUJIRm5fbFY5aW9ZODJUbzBVWjFaRU9rTDhVNzB0a3lOVXR0TEhYWGxHRVE?oc=5",
+        "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
+        "event": "Capital / corporate action",
+        "materiality": 0.96,
         "relevance": 1.0,
         "query": "\"BCM\" cổ phiếu"
       },
@@ -8363,17 +8231,6 @@
         "sourceQuality": 0.9,
         "event": "Operations / M&A",
         "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"BCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Liên doanh Becamex (BCM) chuẩn bị khởi công Khu Công nghệ cao gần 6.000 tỷ đồng tại Ninh Bình - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOU9idllLRnFhZ0ZWcUhER0tIM3h2Z01NUElQVHZ6eGZVeUNsdTB1clByaXJlY09PSVlLeUp2NjVOQ2RmdkpGbVRoLW4zM2JzdElOb29GSXhPNFJkTnB5LUhrZ2o2OTJrZW83UTY0YWtFSmxta0w2TDhkV0xfQldGWUhZVklNZDJSUmlrRWJSaHROcFdDZ1BHTnZHRDE2MENrV2RkWVhnSm1qVzFiYnpNYzE3NE1pVmJLNy1HOE1mTTdIM2paZHc?oc=5",
-        "published": "Thu, 03 Dec 2026 08:00:00 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"BCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
@@ -8641,7 +8498,7 @@
         "event": "Operations / M&A",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"KDH\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"KDH\" cổ phiếu"
       },
       {
         "title": "Ba luật mới định hình lại thị trường bất động sản, Khang Điền (KDH) có gì để bứt phá? - Người Quan Sát",
@@ -8659,6 +8516,17 @@
         "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSFctc1ZBeTVOMDU4bWYwT3NydXJnR2pJMGVWY2ZydVJrQ2hWVEdlcldYM1JtUGhNX2liS0hfREp3R25ZZU5JS19FTUVDZEdfbG44MU03TDJya2Y2LWw2MjVBOWFLNHFsZUs0R2hLb0RkV21DTlVkUlFoZFZpbUtkRnBOUVVBcVNvNjhTbkFOa0hQQTlRMVHSAZIBQVVfeXFMT3E3MHpUWDNKMEJkclRtSW1iY24zUG15MDJQa1FSeXhOS200bVc1RkdVSWw1ejNVSEVwQ21rR2ZMSDItZHFFSHZWN2tuYWtHQTlIY2tvTXVIbVlublB2N25QdEtCQXpZX1FFN0FqUVVxZFRIdjJhWnlmR3h5enYyMXpyMEtRakpycEE5R0lweFV2YWc?oc=5",
         "published": "Wed, 02 Dec 2026 08:00:00 GMT",
         "publisher": "Tin nhanh chứng khoán",
+        "sourceQuality": 0.65,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"KDH\" cổ phiếu"
+      },
+      {
+        "title": "Một số cổ phiếu cần quan tâm 30/11: Cơ hội tiềm năng với KDH và VNM - VOV.VN",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUWRLZGRmYVpMRGFyZFllVEpMQzBidmFNWjFLV1ZndzFUWWVET05qNFZfdW9DNVRxR0xjWWEyX2ZMRkFwdkRrWko2WERNbDVGM1gxYUpqLVQ1Q09FZXF6SDdRdWJaWWRpRXpOemkwYmNFTms3aFFCN1NWQXdRdkNyd0QzQ2JRYmhwdXpnVHdFWGl3UXBjakZzNWtDN1cyMG9rMVF2YTZDeWVzZE0?oc=5",
+        "published": "Mon, 30 Nov 2026 08:00:00 GMT",
+        "publisher": "VOV.VN",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -8699,17 +8567,6 @@
         "query": "\"KDH\" cổ phiếu"
       },
       {
-        "title": "Một số cổ phiếu cần quan tâm 19/11: Cơ hội tiềm năng với KDH và HHV - VOV.VN",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVmhzTHl2b2dqMjhzNnlobUJMcVJXUDRYNl93MUs2b3BldXdIZ2w0NlNQY2VXNU9CZUdjSzAzQmd0RzJqaGd5U1BhRE1XQ0FWblBSbG9mYktpbERXeXRXTko3S0FIYzFyaHJBOHp5WVIwYUZDWExfOGJoU0Z3YUFJNGx3c2J5SWNka0RJZFFlUVlncU5lVzJmdjI1LVQ4a0RyeUdFZWRqZ0tSd3M?oc=5",
-        "published": "Wed, 18 Nov 2026 08:00:00 GMT",
-        "publisher": "VOV.VN",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"KDH\" cổ phiếu"
-      },
-      {
         "title": "Bán hơn 700.000 cổ phiếu, Dragon Capital không còn là cổ đông lớn tại KDH - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ2Y0R1p3UFJYbEJ5QlFZRVlDbFlIUDhxT2t6cm45T1ZrcnFIRUNyV3RPaXo5OHBVTlRqYXNwUVNsS1lMbmZBVG1Wb09JZnM5M1BYdFZhOXBvV2xuTlRwWFlmVTN1VEpyMjdCMFBmd0JxWDBieVY1RE1jb0R5OUs4WklPSmt3NHN4b2x2Yzc1M0Zpd0JXcWF2TG9mMWM?oc=5",
         "published": "Fri, 13 Nov 2026 08:00:00 GMT",
@@ -8718,7 +8575,7 @@
         "event": "Ownership / governance",
         "materiality": 0.96,
         "relevance": 1.0,
-        "query": "\"KDH\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"KDH\" cổ phiếu"
       },
       {
         "title": "Dragon Capital không còn là cổ đông lớn tại Nhà Khang Điền (KDH) - Tin nhanh chứng khoán",
@@ -8795,7 +8652,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"KDH\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"KDH\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu KDH có thể bị loại khỏi rổ VNDiamond trong kỳ cơ cấu tháng 10 - Tạp chí Thương trường",
@@ -8849,17 +8706,6 @@
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"KDH\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Quỹ Vietnam Investment Property Limited bán ra 7,5 triệu cổ phiếu KDH - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMGJiWVFBN1MzNldDT0pQMUxtSFFZMDZvdkFNNkwxMUVpNzZMdW93RTRSNDZqcjFra2xWcDlzX2dseFpheFJsRU9oSm9kVEJESUJNOFFFVnFfN0NZT3d5MkJUSFZRV1owTXFpS0FiQ2poNUkyYW9NVGI0ekxuUDllOW9zNHZrcHpkcG4tbFc4dFpxSnBzZDVTZQ?oc=5",
-        "published": "Fri, 20 Mar 2026 07:00:00 GMT",
-        "publisher": "VnEconomy",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.71,
         "relevance": 1.0,
         "query": "\"KDH\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
@@ -8984,7 +8830,7 @@
         "event": "Ownership / governance",
         "materiality": 0.96,
         "relevance": 1.0,
-        "query": "\"KBC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"KBC\" cổ phiếu"
       },
       {
         "title": "Nhóm quỹ PVIAM tiếp tục giảm sở hữu KBC - Vietstock",
@@ -8998,17 +8844,6 @@
         "query": "\"KBC\" cổ phiếu"
       },
       {
-        "title": "Nhóm quỹ quản lý hơn 20.000 tỷ đồng bất ngờ rời ghế cổ đông lớn Kinh Bắc (KBC) - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeENCaUFtZkpWZnlhSzU2OE5YTE1yeGdsZmdraEc4ZHVQLXQzNU92ZXRwUTJGbGpsU254WndVOGRpRlM3MzJUV0JENlMxbkQ2b2VxQWhCWEhOX09BRXVXQkJsSmVVR0dtVmdBM0g2N2NCSV95N28zaG5TUXBNMWJsVjhvWmdoTzEtNXVwRE9WY1RHVXBlb2VvRmNzTTNRYVRnNHVCQVFielM3SjJ3NjQ0Y2NB?oc=5",
-        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.96,
-        "relevance": 1.0,
-        "query": "\"KBC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "Quỹ nội bán 5 triệu cổ phiếu KBC, thoát vị thế cổ đông lớn - VietnamBiz",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQT2VzSm0zeUhJbGtLYXZpRTN4WmVNbkhJaVhzSHAzUlBLYmt4Y0J1QVNOck5oMUZocTdEclFJSmFjdkxDdnY1bkJ6dDJzVERRTFpiVEZIa1JrV25DNTlhYXdfYWxlX2YwdjYyX2E3ZVBuaWEwdVNmRXp3c3Z6Qmhqemd2N3BDRjJNYU4ycVpEemUwT01kUGN4S05oN3AweEtCUGc?oc=5",
         "published": "Tue, 08 Dec 2026 08:00:00 GMT",
@@ -9018,6 +8853,17 @@
         "materiality": 0.96,
         "relevance": 1.0,
         "query": "\"KBC\" cổ phiếu"
+      },
+      {
+        "title": "Nhóm quỹ quản lý hơn 20.000 tỷ đồng bất ngờ rời ghế cổ đông lớn Kinh Bắc (KBC) - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeENCaUFtZkpWZnlhSzU2OE5YTE1yeGdsZmdraEc4ZHVQLXQzNU92ZXRwUTJGbGpsU254WndVOGRpRlM3MzJUV0JENlMxbkQ2b2VxQWhCWEhOX09BRXVXQkJsSmVVR0dtVmdBM0g2N2NCSV95N28zaG5TUXBNMWJsVjhvWmdoTzEtNXVwRE9WY1RHVXBlb2VvRmNzTTNRYVRnNHVCQVFielM3SjJ3NjQ0Y2NB?oc=5",
+        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
+        "publisher": "Người Quan Sát",
+        "sourceQuality": 0.9,
+        "event": "Ownership / governance",
+        "materiality": 0.96,
+        "relevance": 1.0,
+        "query": "\"KBC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Tự doanh bất ngờ xả mạnh trong phiên đầu tuần, riêng KBC và BWE bị bán gần 1.000 tỷ đồng - Người Quan Sát",
@@ -9042,21 +8888,10 @@
         "query": "\"KBC\" cổ phiếu"
       },
       {
-        "title": "Tự doanh xả KBC, dồn tiền gom một cổ phiếu ngân hàng và tiếp tục mua vào TAL - VietnamBiz",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOekV4dnVLOE43QTkwQjlfUXRtQlNwTkMtakU2N3dtUnNMY2RjYnhtN1ZMTGRmdWpkaldINTZBa2RGNWQtS1ZXdF9NNDJCek5YRHJaVDFxRnhoQWJPVzdNck5RS0NmaFVvaU1zMFFrZ2JkU1ZJV0drQ2pKMnZ0VkFkM3dxQ01XaUxKZ0lzWHB0bWNyTm15QTh3RDF3Ui13QllGQlVDVGJESktVeTRfVjZiVXV6QnB2SjVK?oc=5",
-        "published": "Thu, 03 Dec 2026 08:00:00 GMT",
-        "publisher": "VietnamBiz",
-        "sourceQuality": 0.65,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"KBC\" cổ phiếu"
-      },
-      {
-        "title": "Lãi gấp ba, cổ phiếu KBC của Kinh Bắc vẫn mất 22% - Tạp chí Kinh tế - Tài chính Online",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZFJpTFpRaEd3WWowdzIydWhTRU9PWmRJeGtRYm5yTkVQNmhGRm5NT2hLQkN5R2FpWUtTVHdSYjVjM2xYRnBGQlV4T0RERXlBWGxsTnIyOHdPU0JUc3pYNXZKV2h5enBCREYwX1B4N2ExYVFENjBqckljZjZPWjFYZUc2QmNGbjh3cXN4b29WY0NwWmluMVE?oc=5",
-        "published": "Wed, 28 Oct 2026 07:00:00 GMT",
-        "publisher": "Tài chính Online",
+        "title": "Một số cổ phiếu cần quan tâm 29/10: Cơ hội tiềm năng với KBC và NT2 - VOV.VN",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPX1AtTmppM0ZWbUpla2IwRkhJZ3JXX0trS3VQYUxlMGJxbmJhU0ZWbDFQcjQ1MTJlN0NISUpqUFpkTzhGMnJDYVdVZ09yQzRmb2hEaDJvTm9CU1dTMFV0djNvWGN0Y1JvV0c0LW9OVHFUMEwtWmRlLVlxd3lKeDVLSllmb2FwNEo5NktQTkFENXd4UGhyc2ZhdG5lWjhxdUpNTGYzME0wN082NXc?oc=5",
+        "published": "Thu, 29 Oct 2026 07:00:00 GMT",
+        "publisher": "VOV.VN",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -9141,15 +8976,15 @@
         "query": "\"KBC\" cổ phiếu"
       },
       {
-        "title": "Quản lý quỹ PVI chi hơn 105 tỷ tăng sở hữu tại KBC lên hơn 6% - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPX1oxY3JGRVhkZjZsblZkX1gyQmUyeUdHUWYxMExuMWZTckZKb3htaVR6QVNIdFZYZ1VnUUlGUFhFdTJMaHhrTGVxcUJYdmRkN3Bkc251alphNWNzSjdTNy1wdDZQd0hJRERSUThlenJxeGhpWWE5ZWowX2pfczQtbGhBSG91OUI1NXYwNC1n?oc=5",
-        "published": "Tue, 23 Jun 2026 07:00:00 GMT",
-        "publisher": "VnEconomy",
+        "title": "Kinh Bắc (KBC): Công ty của con gái ông Đặng Thành Tâm mua 10 triệu cổ phiếu - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZXlyVk0tTjR3bHEtUTc4TW9iVHljOUtJdTdGQm9aUUNNN1V4MlRvM3lpc0x3Y2YwcDA4OHUtbzZUOW1HNjVlSHQ1ZWlBTDJNcEloNVpkV0JXZWpQeDFVMG1vdmhEejhtWFM3M1k5X2lZaXh6VXpMTkIwaGNnMlhzcGNPQlAxVlRYMjNyRVVqZGRyNHJUWDJteC1jcDNNckx6NWQ3M25sMmxuS0pUZVE?oc=5",
+        "published": "Wed, 22 Jul 2026 07:00:00 GMT",
+        "publisher": "Người Quan Sát",
         "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"KBC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"KBC\" cổ phiếu"
       },
       {
         "title": "Quỹ PVI gom 3,4 triệu cổ phiếu KBC - CafeF",
@@ -9275,17 +9110,6 @@
         "query": "\"PDR\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "PDR: Giá cổ phiếu, hồ sơ, BCTC - Công ty Cổ phần Phát triển Bất động sản Phát Đạt (HOSE) | Người Quan Sát - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEc0lhcnpzZ0k0V2J0MVB2dnUzZFBwVWhvZzlBc19zWk9hZmZzU3ZjTk51ZHJsMVhhVENLOUNWdmF6blFtVFFkWWlobGhobnhDT0QtU2dNak9fYjA?oc=5",
-        "published": "Mon, 28 Dec 2026 08:00:00 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"PDR\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "PDR:Công ty cổ phần Phát triển Bất động sản Phát Đạt (HOSE) - CafeF",
         "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KUGpwLVVPamZDMHlsWld2MHM4X1kweGpycnBWbEE2MXJ1WnFNeUhrVE01LUNzdW9IcU1KZUpHTGhieUtjb25FNms1RXJ4ejFKdFlMYXl3VUdsZWM2?oc=5",
         "published": "Thu, 24 Dec 2026 08:00:00 GMT",
@@ -9394,6 +9218,17 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"PDR\" cổ phiếu"
+      },
+      {
+        "title": "BID, PVT và PDR có gì hấp dẫn? - Vietstock",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4zVGZubTJZNUt1ZVR1cnF1SUZxZnhyQkRUVi1SVm9kNDREekJyamFaQlp5aEZLYnNOalJlXzhkeXU0cDJSVWhqVXZVMUY2RWxlUWpxTTlBZTJ2d2pXWU1yREprQ1Nhc1JhbExrdjU3WVkzc0pSYnF4LVBFS0xrQQ?oc=5",
+        "published": "Mon, 28 Sep 2026 07:00:00 GMT",
+        "publisher": "Vietstock",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"PDR\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Lịch sử “mua đáy, bán đỉnh” của lãnh đạo Phát Đạt với cổ phiếu PDR - MoneyF",
@@ -9561,15 +9396,15 @@
         "query": "\"PDR\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "Chủ tịch PDR đăng ký bán 88 triệu cổ phiếu - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45bGNGbzhXVzF6VmRwYlR2WlJYWWN1VGtvdEx6bDI2UmZReEtkR3dITHZwRGcwLVZ1Nk1RYmw5aTZZT2s1amw4czBJSFEtNFZlZFpBcjdlLW1ITXRudm5zTjRZbWtfdS1wU0NXSzlzcVlJWjV2NEE?oc=5",
-        "published": "Sun, 31 Aug 2025 07:00:00 GMT",
-        "publisher": "VnEconomy",
+        "title": "Chủ tịch Phát Đạt bán 88 triệu cổ phiếu PDR, dự kiến thu về 2.000 tỷ đồng và khẳng định: \"Đây không phải động thái thoái vốn\" - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPU21uWjJ3V0lBMzVXcDk1WHJ1X0pQbTRVdEt2NW5LUlFxNmV6VlFoLUJac0ZzRkNpMEczczQzc2VXa0NHb0hCSFo0Wm5TNkVYS1Z3N0ltczF0Y0VCN0xBcGV0cVdhWWM3WmdwUTdDYmpHOHZhQjA1eHk4dUMtSGVrODc0bTVRajhBWW5FYm9Edjlpd2RUd21ZcHlvSXQ5bmpDYTdwOThBTDdDbl9vQVVab1ktVmU5MGhIWHYzb0tNYTAySEVkMVAyOEJmN3pFbndGSXJWX0dNcDR3dGVnM1p0aHcxVVk3dW4wVTNPdVZ3cWVsUQ?oc=5",
+        "published": "Fri, 29 Aug 2025 07:00:00 GMT",
+        "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
-        "materiality": 0.53,
+        "materiality": 0.96,
         "relevance": 1.0,
-        "query": "\"PDR\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"PDR\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       }
     ],
     "DXG": [
@@ -9593,7 +9428,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"DXG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+        "query": "\"DXG\" cổ phiếu"
       },
       {
         "title": "Lịch sử giá cổ phiếu DXG - Người Quan Sát",
@@ -9695,17 +9530,6 @@
         "query": "\"DXG\" cổ phiếu"
       },
       {
-        "title": "Chủ tịch Lương Trí Thìn muốn gom thêm 20 triệu cổ phiếu DXG khi thị giá rơi về mức 9.000 đồng - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONnlKSy1LTk9nRkhna2hjZlc5ZGN0b0NuNWtQNWNQTUZxU3FWUDBmYkw3cnJoT3A2QjJ0R0tCQl9JUVhMUXJVQWhNRGVHd0l4Z3NUN0F6ckp6RWVVUTB0RmVlbEJrazE4c0tlVG5tWDZQZUxIOHoyYVJjNHJRWnpZMFUzTGFzSzNkTWluSE54RzFRVWpTZUYxLTNLOEpiRzJBN1p5X0tqOXVSWElUc19OVlFFS2JuY1lIX0lzZkZ6WTNhX0dxY0N6Y2tPaEg?oc=5",
-        "published": "Wed, 23 Dec 2026 08:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"DXG\" cổ phiếu"
-      },
-      {
         "title": "Nhà sáng lập Đất Xanh Lương Trí Thìn muốn chi hơn 190 tỷ đồng mua thêm cổ phiếu DXG - CafeF",
         "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaXR6LXF2NE5aRVoyMDNxTjAtYnhjalRuUERQRWYtOHRub1ZDV29qYXozcmpnaGZ4cllXbk5pRUpUdlhxaUgyV29BN2hrV3dVRHd2dU5xZGRyTTJLcVNoSDhLV2xvczJUak9ublphaFpoaTEtVHRqZmFRNkdDV1ozUXEwZTdIcmpLTzNlNjlmSWFtdjl5VFZraDduSHI3bU90UWRxSHNUQ2JrUFZzUzVvM0g5M2xkT3JjdEM5YWFaZV8?oc=5",
         "published": "Wed, 23 Dec 2026 08:00:00 GMT",
@@ -9713,6 +9537,17 @@
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"DXG\" cổ phiếu"
+      },
+      {
+        "title": "Chủ tịch Lương Trí Thìn muốn gom thêm 20 triệu cổ phiếu DXG khi thị giá rơi về mức 9.000 đồng - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONnlKSy1LTk9nRkhna2hjZlc5ZGN0b0NuNWtQNWNQTUZxU3FWUDBmYkw3cnJoT3A2QjJ0R0tCQl9JUVhMUXJVQWhNRGVHd0l4Z3NUN0F6ckp6RWVVUTB0RmVlbEJrazE4c0tlVG5tWDZQZUxIOHoyYVJjNHJRWnpZMFUzTGFzSzNkTWluSE54RzFRVWpTZUYxLTNLOEpiRzJBN1p5X0tqOXVSWElUc19OVlFFS2JuY1lIX0lzZkZ6WTNhX0dxY0N6Y2tPaEg?oc=5",
+        "published": "Wed, 23 Dec 2026 08:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
         "relevance": 1.0,
         "query": "\"DXG\" cổ phiếu"
       },
@@ -9750,17 +9585,6 @@
         "query": "\"DXG\" cổ phiếu"
       },
       {
-        "title": "Ông Lương Trí Thìn đăng ký mua 20 triệu cổ phiếu DXG - An ninh Tiền tệ",
-        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOHhBdkpDeG1CZkFteUI0VGdKdU4tZS16MEFrUDlaODNuUVV4ZlhwX2RuR0dEcmxMNnlPUUQtQzF3TWNnRXdVLWh0LWhTUjktSllvZjlnVzBTX3JuMFZRblhvX2pLWGphbkNndEgxc0JBM0RCa1l4OFE1MlhNRjk3aTdMMWZQQjlsWTZLMXJ1WGtGMU04ekhzX2FaMVBoc2RWNGVLZ01B?oc=5",
-        "published": "Wed, 23 Dec 2026 00:02:00 GMT",
-        "publisher": "An ninh Tiền tệ",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"DXG\" cổ phiếu"
-      },
-      {
         "title": "DXG 'thủng' mệnh giá, ông Lương Trí Thìn đăng ký mua vào số lượng lớn - Mekong ASEAN",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHdCaWVQMUx0NElTblF2YUtaWHRPQ0RveUxxR0RhVXJkUmxUUk5GUDB6UnMxc1FUcGNBMWQ0OHhYNDhseUNua29vdnRXS0ljQTBFampzMkxydHlhSElhUTViR2ZnOFJNLXJvR2pnMEk0R1daeTMzVUsySHcyUWF4YXBCX0dhRW1YTkMwdmhlRUZRRDg3ZHp2UGsxOUFETnYtb2c?oc=5",
         "published": "Tue, 22 Dec 2026 13:56:25 GMT",
@@ -9783,17 +9607,6 @@
         "query": "\"DXG\" cổ phiếu"
       },
       {
-        "title": "Ông Lương Trí Thìn đăng ký mua 20 triệu cổ phiếu DXG, dự chi gần 190 tỷ đồng - Người Quan Sát",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSGpmR2VQb0RONDMzOHRlbXZjMlh6THkxYXNOVWF1T2JRN1FCY0RhNEVVRlliZk9SWjc0c2tucGh1ME45M0hLVjdITTZsOHg5aFRjWUV3bW85TGRXVFBhSkdmLUdfSVZscUlocEJhQzRkaEliSE1ZRmpHVGVPMk5SVG96aEstSTI3bjFvdGhWTGp5QWR2WmFVbkU2NEpuaUlqRUNVRUhCYlhNVU4tdnIxdw?oc=5",
-        "published": "Tue, 22 Dec 2026 11:35:01 GMT",
-        "publisher": "Người Quan Sát",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"DXG\" cổ phiếu"
-      },
-      {
         "title": "Ông Lương Trí Thìn đăng ký mua 20 triệu cổ phiếu DXG - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQk1nNVlHSzBqR3FCZWVYYzZzQzlEenI5emVIcEdtUkN1SXhTTUZuV2I4V0t6d3NPUlAwRFROelU3bmlQWWo2aEwtdXhFVFc5UnZrRTdIbUlnNEp1Q3hPcjlhSHh2Y3ZXTXB1aG55cWhna2lhNFBpdXZfYXBCRUdvMmhQNA?oc=5",
         "published": "Tue, 22 Dec 2026 08:00:00 GMT",
@@ -9805,11 +9618,33 @@
         "query": "\"DXG\" cổ phiếu"
       },
       {
-        "title": "Thành viên HĐQT DXG bất ngờ \"mua hụt\" 6,4 triệu cổ phiếu - 24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM0g0MHZ3NExYbF9WT2s4MnFlUXVFbDNyQ1JoUEVBa0VhQkVsM1pDa055Tk5ScHJuajloMjFJdmRCLURNTUY2NlFKa0pQamRZcjZuWkp0My02Z1FlaU84WE04cHlKMWpYZ3hSdmxmNUVaRm0zR0dZdGFPcm9hQW53S2hUdDVpRTl2VmZYSnNhOVhVdmxPM3FJY3k2OA?oc=5",
-        "published": "Fri, 04 Dec 2026 08:00:00 GMT",
-        "publisher": "24HMoney",
+        "title": "Ông Lương Trí Thìn đăng ký mua 20 triệu cổ phiếu DXG, dự chi gần 190 tỷ đồng - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSGpmR2VQb0RONDMzOHRlbXZjMlh6THkxYXNOVWF1T2JRN1FCY0RhNEVVRlliZk9SWjc0c2tucGh1ME45M0hLVjdITTZsOHg5aFRjWUV3bW85TGRXVFBhSkdmLUdfSVZscUlocEJhQzRkaEliSE1ZRmpHVGVPMk5SVG96aEstSTI3bjFvdGhWTGp5QWR2WmFVbkU2NEpuaUlqRUNVRUhCYlhNVU4tdnIxdw?oc=5",
+        "published": "Tue, 22 Dec 2026 08:00:00 GMT",
+        "publisher": "Người Quan Sát",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"DXG\" cổ phiếu"
+      },
+      {
+        "title": "Thành viên Hội đồng quản trị Bluemarq Group (DXG) mua vào 8,6 triệu cổ phiếu, nâng sở hữu lên 0,71% - Báo Pháp Luật Việt Nam",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNODYwdzF0clJhSzRLWFBoYURvNjNFWWhudnF2ZVNoRk9IR3ZiYlVpelJZS2hrcDBrdng5MjNRaFFxVTNzRzRzVFVpTHBORmJzRWJjTkEwNjR5QzFsS3FxN1BSTzQ3dDh5ei0zbms2cklWcTJTU3pmRzZvb2dmSFBMbDVVVXU3WVFabVlfMWlPa3V5QV9GR3dXRlhoU0xCaUVnUkJfUzduRTVMS0V5YTJ1U05xLWtkS2Nmd2UyalZOUFUwT2gtSnZRNDQ0V1BZQQ?oc=5",
+        "published": "Sun, 06 Dec 2026 08:00:00 GMT",
+        "publisher": "Báo Pháp Luật Việt Nam",
         "sourceQuality": 0.65,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"DXG\" cổ phiếu"
+      },
+      {
+        "title": "Lãnh đạo Bluemarq Group mua 8,6 triệu cổ phiếu DXG - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbE1QNkRLeloxRGJuOEpyaGg5WkRoc2RiSkxqOHE5elNMZFdfLUVUYUV5YVJlWHdzSEgxamp5aGdQU2FRRjc2NHFBUnVQdFpkcFRVWl81WnJoRUExYVlGa2ZRQlc5MUNONFlrMWFfaldzWjc0Nm1ldXJSNjhTcVYyVzZMNDNlLWRseWxGa1hMOWtpZw?oc=5",
+        "published": "Fri, 04 Dec 2026 08:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
@@ -9958,7 +9793,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"NLG\" cổ phiếu"
+        "query": "\"NLG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "NLG: Ông Cao Tấn Thạch - Thành viên HĐQT đăng ký mua 100.000 cp - CafeF",
@@ -9980,7 +9815,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"NLG\" cổ phiếu"
+        "query": "\"NLG\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Thêm thành viên HĐQT đăng ký mua cổ phiếu NLG, nối dài chuỗi mua vào của lãnh đạo Nam Long - Người Quan Sát",
@@ -10016,10 +9851,10 @@
         "query": "\"NLG\" cổ phiếu"
       },
       {
-        "title": "Nam Long (NLG): Chủ tịch HĐQT và 3 lãnh đạo đăng ký mua 1,35 triệu cổ phiếu sau nhịp giảm sâu - Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOM0hHSmQtX3V2ZGhob2JfS0RfZTRZWHVXYXhteDhIa1BsUUdOZ2h0NU9jc3RLZGpWekY4Tzh5NXBWaURjWE8yU2UwN2trNmowLWFlS044NHJPN1R5eExWcWJhUlJpOWZ5N09ybHJKdVhVcEh4amNKQmpfZzFUT2hqRkwxaE50NVF6ZGhoa0txbEdnOE9BN3FkMThxbElMWVU2c0FjV0VlZjFCamd3eWtQQzBvM3RYZGtPTjQ1YzQ4U2hDYnJQNXI3NDVMaUpBRHpOSk5pajdR0gHSAUFVX3lxTE9WN3lJVmlRSHpCYjVjTWZCUERnZnFUQlpaM3Y1UTgwdTlqR2N0TUJkZmh1SUJZSHBpR1Q1OWV6T21JWVFyNWExbFpCOG94cGh0aGlJQ09SakZ5UHZ3TklqSmhrbmVsWnVXWEtpMEVtdldtU2JXOW5JQnZTaWtuYk16TDlrNzhtOE1TZ3hJOGxIU3RneUZSTGJwZ3pYYkYzcWMzcXNJWEVJOHFyb1FvYzFBeTIxZlp6ZmMxX05WSkQtTGg5allXanQ0MEJoMUxRdEJSdw?oc=5",
-        "published": "Thu, 24 Dec 2026 08:53:51 GMT",
-        "publisher": "Tin nhanh chứng khoán",
+        "title": "Cổ phiếu lao dốc, Chủ tịch cùng 3 lãnh đạo tranh thủ gom 1,35 triệu cổ phiếu NLG - 24HMoney",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQU2RjNk44eENxQTdNbjNIbjM3bjhzVG1mamxiY1FCZEFveXhWdkd3R2tNMUo3YU11X21qSWJCdURSejVrWlBTdDUzZnV4Nk0wZUxpU2dJNlpNRkpLZ3hJeEt4TU4yMDRKMDRsZXVsNm1xMjN5c3JrUkowVVZaaFlJb0t0X0tDdTZhRkhXdzdZOFZEaXNJRWo4SjBqRklocllwMXJfQUEzQXdXWlFubzhpR19IQlFzNGg1VFU0bQ?oc=5",
+        "published": "Fri, 25 Dec 2026 03:13:34 GMT",
+        "publisher": "24HMoney",
         "sourceQuality": 0.65,
         "event": "Ownership / governance",
         "materiality": 0.53,
@@ -10106,7 +9941,7 @@
       {
         "title": "Chủ tịch Nam Long đăng ký mua thêm 1 triệu cổ phiếu NLG - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONGdaTkNXT0NDYzM3MmJOandlM0RCNGNkQnd3SmowUm14cnV4bTR5Q1FrN2VLUjdlQTdvRTJCaGNwSUk0ZEE5NlplWC1GQmdiVkY5cVFYV0JIR3o5bXgwYWNnQ0xLMDZOck0xYVM0eUl0dllNeXJELU5hVVJYb1I5OXpLRjNId2hwemhNZk42bVM0UGlSdEE?oc=5",
-        "published": "Tue, 22 Dec 2026 04:20:01 GMT",
+        "published": "Tue, 22 Dec 2026 08:00:00 GMT",
         "publisher": "Người Quan Sát",
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
@@ -10148,6 +9983,17 @@
         "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
+        "title": "Nam Long (NLG) giữ nhịp bàn giao đúng tiến độ - Người Quan Sát",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPLUQyRjhkOHFWb2lDa29QZE0ybEN3NXRRaEVmbXdPZmNaNWJZY1ZvdTlkVjVvemFZcE9tVVlnNzJRMjktN0hyMzZ0YmtKYWdPa04wOXkyMmszZ3hXcjhaeGlLN0t0bG1QbUpfak4zTVhFdjAwVVRfV2lwbkFxZEVOZjRDbjFQdw?oc=5",
+        "published": "Wed, 09 Dec 2026 08:00:00 GMT",
+        "publisher": "Người Quan Sát",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "Loạt dự án vào guồng, cổ phiếu NLG, KDH, DXG được kỳ vọng tăng mạnh - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeUNDRHY2WWRxNHlyS0FvSEJxaHVFMTBWWTdNQTU3d0VMVkgybVFIVFNKNTdaVTl0WDFYaUZRUm1FLWxkNDNLYUh6TGhuR1JWeXVqT0lCaC1RM1ctX24wZUI1aTZOcmlVeHc5UXJRNnhvTS1WVXB4eTlmVzExTUU2RU95WEhhUXV1TUhmRkxMLVhQbVJDR05ocTFrY1JsR0FEYkE?oc=5",
         "published": "Tue, 08 Dec 2026 08:00:00 GMT",
@@ -10170,6 +10016,17 @@
         "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
+        "title": "NLG: Công ty cổ phần Đầu tư Nam Long (HOSE) - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBjN1NBaGtxTmNKS1h1ZXBUZzMzc0RFQlNfYUhESFlmQ3psR3VMZzdfbW96TjkxanZqWlZXVW1aM1hRNXc4dTZhalpoWXZKdEhtYlVrcVhEdmtqVnJodUl6Wmh1Umd6c2lfamJxaE1TUkZITnAtYllzbQ?oc=5",
+        "published": "Fri, 02 Oct 2026 07:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"NLG\" cổ phiếu"
+      },
+      {
         "title": "NLG Day 2026: Tích lũy sức bật tài chính, chờ sóng bàn giao nửa cuối năm 2026 - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeUE0S3pDaGhaSnczWmZDZkE5MFNZVlk1Y0VDQjdMa0JsbHlzQ0Y5WW1xQjgteE84d2lHbTJ0czZ3d1RLSlV3Qkt5b0pGYUt3NU9kVVVjU3U3akp4TkpNSUZJQUkwUS1lOFp1Q2dQQU1aSjZiSGJNcXNDTjV0VElLVzd4UjNWTDdTWTRUMkJlMVE5R2pjQTY2WDlWZnhhWnBxZ1E?oc=5",
         "published": "Thu, 06 Aug 2026 07:00:00 GMT",
@@ -10179,17 +10036,6 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Hai con trai Chủ tịch Nam Long mua tổng cộng 2 triệu cổ phiếu NLG - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVTdPNlBfSFZTTl9GQzlqVS1TMHl3VzZScDN0Q1pTM0pYaTFWX1dDQnpRbFpXSlk5QkdvTjdmSUxCUFA3dW9Ma2F5V1BaNXhfZ2hZQzdLRlNOUGY0dG9lUXMtRENpRnhZcExEMFFtQTg1QmVIZ3ZWNWxGWUp5d1gzR24zNThPSHowaXlQN1BYVUlTLUtWSDVmYXkzSWttR1Y4eXg1Q2owYUk?oc=5",
-        "published": "Sat, 01 Aug 2026 07:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"NLG\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu rơi về “đáy” 3 năm, con trai Chủ tịch Nam Long đăng ký mua thêm 1 triệu cổ phiếu NLG - CafeF",
@@ -10221,17 +10067,6 @@
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.71,
-        "relevance": 1.0,
-        "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
-        "title": "Thị giá hơn 40.000 đồng, NLG lên kế hoạch bán hơn 100 triệu cổ phiếu giá 25.000 đồng - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRzFDdWNiTGFLUkk2OUJmUVNReHVBUXRXazNxNW1rY1FBQjd6dEgxUWU1RlJ0WTI0TTIybFNfdGIzaDlrZEItRS1oS29yTDE1SGN0QUxMcE5LMmlkazJ1LWtTMzZxcVVJRGFXYm5lZFhaTHVpd1NGbk1QbEFKMExQUDZRelBWaWNfNWJUTHhZRE11SVBwVkhMMTFxNEUycXgwWHFHTUpsTUcyZw?oc=5",
-        "published": "Wed, 10 Sep 2025 07:00:00 GMT",
-        "publisher": "VnEconomy",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"NLG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       }
@@ -10403,17 +10238,6 @@
         "query": "\"DIG\" cổ phiếu"
       },
       {
-        "title": "Chủ tịch DIG liên tiếp gom cổ phiếu sau đợt giải chấp lớn - Vietstock",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ3RqOHZnU3BwMHpwT0NmamhPOXJrWmFfX0FteG5pSzlvS3d5bzNYOVNmcExYVmI4dE9zOGFvWXR6RHgwT2s1TURWM0RnRG0tb0VDZ21aZ1d0R2NFaXdFenFGXy1jYnJrOE1FeldXYnl1b080S0N3WjY0LU1DOHdqSXlEOFNpcnhkUUlKM1prQmVEVVVON3BuaG9QSVNuc0VMQVVfUA?oc=5",
-        "published": "Mon, 30 Nov 2026 08:00:00 GMT",
-        "publisher": "Vietstock",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"DIG\" cổ phiếu"
-      },
-      {
         "title": "Chủ tịch DIG đăng ký mua thêm 5 triệu cổ phiếu - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1QeFpGdzZ0Mm5rQllOMzNvZ0c4UmdIMjZuVXpXdXJqQ3MyZHUxdmw0ak9WR0puRGsxVWlpZlVSeEZNSEJpSmJNb2ZaamRhMUhTSUhINHVaVDRBQVBoZU1JYW8tZkNoV1prUEpzXzhCenExb3drdEFUc0V4RQ?oc=5",
         "published": "Sun, 29 Nov 2026 08:00:00 GMT",
@@ -10535,17 +10359,6 @@
         "query": "\"DIG\" cổ phiếu"
       },
       {
-        "title": "Chủ tịch DIC Corp (DIG) Nguyễn Hùng Cường quay lại đăng ký mua 5 triệu cổ phiếu - Tin nhanh chứng khoán",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQblpaUHBYTHRobTRXX0dQaXJxNzFRNjRBb01zX21GR0RkNUpnd2VLQWxHME9TeWhVdFJ5UlotanZvT0xjeTFHVlJCdFpxRWs5cFZ4dTN6Z2g4b3FPYWg2SXFqR0dCTHhYaXlyVEhaNzZaaUhkbXlHMXVHLS02MS1zUk11LW05T2VaeHplN3dNQW5pY1VzY1MtVmpHd0hDcDZUcmZRbGFkaXp1bXNhR1VlS3NHNVFYSXVmX0hSS2FyLU5zSk9fWXfSAcIBQVVfeXFMUGtrSTQ4QkRsa3pIM3BMN0tWeU5xREt3VVV4bXFra1JVV3N6WmlBdmlFMHNaZy0yTDJCUHR1amE1a2Q0VU94c3FwSFlheTZmdDRFdjQ4YmZaUmpqTHJpVVVzQVFQVExsTXByb2t5X2hlOXpmbEJDaTR6NDdjWUVsYlR6T3dNZHNON2FEdW15V3Z2SHBmS2xWU3UwXzJPYVZFRk1oQWhKOUZVMGxNN2V0WkJ4djF5dl9YeXR3aE9MV0R0UlE?oc=5",
-        "published": "Tue, 06 Oct 2026 07:00:00 GMT",
-        "publisher": "Tin nhanh chứng khoán",
-        "sourceQuality": 0.65,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"DIG\" cổ phiếu"
-      },
-      {
         "title": "Sau nhiều lần bị giải chấp, Chủ tịch DIG đăng ký mua vào 5 triệu cổ phiếu - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQN3A2TzFXYUVSeDR4ZU8zOWVhekFhTWFxaHNzY3FveVByamM5UHhHeUg5bUlxckpYcjQ3aTg3OEZHc25OZVFjUzQ0ajdVS1R3Y2RBM01SajdFaGlhZmZhM212aUw0aXoyU3gza0VBQXRKRjNsOG0xSmdtcGxjeG9lMDN3SVRXbC0yUHJMOVFKVE1TZl9EMnBZenhMYmlfZw?oc=5",
         "published": "Tue, 06 Oct 2026 07:00:00 GMT",
@@ -10553,6 +10366,17 @@
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.71,
+        "relevance": 1.0,
+        "query": "\"DIG\" cổ phiếu"
+      },
+      {
+        "title": "Chủ tịch DIC Corp (DIG) Nguyễn Hùng Cường quay lại đăng ký mua 5 triệu cổ phiếu - Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQblpaUHBYTHRobTRXX0dQaXJxNzFRNjRBb01zX21GR0RkNUpnd2VLQWxHME9TeWhVdFJ5UlotanZvT0xjeTFHVlJCdFpxRWs5cFZ4dTN6Z2g4b3FPYWg2SXFqR0dCTHhYaXlyVEhaNzZaaUhkbXlHMXVHLS02MS1zUk11LW05T2VaeHplN3dNQW5pY1VzY1MtVmpHd0hDcDZUcmZRbGFkaXp1bXNhR1VlS3NHNVFYSXVmX0hSS2FyLU5zSk9fWXfSAcIBQVVfeXFMUGtrSTQ4QkRsa3pIM3BMN0tWeU5xREt3VVV4bXFra1JVV3N6WmlBdmlFMHNaZy0yTDJCUHR1amE1a2Q0VU94c3FwSFlheTZmdDRFdjQ4YmZaUmpqTHJpVVVzQVFQVExsTXByb2t5X2hlOXpmbEJDaTR6NDdjWUVsYlR6T3dNZHNON2FEdW15V3Z2SHBmS2xWU3UwXzJPYVZFRk1oQWhKOUZVMGxNN2V0WkJ4djF5dl9YeXR3aE9MV0R0UlE?oc=5",
+        "published": "Tue, 06 Oct 2026 07:00:00 GMT",
+        "publisher": "Tin nhanh chứng khoán",
+        "sourceQuality": 0.65,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
         "relevance": 1.0,
         "query": "\"DIG\" cổ phiếu"
       },
@@ -10575,6 +10399,17 @@
         "sourceQuality": 0.65,
         "event": "Capital / corporate action",
         "materiality": 0.96,
+        "relevance": 1.0,
+        "query": "\"DIG\" cổ phiếu"
+      },
+      {
+        "title": "DIC Corp (DIG) sắp phát hành thêm gần 47,79 triệu cổ phiếu - Tin nhanh chứng khoán",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZC1kV3hxU24xbU1rdjZlTGpsTXdFZ3VoeWJqVS1sTm9XNm12YlFDbmJvUE05dU9oMXdpSEFqQU9SdXlxWF9kRXY1aGV6dGQ1ZzJaOW1CYmlOQnBiSU9iZkdTSnhtQWkwV00xUFpnSkdxa0FwOVp4UXVRNTZXMkpER09ONlRlQV9YSXhyRDA4UnBQeUFQc0IzU2NiSGwyc2tqeTVKY0RrR3fSAaQBQVVfeXFMUFUzT25UbEFVWDFiYWx5b2ZvRUQ1Z0cxdGVObDc1d1ZWQ1I0dTZqc25feDdLTHdRd2Njc19hc0owdEQtWlpfVDdZS2RnU0d2VUdrV3phLTByUHpZXzdiZlV0ZllEY25ZLUxOT0pta0R6R0FUU2VlWW1femg5cGoyZjBIaU4yZ082c0dEY2REVkFscDRHRV9LUHNGMU1QX2pMS1hhOXQ?oc=5",
+        "published": "Tue, 04 Aug 2026 07:00:00 GMT",
+        "publisher": "Tin nhanh chứng khoán",
+        "sourceQuality": 0.65,
+        "event": "Capital / corporate action",
+        "materiality": 0.78,
         "relevance": 1.0,
         "query": "\"DIG\" cổ phiếu"
       },
@@ -10645,6 +10480,17 @@
         "query": "\"DIG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
+        "title": "Gia đình Chủ tịch DIG tiếp tục bị bán giải chấp hơn 2,3 triệu cổ phiếu - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSjRuUTB2MHlvLW54Q1pFQnNHMnBrelZvZ2VfVmdCSHYzSms5QnMzT2dNZVBicEJfQnBCQkpualk2bUhkNUUtT0RURXFmTE5tQzdkTng4dlNvY0VlVTR4YUdEWkdkQk05Z21yWVJSSjNBc0VnT1JrZ2Y5OWR6VC1uSHlwMEk1ek00cW1ucHA5bFhYRVdjM1d2Q0hR?oc=5",
+        "published": "Wed, 25 Feb 2026 08:00:00 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"DIG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "DIG hết nợ trái phiếu, doanh thu quý 4/2025 tăng 920% - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRnFna3dEMHBZVG1IMDlkcjNLSzQxdGFQQVE0Wm50UFNVQlpXMGRYY2sxdThWcGtkc3pIeTVhMjBCRG5jRmc1YUNmOHlnN2t3dk1oZ1RmTkZuSG9yQktGZlpyUTBicjdobW1URG1GRzFGVEFRSWFJZklvZllHQmV4Rg?oc=5",
         "published": "Mon, 02 Feb 2026 08:00:00 GMT",
@@ -10652,6 +10498,17 @@
         "sourceQuality": 0.9,
         "event": "Earnings",
         "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"DIG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
+        "title": "DIG vẫn chưa giải ngân hết vốn thu được từ đợt chào bán cổ phiếu riêng lẻ năm 2021 - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUHVDdUxoVngyeUc5bmIxZ1ZBT21nMjhnVkpnNmhZZkI4dkU1TjFZMV9GYlVIdUdkVW55YzI2bWRKSC0xTU80MEZsdWZyeTd5WWlsMFNUM1RjdlZjXzdJcm5iaUMyLUczWmpueHhlNXJkbWEzVzJlYVNDSDAycVdBNldWTTBYQ2wyTVhpNHdZVzJ0cWMxd3VONjhrZEU5U3NwTkNJckZ5WkFSS0E?oc=5",
+        "published": "Thu, 16 Oct 2025 07:00:00 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"DIG\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       }
@@ -10790,10 +10647,10 @@
         "query": "\"GAS\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu đáng chú ý ngày 14/10: MWG, GAS - Thuonghieucongluan.com.vn",
+        "title": "Cổ phiếu đáng chú ý ngày 14/10: MWG, GAS - thuonghieucongluan.com.vn",
         "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQTJXR1VHU1ZmQVh4OW5TUWd0azlhVHc5TVFHSkZpTHp0M0wtc1lpOFp5RVY4SWNPY0VTY2RRa1NjWlh0SnE3Y00tR1k0em12WGRMR1BHN2NoZEg3Wlh4WkFtTk9wZnZBbHJ3eEg1N0tpTFZSM0RjZ1VnY0U1RnY5ZklYRTJPVWtSR1lFOG5R?oc=5",
         "published": "Wed, 14 Oct 2026 07:00:00 GMT",
-        "publisher": "Thuonghieucongluan.com.vn",
+        "publisher": "thuonghieucongluan.com.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -10986,9 +10843,31 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"GAS\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
+      {
+        "title": "Giá cổ phiếu GAS tăng kịch trần dù chưa đạt công ty đại chúng - VnEconomy",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYjBfQy12enYxdVlCeWY3dU1PZUdsRUxzWWpHVlNiUEFIY09aRHVaRk10ZHBuenEtTW56aHFLZEVwY0VRZ1ZkaUtqTWJYZzFkSFRuMkFfenpqdmlCREtNbXMxT0pKNXgwNmM3RmJqWWluUHJPbjB1UU01cUwzWEZKaTA1WGNxaFZVckJSWHNmbw?oc=5",
+        "published": "Mon, 05 Jan 2026 08:00:00 GMT",
+        "publisher": "VnEconomy",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"GAS\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       }
     ],
     "PLX": [
+      {
+        "title": "PLX: VietNam National Petroleum Group - Petrolimex - VietstockFinance",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE55LUNmNExnOFM0OGVRYWtMNjNUc005ZWo2Zl9ZWmpjdFNBU05uZGg1bnIxTDRpdkVSb0FVb0c2SlBCYUgwME9DRndsQ093OGxYQlhQTmJESDZwZkZvc3daaEFHdGNqV2R3ZG9MVW5wb0o?oc=5",
+        "published": "Fri, 01 Jan 2027 05:49:53 GMT",
+        "publisher": "VietstockFinance",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"PLX\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
+      },
       {
         "title": "Lịch sử giá cổ phiếu PLX - Người Quan Sát",
         "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFA1SzFpWElTcXJ4Njk1M2RjRGRYOWJyUnJXa3I4YnRDOVk4RmJpR0h1dDY1VjQ2bHUtZFBOZXp2aEVpWFFMMkc5djR2XzBBS3dBcDh2Z0NreDBEMjJqZk9PYnNJanBkSXNxbHVYM3phSHczUQ?oc=5",
@@ -11153,17 +11032,6 @@
         "materiality": 0.53,
         "relevance": 1.0,
         "query": "\"PLX\" cổ phiếu"
-      },
-      {
-        "title": "PLX: Đăng ký bán 23.285.846 cổ phiếu quỹ - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUVI1SDctNVJma2hEc0xKemktcnhPRUkyYWtqTDRJU3owOVNpNUl2UXFqUTI5QjJrQ0QzTktMOFRlUEZXUDdKY0tDWERvck0zYU5OX2V6OENRTXpEMi1RRmNfcFdoOW9SdWVTOXpiRk5DbkItcTBIaHpsQWdyV0E4bW1fLUM?oc=5",
-        "published": "Mon, 17 Aug 2026 07:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"PLX\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
         "title": "Petrolimex phục hồi lợi nhuận, cổ phiếu PLX đứng trước cơ hội định giá lại - Tạp chí Kinh tế - Tài chính Online",
@@ -11454,6 +11322,17 @@
         "query": "\"VJC\" cổ phiếu"
       },
       {
+        "title": "Công ty cổ phần Hàng không Vietjet - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBTWE1KUjdreHFrOW1taFJfX0VmU29KT21wY2JsbW84c3JQR01OU3VtaFZmeGFLMDQtX2hsYWMzTjM2WmR1VHBEbUhmdnBTNHczSTR6Nkd0VQ?oc=5",
+        "published": "Thu, 01 Oct 2026 07:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 0.72,
+        "query": "\"VJC\" cổ phiếu"
+      },
+      {
         "title": "Chủ tịch Vietjet ‘bỏ túi’ hơn 5.000 tỷ đồng trước thương vụ lớn tại Mỹ - Tạp chí Hàng không",
         "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOEk4YmJRNmNfZjlJVHR2dmI3Qk10U3Z1NE5tUlFVNERXbGIwVlVicTQycG5MZ3RKWV82d2ZaZlpyVVJoVExVV1NFeTlRLWxiNmVlQVBaVHJoZ0tPQ2hiT3dla2tKV3VEdWhGbFFmTkFUb1RFOWhEOWJmd3N0RGZhdW00Rkt1VWt2QjI4VzhLcGI4Ymc2NGQ3U1JiMGlCT19Kb3BTX2x1YjR1Zms?oc=5",
         "published": "Mon, 21 Sep 2026 07:00:00 GMT",
@@ -11619,17 +11498,6 @@
         "query": "\"VJC\" cổ phiếu"
       },
       {
-        "title": "VJC tăng kịch trần trong ít phút cuối phiên, điều gì đang diễn ra tại Vietjet? - 24HMoney",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORGM0NjRUTjU5LTU3S2lyTm1wT19ud0FFdTFWc0xuYlEyN1VubXpLYzBZOWktVU51TThvMWNTTER1bk5lSlZWVGlkUE93SXJmcmVfWkNqWThzSFM3WjROT1R1dmlONk1mTTBsNjdRNE1DOVZiekMtVF9nckQ4MkZKME1WMVUzMGVMWXRKRU15dVZTSE9zRE50eE1rQmx4Sm15Qm45NjJTRzA3TWVad3k4QjM2Vk84UjI2?oc=5",
-        "published": "Fri, 05 Jun 2026 07:00:00 GMT",
-        "publisher": "24HMoney",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"VJC\" cổ phiếu"
-      },
-      {
         "title": "Cổ phiếu Vietjet dậy sóng với 7 phiên xuất hiện giao dịch thỏa thuận ngàn tỷ - Tạp chí Hàng không",
         "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOXlfTHU5V0xuZGNyVjNZNm5EVW1XejRBRkhzQkRMUlBEcmZMNXZWdWpTQnVGMVhkV0xtbDBvMWkyal9wX2llRG91YVVfTmxVeUQyT1VpNFdUbGJiQmlpcDdjanA1bjJVcklaNVpSa0drYmpVVjJtRHpCUGdPLVJaUm9IMUVmSjhQUlBJenZaX1hpa1phQmd4LVlYbnFqY3pvOHRsVUYtd2t4WVhIbVdNQ3VIM3V4Zw?oc=5",
         "published": "Tue, 26 May 2026 07:00:00 GMT",
@@ -11671,7 +11539,7 @@
         "event": "Ownership / governance",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"VJC\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"VJC\" cổ phiếu"
       },
       {
         "title": "Con trai Chủ tịch VJC đăng ký mua 2 triệu cổ phiếu - VnEconomy",
@@ -11753,17 +11621,6 @@
         "query": "\"SAB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
-        "title": "SABECO chú trọng nâng cao chất lượng quản trị trong giai đoạn mới của thị trường vốn - VnEconomy",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZlp0WjBZRDdJRDNwazQ2OHh5YzRaSG9DejlSMmZHakxZTGs2a1lDOFV3QjlsNnU4aVQzVE4wR2U0SFJobFlHV3BCbmo3dmJ2MDB6WmQ1cWFBWXowMUEzX25WWlRJSWFlczg0TllPanZIcU12aktjejhEaENCQ2t0Q1FZQURfRUVhSV8yQUl6enAzNklpbGpFQlZURVVzWkZKQ3R5Yll3V29hUUd0cUE?oc=5",
-        "published": "Wed, 30 Dec 2026 12:00:00 GMT",
-        "publisher": "VnEconomy",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 0.9,
-        "query": "\"SAB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
-      },
-      {
         "title": "VNDirect: Nhà máy bia Củ Chi mở dư địa tăng trưởng cho Sabeco (SAB) - Tin nhanh chứng khoán",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXp5eFhsVGtyV2tKYndiV2ZXWXVtLW54eFBvU09YVi1uc2xvYTF3dGpZS0oydWVPRkR2bFBfc0lMRUFwSFNkZnhuSW1XdFBQdjVLUkN4UjJGaGFXY2Q3RnBOOEZXa0xJUC0taU53RlVteHpjYVFyQTMxdHlkWVFWLWNmbVFBM1JIQUFpam1Db3oxT215NGFwVHR0REZvMGs0aG5obnIyX1BNWFFpekRvSmFsWEvSAbABQVVfeXFMUHFMSUlnelpWaHZFYTlFdmlBdGk3LWstT0lSdG5FRlpDSnBxems5VmRzb1dUODBmRU1tY0w1dXNfNlc5bDhXcWYzNnB5UTZpNGVOTkZMQ0JhZGdCb0VCTjRSV0RqVHRqOGNLcGNOeExaSUt4Y2RxWDFrOEdTelJTZVdKMFNiNnhTNWpqRkRzMmI4QU5MUDkya3RKNi1zTFdHeTV4Tm5HWEtMWEFxSGRtOGY?oc=5",
         "published": "Tue, 29 Dec 2026 05:05:06 GMT",
@@ -11794,7 +11651,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"SAB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"SAB\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu ACB, SAB được khuyến nghị mua - Bnews.vn",
@@ -11841,10 +11698,10 @@
         "query": "\"SAB\" cổ phiếu"
       },
       {
-        "title": "Cổ phiếu đáng chú ý ngày 26/11: SAB, HVN, HT1 - Bnews.vn",
+        "title": "Cổ phiếu đáng chú ý ngày 26/11: SAB, HVN, HT1 - bnews.vn",
         "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE55eTRaLVIxcV9GTXlBVDEtdHdHZlBZMDg2MHlhZ2dPdXR0Zl9lcjJwVTExeC01bzc3Y0ttRkROSUVUdHlYcXNlUFZzSWhJS0pjbFRGRGR6eUZiU2p2Z0xvMlEzckhpMWN1cXRMcFNvOGxKVWVWTWF3al92Yw?oc=5",
         "published": "Thu, 26 Nov 2026 08:00:00 GMT",
-        "publisher": "Bnews.vn",
+        "publisher": "bnews.vn",
         "sourceQuality": 0.65,
         "event": "General",
         "materiality": 0.35,
@@ -11871,7 +11728,7 @@
         "event": "Capital / corporate action",
         "materiality": 0.78,
         "relevance": 1.0,
-        "query": "\"SAB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"SAB\" cổ phiếu"
       },
       {
         "title": "Sabeco (SAB) dự chi 3.848 tỷ đồng tạm ứng cổ tức 2026 bằng tiền mặt tỷ lệ 30% - Tin nhanh chứng khoán",
@@ -12003,7 +11860,7 @@
         "event": "Capital / corporate action",
         "materiality": 0.78,
         "relevance": 1.0,
-        "query": "\"SAB\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+        "query": "\"SAB\" cổ phiếu"
       },
       {
         "title": "Cổ phiếu bia Sabeco tăng kịch trần sau tin kết quả quý đầu năm - Báo Dân trí",
@@ -12239,17 +12096,6 @@
         "query": "\"SSI\" cổ phiếu"
       },
       {
-        "title": "SSI: Công ty cổ phần Chứng khoán SSI (HOSE) - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9GWGRXbndVb2pZOHlYbGdQeER1YVhsS1loR25Za3VMcUpGVDhpbnExNFdQeW5WLUQ2T2t5ZXE4SllHUHBCT0JrOXRlMmJSZjJzaHdQVWd6aXV1V0xIS1RIaUJMMWE2OWh6NklYSXd0WVloWXVuU1BEdw?oc=5",
-        "published": "Fri, 02 Oct 2026 07:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"SSI\" cổ phiếu"
-      },
-      {
         "title": "Thành viên HĐQT SSI mua thành công 5 triệu cổ phiếu - CafeF",
         "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdnlYME5raklFOFVvOVRwYzBPUk5XNWhVWjcxdldUQ2FPWk5YQVgwc29YLURtNFJLRVdfWU9jVnpmdTlMQ3dVREl3My1UT1c3WjJYWWlFTmxtWVprMm91RGZKc3JTWEVCVFRLYkFNQlpLY3ZkV1F2eUhwbXpsUTl2bXRtakg0eGtxd1VwUm5XNFZBVm9zeXc?oc=5",
         "published": "Sat, 12 Sep 2026 07:00:00 GMT",
@@ -12327,6 +12173,17 @@
         "query": "\"SSI\" cổ phiếu"
       },
       {
+        "title": "SSI sắp phát hành hơn 500 triệu cổ phiếu, trở lại ngôi vị quán quân vốn điều lệ - thitruongtaichinhtiente.vn",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSDB0X2c2QjFnS1VQc0FjT3hBM1hQbzRRcW80R29RYTY0MjZxejNkZG5qTjh2eXBfQjFXOTFiX29WRUd1RmZqRlJSYy1ZOHdFNml3X2RabE5ucDF1Q0hBcWdXdmxjN0ZOYmlKTFBCeWMyVExHM0NFYXRHN3l6R3QxaXRfdEkwZ2tRWnN5R3pWd2xSOWh3THE4aDZZSnlhaUlKS0pCNGNpTmVaeTZzRTNETk1LZGUwX21PRTVTNGdkUDdGZw?oc=5",
+        "published": "Wed, 15 Jul 2026 07:00:00 GMT",
+        "publisher": "thitruongtaichinhtiente.vn",
+        "sourceQuality": 0.65,
+        "event": "Capital / corporate action",
+        "materiality": 0.78,
+        "relevance": 1.0,
+        "query": "\"SSI\" cổ phiếu"
+      },
+      {
         "title": "CÔNG TY CỔ PHẦN CHỨNG KHOÁN SSI - Vietstock",
         "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQ19Mcm1xOWFuTWdvYjB0SzFoU2FqZEM1VEg0ZXczUS1OME9wVDcwTXNpbk81VTdZLVY5S2pnY1BVVmhvbFVHMVFfcTd3MjdKOVduT3VzdGVveFpmNkM1bkZwNDlLd1BBblp2Z0ZCcXdGTlJuRlY5Mm42S2VfY0oxS1BCTmhld0lOaTZ6ZnFtekhINHNpakg4a1NpcnhHNjRJTkhETUttaGNFMlFNRE1uRGZGWW4yUV9qaXpIMTJvWVY4NG5QdXd2YkktNkxGaUFoTHl1S2Mya2Zzc3Z1OW1rRHdEd3RFREZkTUE?oc=5",
         "published": "Mon, 13 Jul 2026 07:00:00 GMT",
@@ -12392,23 +12249,12 @@
         "event": "Ownership / governance",
         "materiality": 0.71,
         "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Quỹ đầu tư của SSI bán sạch ACB, VCI, Vinhomes, giảm gần 90% cổ phiếu FPT và nắm gần 40% tài sản bằng tiền mặt - CafeF",
         "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPWHdYX3U3eHB2T0NoS2I4TFdhMWd5enZoYmhSNEgwb0J0c3BuOVdON2tndlFIT0xZazFMc3pwRk5Xa0ZBSFdhejFQbU5iVWF3LVFGT0lvWWtwSTlGZ0xoTUhQTTllc2tndEtPN3MybUFSYlpMQ2xXMXlBbFhfUFY5OXp2T0Z0OExTWkdQVm9NRC1oeUdnLTZiY1V1OVBTS3RhaGZaa0o3bDQ0aU9pM0hjNHFOLWx1bUtfd1UtUGtUYzZ3NTVVUXdnM1FsRUJxOEJxQVJ3N19oZ1NGWTM3aUE?oc=5",
         "published": "Mon, 23 Nov 2026 08:00:00 GMT",
-        "publisher": "CafeF",
-        "sourceQuality": 0.9,
-        "event": "Ownership / governance",
-        "materiality": 0.53,
-        "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
-      },
-      {
-        "title": "Quỹ đầu tư VCAM bán sạch cổ phiếu VCI - CafeF",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPblZ3WEJoZ2hCNkMtMkF3UnJRWXR6Vk1YMDhaUVF5YjU5OTM0V0w4VWduYm5jYVlxbTlHTzRfQTNIcEN2OWFmRVNRZ0ZGNWdsRU1kb0wyMnJvTXQwZjJNUHpFT2N3djhsZG1SX2JyY0VFWkJsZ1ZzQ1dKcUMwLUVQZFp6WQ?oc=5",
-        "published": "Mon, 12 Oct 2026 07:00:00 GMT",
         "publisher": "CafeF",
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
@@ -12424,6 +12270,17 @@
         "sourceQuality": 0.9,
         "event": "Ownership / governance",
         "materiality": 0.96,
+        "relevance": 1.0,
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
+        "title": "Quỹ đầu tư VCAM bán sạch cổ phiếu VCI - CafeF",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPblZ3WEJoZ2hCNkMtMkF3UnJRWXR6Vk1YMDhaUVF5YjU5OTM0V0w4VWduYm5jYVlxbTlHTzRfQTNIcEN2OWFmRVNRZ0ZGNWdsRU1kb0wyMnJvTXQwZjJNUHpFT2N3djhsZG1SX2JyY0VFWkJsZ1ZzQ1dKcUMwLUVQZFp6WQ?oc=5",
+        "published": "Mon, 12 Oct 2026 07:00:00 GMT",
+        "publisher": "CafeF",
+        "sourceQuality": 0.9,
+        "event": "Ownership / governance",
+        "materiality": 0.53,
         "relevance": 1.0,
         "query": "\"VCI\" cổ phiếu"
       },
@@ -12447,7 +12304,7 @@
         "event": "Ownership / governance",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Quản lý quỹ Chứng khoán Bản Việt muốn bán hết cổ phiếu VCI - Vietstock",
@@ -12568,7 +12425,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Cổ phiếu chứng khoán và bất động sản hồi phục, VCI 'cháy hàng' - Mekong ASEAN",
@@ -12623,7 +12480,7 @@
         "event": "Ownership / governance",
         "materiality": 0.53,
         "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Vợ ông Tô Hải đã bán thành công 16,91 triệu cổ phiếu VCI - VnEconomy",
@@ -12634,7 +12491,7 @@
         "event": "General",
         "materiality": 0.35,
         "relevance": 1.0,
-        "query": "\"VCI\" cổ phiếu"
+        "query": "\"VCI\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "VCAM giảm sở hữu trước khi VCI phát hành cổ phiếu thưởng và tạm ứng cổ tức bằng tiền - VnEconomy",
@@ -12660,6 +12517,17 @@
       }
     ],
     "HCM": [
+      {
+        "title": "Ba trẻ em từ TP HCM mất tích khi tắm biển ở Lâm Đồng - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcU9FMnB0dWdmMl9yaVQ4WXZWUUJiZUdJR2lqY3FXSFBXOFFKS01FWURWcEQxUFFmaVE3RmtGOU41MTdlTHVuazFqU1RHOTBHQ3hhWi1NSkFvNHhZQVlGUHF6Nm5GZzMtb0xIZ1g3VEVPVzdhWE1ERHFiR3hfTW5OQzc0MWNMSHdWbjJGWnZod1Y?oc=5",
+        "published": "Fri, 01 Jan 2027 15:50:33 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"HCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
       {
         "title": "Chứng khoán HSC (HCM) bị phạt 125 triệu đồng vì không báo cáo trước giao dịch mua 300.000 cổ phiếu NAF - Nhịp sống kinh doanh",
         "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZENzR2xNd09UQTBKMC16bW0wLTBHQkhDcFg1VGhhbHRBb0ZkMnkzTTRTSlhuXzVPQXh5TG1NM3pRek9LN2FBV2xuNlFfNGNRT25vMFYwU3NkOGhPTjdnZ2tJU1M5SmhNU3Znc093NEtLR2xnbXZSLU5fbWFZZks0R2lXLW5McG9GWk1Ga0hQem8xVFNlRWNvZF9McDUzN0RCSkxRSlgtRDF4Y0hMQjdsRmEwX3J0SHI2c0x6RWQzYXE2NWhCU2I0ZkpTUVZxMFhZTDYxY0tlNVQ?oc=5",
@@ -12738,6 +12606,17 @@
         "query": "\"HCM\" cổ phiếu"
       },
       {
+        "title": "Khang Điền dự kiến rót 38.400 tỷ đồng làm nhà ở xã hội tại TP HCM - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMUUzMnQ0dHl5ejlQdV9vU1NjOGlFYzZub1JMY20zbVF4WVJ2UG1MS2hOOUd5aFNwYXZHaDZ4cG84Q0ZoQ0RWUGFpaS01eGhaejlvR3Bwc0k2TnhUVm8wUVpYV1BNdTAwU21uZm1neFh3c2tBTjZsdGl5VXhHNGNJbk01NDMzUjZILVdtMDRvYW5uLS1aSGdtOHVtRXpncVJvNHc?oc=5",
+        "published": "Tue, 29 Dec 2026 08:53:31 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "General",
+        "materiality": 0.35,
+        "relevance": 1.0,
+        "query": "\"HCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
+      },
+      {
         "title": "SACOMBANK kiến tạo hạ tầng thanh toán, đồng hành phát triển giao thông xanh cùng TP.HCM - VnEconomy",
         "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcXNZelZ4bml5a0tlUi1ZQTJhVHZ0M056bEhlRnlMTC1OMjNYdGFocXV4Mks2emlpTjM0RHM1ZWZXTE50QWRTOHhnM2RkaTk0Y0N2TWhFdmRNMmxGaXdUUEV5OVBlQ1NJWmhjV0YtUjFqcFcyeVpneDhscE9FVTVhREllc01HamxETzBZRnF3UVlocGNPZHJ0RFJZZzBRRnN1M1Nuc1BWN2tFVGxSX29V?oc=5",
         "published": "Mon, 28 Dec 2026 07:28:09 GMT",
@@ -12760,17 +12639,6 @@
         "query": "\"HCM\" cổ phiếu (site:cafef.vn OR site:vietstock.vn)"
       },
       {
-        "title": "HoSE tiếp nhận 299 cổ phiếu từ HNX, 712 mã giao dịch trên sàn TP.HCM có vốn hóa 8,11 triệu tỉ đồng - Báo Dân Việt",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNR2dXTW9EZDcwVS02RTFHeHpPUGhVX1pBbDRjRGNlck56YnoteXR5TUpvZ3JqdWVqaDZvRkhlQWR3aUJ4UV85WkY5LWl6WVE4dmdJLW1CNDJFMDFtMTBUenNmQnMwbGJaZXN1YzJmaXVXTHhFTW1lbVJQZEZ5bkZVaG9MOVlHQ2RPcDJxUEd6elh5ZWlENS1iMnlIcjJUNnlTM2N2OWVPRlFSbW55ZHhnenhkMGZZTWVFdFNrTEVWYmNFZFJ6cy00?oc=5",
-        "published": "Mon, 28 Dec 2026 03:06:18 GMT",
-        "publisher": "Báo Dân Việt",
-        "sourceQuality": 0.65,
-        "event": "General",
-        "materiality": 0.35,
-        "relevance": 1.0,
-        "query": "\"HCM\" cổ phiếu"
-      },
-      {
         "title": "Sở Giao dịch chứng khoán TP.HCM tiếp nhận 299 mã cổ phiếu niêm yết từ HNX - VOV.VN",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNG5kVGhkY2RoQ0hJcmxuSDRCNUFsTW1Qb3FMTXdiVWJxOFhlQXk4N2ZUX1FHV1ZlVGM5WloxSGJLZk9ybTlyQkpYNFBiQllEc01sdnpfMzJ4dkRXV2pRbHNScWh6VTA2Q1RGazhNaWZNVkUwbVgxbExCWnYtYkNTYVFWaU1HVWE5MFNzMXFUR2pxMWJfaFBQT255U2dUdnRRbDc0Q1daMzVlMGhLbDlmNjhDQUU?oc=5",
         "published": "Mon, 28 Dec 2026 00:46:00 GMT",
@@ -12780,6 +12648,17 @@
         "materiality": 0.35,
         "relevance": 1.0,
         "query": "\"HCM\" cổ phiếu"
+      },
+      {
+        "title": "Điểm tin 21h: Hà Nội tổ chức loạt chương trình đón năm mới 2027 | Khánh thành dự án ngăn triều lớn nhất TP HCM - VnExpress",
+        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZEllRjhzTVk0cG5oYV94WG9DcGlVSlFRUE1HdDN4YVRybVZxSHJlTV9NaGdIeURXU3BOMWFOaDQ3aGRHU0ZVV1dFRW9LblY0TkFDT2NJM0VId254MzVUYlcwNlhlMGpWeFZmc3ctYUJqTHlmRE91a1VQOTJZT0h5WGw0MDVXdkFTWEV0YVFHRTVXakRURlFQY0l3ODlGb3dEOGdsczJaTG0wMVJ1QzlkQ3huVDFiMFVEa25GRkxEelZNemRwalNJWm1UWFhTNkJMVG11WkU3VHotUQ?oc=5",
+        "published": "Sun, 27 Dec 2026 10:05:00 GMT",
+        "publisher": "VnExpress",
+        "sourceQuality": 0.9,
+        "event": "Operations / M&A",
+        "materiality": 0.53,
+        "relevance": 1.0,
+        "query": "\"HCM\" cổ phiếu (site:vnexpress.net OR site:vneconomy.vn OR site:nguoiquansat.vn)"
       },
       {
         "title": "Chứng khoán TP.HCM ấn định ngày chốt danh sách cổ đông nhận cổ tức 4% - Thuonghieucongluan.com.vn",
@@ -12925,10 +12804,10 @@
         "query": "\"HCM\" cổ phiếu"
       },
       {
-        "title": "Hơn 56 triệu cổ phiếu HCM được sang tay chỉ sau hai phiên - Tuổi Trẻ",
+        "title": "Hơn 56 triệu cổ phiếu HCM được sang tay chỉ sau hai phiên - Báo Tuổi Trẻ",
         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNaEE2NUF1am5JbnM5dEo1Yjl4TWhkcjFGeGN5WC1VbmtXM1R6eE1pX3RMYldheXFlZ1ZJZWdjVGg1c0FSN0tnUVhRS0JIbzZjR3BJdXVtdFI0cjF2M3k5dkxSdUZSaE1sVlhkZlA3VzhzdS1WeTFLUndxWVp5SExNeGlVYUF2SWxkeU9QMVQycVlXQjBtV190ckNjVGsySGpU?oc=5",
         "published": "Tue, 30 Jun 2026 07:00:00 GMT",
-        "publisher": "Tuổi Trẻ",
+        "publisher": "Báo Tuổi Trẻ",
         "sourceQuality": 0.9,
         "event": "General",
         "materiality": 0.35,
@@ -12984,83 +12863,83 @@
   "coverage": {
     "FPT": {
       "collected": 100,
-      "identityRejected": 49,
-      "windowed": 33,
-      "relevant": 33,
-      "unique": 32,
-      "used": 32,
-      "recent90": 31,
-      "recent180": 32,
+      "identityRejected": 50,
+      "windowed": 32,
+      "relevant": 32,
+      "unique": 31,
+      "used": 31,
+      "recent90": 30,
+      "recent180": 31,
       "material": 4,
-      "publishers": 16,
+      "publishers": 15,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "PNJ": {
       "collected": 100,
-      "identityRejected": 39,
-      "windowed": 43,
-      "relevant": 43,
-      "unique": 39,
-      "used": 39,
-      "recent90": 39,
-      "recent180": 39,
+      "identityRejected": 41,
+      "windowed": 42,
+      "relevant": 42,
+      "unique": 38,
+      "used": 38,
+      "recent90": 38,
+      "recent180": 38,
       "material": 4,
-      "publishers": 14,
+      "publishers": 16,
       "official": 0,
       "coverageGrade": "STRONG"
     },
     "VCB": {
       "collected": 100,
-      "identityRejected": 33,
-      "windowed": 49,
-      "relevant": 49,
-      "unique": 35,
-      "used": 35,
-      "recent90": 35,
-      "recent180": 35,
+      "identityRejected": 35,
+      "windowed": 47,
+      "relevant": 47,
+      "unique": 34,
+      "used": 34,
+      "recent90": 34,
+      "recent180": 34,
       "material": 15,
-      "publishers": 14,
+      "publishers": 15,
       "official": 0,
-      "coverageGrade": "STRONG"
+      "coverageGrade": "MODERATE"
     },
     "BID": {
       "collected": 100,
       "identityRejected": 29,
-      "windowed": 42,
-      "relevant": 42,
+      "windowed": 43,
+      "relevant": 43,
       "unique": 36,
       "used": 36,
-      "recent90": 29,
-      "recent180": 32,
+      "recent90": 27,
+      "recent180": 31,
       "material": 11,
-      "publishers": 16,
+      "publishers": 17,
       "official": 0,
       "coverageGrade": "STRONG"
     },
     "CTG": {
       "collected": 100,
-      "identityRejected": 49,
-      "windowed": 32,
-      "relevant": 32,
-      "unique": 31,
-      "used": 31,
+      "identityRejected": 52,
+      "windowed": 31,
+      "relevant": 31,
+      "unique": 30,
+      "used": 30,
       "recent90": 16,
-      "recent180": 26,
+      "recent180": 25,
       "material": 5,
-      "publishers": 18,
+      "publishers": 17,
       "official": 1,
       "coverageGrade": "MODERATE"
     },
     "MBB": {
       "collected": 100,
-      "identityRejected": 46,
-      "windowed": 31,
-      "relevant": 31,
-      "unique": 26,
-      "used": 26,
-      "recent90": 19,
-      "recent180": 23,
+      "identityRejected": 42,
+      "windowed": 32,
+      "relevant": 32,
+      "unique": 27,
+      "used": 27,
+      "recent90": 20,
+      "recent180": 24,
       "material": 5,
       "publishers": 15,
       "official": 0,
@@ -13068,25 +12947,25 @@
     },
     "TCB": {
       "collected": 100,
-      "identityRejected": 54,
-      "windowed": 28,
-      "relevant": 28,
-      "unique": 26,
-      "used": 26,
-      "recent90": 24,
-      "recent180": 26,
-      "material": 11,
-      "publishers": 13,
+      "identityRejected": 53,
+      "windowed": 27,
+      "relevant": 27,
+      "unique": 25,
+      "used": 25,
+      "recent90": 23,
+      "recent180": 25,
+      "material": 10,
+      "publishers": 14,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "VPB": {
       "collected": 100,
-      "identityRejected": 41,
-      "windowed": 31,
-      "relevant": 31,
-      "unique": 29,
-      "used": 29,
+      "identityRejected": 38,
+      "windowed": 32,
+      "relevant": 32,
+      "unique": 30,
+      "used": 30,
       "recent90": 18,
       "recent180": 26,
       "material": 8,
@@ -13096,27 +12975,27 @@
     },
     "ACB": {
       "collected": 100,
-      "identityRejected": 29,
-      "windowed": 39,
-      "relevant": 39,
-      "unique": 34,
-      "used": 34,
-      "recent90": 26,
-      "recent180": 28,
+      "identityRejected": 34,
+      "windowed": 38,
+      "relevant": 38,
+      "unique": 33,
+      "used": 33,
+      "recent90": 25,
+      "recent180": 27,
       "material": 11,
-      "publishers": 16,
+      "publishers": 15,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "HDB": {
       "collected": 100,
-      "identityRejected": 44,
-      "windowed": 31,
-      "relevant": 31,
-      "unique": 28,
-      "used": 28,
-      "recent90": 16,
-      "recent180": 26,
+      "identityRejected": 42,
+      "windowed": 28,
+      "relevant": 28,
+      "unique": 25,
+      "used": 25,
+      "recent90": 15,
+      "recent180": 23,
       "material": 8,
       "publishers": 19,
       "official": 2,
@@ -13124,27 +13003,27 @@
     },
     "STB": {
       "collected": 100,
-      "identityRejected": 21,
-      "windowed": 38,
-      "relevant": 38,
-      "unique": 36,
-      "used": 36,
+      "identityRejected": 23,
+      "windowed": 37,
+      "relevant": 37,
+      "unique": 35,
+      "used": 35,
       "recent90": 26,
-      "recent180": 28,
-      "material": 8,
-      "publishers": 15,
+      "recent180": 27,
+      "material": 7,
+      "publishers": 14,
       "official": 0,
       "coverageGrade": "STRONG"
     },
     "TPB": {
       "collected": 100,
-      "identityRejected": 19,
+      "identityRejected": 16,
       "windowed": 44,
       "relevant": 44,
       "unique": 36,
       "used": 36,
-      "recent90": 24,
-      "recent180": 30,
+      "recent90": 23,
+      "recent180": 29,
       "material": 12,
       "publishers": 16,
       "official": 0,
@@ -13152,55 +13031,55 @@
     },
     "VIB": {
       "collected": 100,
-      "identityRejected": 39,
+      "identityRejected": 36,
       "windowed": 31,
       "relevant": 31,
-      "unique": 29,
-      "used": 29,
+      "unique": 30,
+      "used": 30,
       "recent90": 14,
-      "recent180": 22,
-      "material": 10,
-      "publishers": 20,
+      "recent180": 24,
+      "material": 11,
+      "publishers": 18,
       "official": 1,
       "coverageGrade": "MODERATE"
     },
     "SHB": {
       "collected": 100,
-      "identityRejected": 35,
+      "identityRejected": 30,
       "windowed": 40,
       "relevant": 40,
-      "unique": 36,
-      "used": 36,
-      "recent90": 30,
-      "recent180": 31,
+      "unique": 35,
+      "used": 35,
+      "recent90": 29,
+      "recent180": 30,
       "material": 19,
-      "publishers": 18,
+      "publishers": 20,
       "official": 2,
       "coverageGrade": "STRONG"
     },
     "HPG": {
       "collected": 100,
-      "identityRejected": 42,
-      "windowed": 31,
+      "identityRejected": 43,
+      "windowed": 30,
       "relevant": 26,
-      "unique": 24,
-      "used": 24,
-      "recent90": 20,
-      "recent180": 24,
-      "material": 5,
+      "unique": 23,
+      "used": 23,
+      "recent90": 19,
+      "recent180": 23,
+      "material": 4,
       "publishers": 12,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "DGC": {
       "collected": 100,
-      "identityRejected": 34,
+      "identityRejected": 33,
       "windowed": 47,
       "relevant": 47,
       "unique": 44,
       "used": 44,
-      "recent90": 14,
-      "recent180": 27,
+      "recent90": 15,
+      "recent180": 28,
       "material": 13,
       "publishers": 14,
       "official": 0,
@@ -13209,12 +13088,12 @@
     "GVR": {
       "collected": 100,
       "identityRejected": 33,
-      "windowed": 33,
-      "relevant": 33,
-      "unique": 29,
-      "used": 29,
-      "recent90": 18,
-      "recent180": 25,
+      "windowed": 34,
+      "relevant": 34,
+      "unique": 30,
+      "used": 30,
+      "recent90": 19,
+      "recent180": 26,
       "material": 4,
       "publishers": 15,
       "official": 0,
@@ -13222,70 +13101,70 @@
     },
     "MSN": {
       "collected": 100,
-      "identityRejected": 22,
-      "windowed": 39,
-      "relevant": 39,
-      "unique": 35,
-      "used": 35,
-      "recent90": 23,
-      "recent180": 28,
+      "identityRejected": 21,
+      "windowed": 38,
+      "relevant": 38,
+      "unique": 34,
+      "used": 34,
+      "recent90": 22,
+      "recent180": 27,
       "material": 9,
       "publishers": 15,
       "official": 0,
-      "coverageGrade": "STRONG"
+      "coverageGrade": "MODERATE"
     },
     "MWG": {
       "collected": 100,
       "identityRejected": 33,
-      "windowed": 40,
-      "relevant": 36,
-      "unique": 31,
-      "used": 31,
+      "windowed": 39,
+      "relevant": 35,
+      "unique": 30,
+      "used": 30,
       "recent90": 13,
       "recent180": 26,
-      "material": 11,
+      "material": 10,
       "publishers": 14,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "VNM": {
       "collected": 100,
-      "identityRejected": 37,
-      "windowed": 36,
-      "relevant": 36,
-      "unique": 33,
-      "used": 33,
-      "recent90": 31,
-      "recent180": 32,
+      "identityRejected": 35,
+      "windowed": 39,
+      "relevant": 39,
+      "unique": 34,
+      "used": 34,
+      "recent90": 32,
+      "recent180": 33,
       "material": 10,
-      "publishers": 16,
+      "publishers": 18,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "VIC": {
       "collected": 100,
-      "identityRejected": 54,
-      "windowed": 28,
-      "relevant": 28,
-      "unique": 28,
-      "used": 28,
-      "recent90": 23,
-      "recent180": 27,
+      "identityRejected": 49,
+      "windowed": 29,
+      "relevant": 29,
+      "unique": 27,
+      "used": 27,
+      "recent90": 22,
+      "recent180": 25,
       "material": 5,
       "publishers": 13,
-      "official": 1,
+      "official": 2,
       "coverageGrade": "MODERATE"
     },
     "VHM": {
       "collected": 100,
       "identityRejected": 42,
-      "windowed": 33,
-      "relevant": 33,
-      "unique": 33,
-      "used": 33,
-      "recent90": 29,
-      "recent180": 33,
-      "material": 11,
+      "windowed": 31,
+      "relevant": 31,
+      "unique": 30,
+      "used": 30,
+      "recent90": 25,
+      "recent180": 29,
+      "material": 10,
       "publishers": 15,
       "official": 1,
       "coverageGrade": "MODERATE"
@@ -13297,52 +13176,52 @@
       "relevant": 29,
       "unique": 27,
       "used": 27,
-      "recent90": 9,
+      "recent90": 8,
       "recent180": 19,
-      "material": 3,
+      "material": 2,
       "publishers": 14,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "BCM": {
       "collected": 100,
-      "identityRejected": 30,
-      "windowed": 42,
-      "relevant": 42,
+      "identityRejected": 28,
+      "windowed": 43,
+      "relevant": 43,
       "unique": 39,
       "used": 39,
       "recent90": 28,
       "recent180": 35,
-      "material": 16,
+      "material": 17,
       "publishers": 9,
       "official": 0,
       "coverageGrade": "STRONG"
     },
     "KDH": {
       "collected": 100,
-      "identityRejected": 43,
+      "identityRejected": 42,
       "windowed": 32,
       "relevant": 32,
-      "unique": 27,
-      "used": 27,
+      "unique": 26,
+      "used": 26,
       "recent90": 17,
       "recent180": 22,
-      "material": 12,
+      "material": 11,
       "publishers": 12,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "KBC": {
       "collected": 100,
-      "identityRejected": 35,
-      "windowed": 38,
-      "relevant": 38,
-      "unique": 33,
-      "used": 33,
-      "recent90": 18,
+      "identityRejected": 33,
+      "windowed": 39,
+      "relevant": 39,
+      "unique": 32,
+      "used": 32,
+      "recent90": 17,
       "recent180": 23,
-      "material": 13,
-      "publishers": 14,
+      "material": 11,
+      "publishers": 13,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
@@ -13353,7 +13232,7 @@
       "relevant": 33,
       "unique": 29,
       "used": 29,
-      "recent90": 12,
+      "recent90": 11,
       "recent180": 20,
       "material": 16,
       "publishers": 15,
@@ -13362,53 +13241,53 @@
     },
     "DXG": {
       "collected": 100,
-      "identityRejected": 37,
-      "windowed": 40,
-      "relevant": 40,
+      "identityRejected": 34,
+      "windowed": 41,
+      "relevant": 41,
       "unique": 33,
       "used": 33,
       "recent90": 27,
       "recent180": 28,
-      "material": 10,
-      "publishers": 14,
+      "material": 11,
+      "publishers": 13,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "NLG": {
       "collected": 100,
       "identityRejected": 44,
-      "windowed": 36,
-      "relevant": 36,
+      "windowed": 35,
+      "relevant": 35,
       "unique": 27,
       "used": 27,
-      "recent90": 21,
-      "recent180": 23,
-      "material": 14,
+      "recent90": 22,
+      "recent180": 24,
+      "material": 13,
       "publishers": 8,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "DIG": {
       "collected": 100,
-      "identityRejected": 32,
-      "windowed": 42,
-      "relevant": 42,
-      "unique": 38,
-      "used": 38,
-      "recent90": 29,
+      "identityRejected": 28,
+      "windowed": 44,
+      "relevant": 44,
+      "unique": 40,
+      "used": 40,
+      "recent90": 28,
       "recent180": 34,
-      "material": 29,
+      "material": 30,
       "publishers": 12,
       "official": 0,
       "coverageGrade": "STRONG"
     },
     "GAS": {
       "collected": 100,
-      "identityRejected": 50,
-      "windowed": 33,
-      "relevant": 32,
-      "unique": 30,
-      "used": 30,
+      "identityRejected": 45,
+      "windowed": 35,
+      "relevant": 34,
+      "unique": 31,
+      "used": 31,
       "recent90": 14,
       "recent180": 28,
       "material": 10,
@@ -13418,27 +13297,27 @@
     },
     "PLX": {
       "collected": 100,
-      "identityRejected": 38,
-      "windowed": 41,
-      "relevant": 41,
+      "identityRejected": 40,
+      "windowed": 40,
+      "relevant": 40,
       "unique": 37,
       "used": 37,
-      "recent90": 7,
+      "recent90": 8,
       "recent180": 22,
-      "material": 19,
-      "publishers": 15,
+      "material": 18,
+      "publishers": 16,
       "official": 1,
       "coverageGrade": "STRONG"
     },
     "VJC": {
       "collected": 100,
-      "identityRejected": 31,
-      "windowed": 36,
-      "relevant": 36,
+      "identityRejected": 30,
+      "windowed": 35,
+      "relevant": 35,
       "unique": 31,
       "used": 31,
       "recent90": 5,
-      "recent180": 9,
+      "recent180": 10,
       "material": 17,
       "publishers": 17,
       "official": 0,
@@ -13446,29 +13325,29 @@
     },
     "SAB": {
       "collected": 100,
-      "identityRejected": 37,
-      "windowed": 31,
-      "relevant": 30,
-      "unique": 26,
-      "used": 26,
-      "recent90": 18,
-      "recent180": 21,
+      "identityRejected": 35,
+      "windowed": 29,
+      "relevant": 29,
+      "unique": 25,
+      "used": 25,
+      "recent90": 17,
+      "recent180": 20,
       "material": 10,
-      "publishers": 12,
+      "publishers": 13,
       "official": 0,
       "coverageGrade": "MODERATE"
     },
     "SSI": {
       "collected": 100,
-      "identityRejected": 55,
+      "identityRejected": 54,
       "windowed": 29,
       "relevant": 29,
       "unique": 28,
       "used": 28,
       "recent90": 19,
       "recent180": 28,
-      "material": 9,
-      "publishers": 16,
+      "material": 10,
+      "publishers": 17,
       "official": 1,
       "coverageGrade": "MODERATE"
     },
@@ -13488,15 +13367,15 @@
     },
     "HCM": {
       "collected": 100,
-      "identityRejected": 49,
-      "windowed": 31,
-      "relevant": 31,
-      "unique": 29,
-      "used": 29,
-      "recent90": 18,
-      "recent180": 24,
-      "material": 7,
-      "publishers": 17,
+      "identityRejected": 44,
+      "windowed": 34,
+      "relevant": 34,
+      "unique": 31,
+      "used": 31,
+      "recent90": 20,
+      "recent180": 26,
+      "material": 8,
+      "publishers": 16,
       "official": 3,
       "coverageGrade": "MODERATE"
     }
